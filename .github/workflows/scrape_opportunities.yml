@@ -1,0 +1,62 @@
+name: FırsatRadarı Otomatik Tarama (Günde 2 Kez)
+
+on:
+  schedule:
+    # Her gün UTC 06:00 (09:00 TSİ) ve UTC 18:00 (21:00 TSİ)
+    - cron: '0 6,18 * * *'
+  workflow_dispatch:
+    inputs:
+      notify_telegram:
+        description: 'Yeni fırsatları Telegram kanalına gönder'
+        required: false
+        default: 'false'
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  scrape-and-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Python 3.12 kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: scraper/requirements.txt
+
+      - name: Bağımlılıkları yükle
+        run: pip install -r scraper/requirements.txt
+
+      - name: Python birim testlerini çalıştır
+        run: pytest scraper/tests -v
+
+      - name: Fırsatları tara, Türkçeleştir ve JSON dosyalarını güncelle
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          EXTRA_OPPORTUNITY_FEEDS: ${{ vars.EXTRA_OPPORTUNITY_FEEDS }}
+          FREE_LLM_API_KEY: ${{ secrets.FREE_LLM_API_KEY }}
+        run: |
+          if [ "${{ github.event.inputs.notify_telegram }}" = "true" ] || [ -n "$TELEGRAM_BOT_TOKEN" ]; then
+            python -m scraper.main --notify-telegram
+          else
+            python -m scraper.main
+          fi
+
+      - name: Yalnızca veri değiştiyse otomatik commit ve push yap
+        run: |
+          if git diff --quiet public/data/opportunities.json public/data/social_feed.json; then
+            echo "Veri dosyalarında değişiklik yok; commit atlandı."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/opportunities.json public/data/social_feed.json
+          git commit -m "chore(data): otomatik fırsat güncellemesi"
+          git push
