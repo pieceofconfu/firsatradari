@@ -169,19 +169,12 @@ export default function App() {
                       </span>{' '}
                       <span className="text-slate-600 dark:text-slate-400">canlı kur</span>
                     </div>
-                    <div>
-                      <span className="font-extrabold text-medteal-700 dark:text-emerald-400">
-                        0 ₺
-                      </span>{' '}
-                      <span className="text-slate-600 dark:text-slate-400">aracı ücreti</span>
-                    </div>
                   </div>
                 )}
 
                 <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  Lise, üniversite ve yeni mezun Türk gençler için günde 2 kez otomatik taranan
-                  ücretsiz Erasmus+, ESC gönüllülük, gençlik değişimi, fonlu staj, yaz okulu ve burs
-                  çağrıları.
+                  Lise, üniversite ve yeni mezun Türk gençler için ücretsiz Erasmus+, ESC
+                  gönüllülük, gençlik değişimi, fonlu staj, yaz okulu ve burs çağrıları.
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center gap-2.5">
