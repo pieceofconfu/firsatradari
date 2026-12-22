@@ -1,13 +1,20 @@
 import { useEffect, useState } from 'react';
 
-type Theme = 'light' | 'dark';
-const STORAGE_KEY = 'firsatradari_theme';
+export type Theme = 'light' | 'dark';
+export const THEME_STORAGE_KEY = 'firsatradari_theme_v2';
+
+/** Kullanıcı açıkça koyu tema seçmediyse varsayılan olarak daima aydınlık tema döner. */
+export function resolveInitialTheme(savedValue: string | null): Theme {
+  return savedValue === 'dark' ? 'dark' : 'light';
+}
 
 function getInitialTheme(): Theme {
   if (typeof window === 'undefined') return 'light';
-  const saved = window.localStorage.getItem(STORAGE_KEY);
-  if (saved === 'light' || saved === 'dark') return saved;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  try {
+    return resolveInitialTheme(window.localStorage.getItem(THEME_STORAGE_KEY));
+  } catch {
+    return 'light';
+  }
 }
 
 export function useTheme() {
@@ -20,10 +27,19 @@ export function useTheme() {
     } else {
       root.classList.remove('dark');
     }
-    window.localStorage.setItem(STORAGE_KEY, theme);
   }, [theme]);
 
-  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  const toggleTheme = () => {
+    setTheme((prev) => {
+      const next: Theme = prev === 'dark' ? 'light' : 'dark';
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch {
+        // Depolama erişilemiyorsa yalnızca oturum içi değiştir
+      }
+      return next;
+    });
+  };
 
   return { theme, toggleTheme };
 }
