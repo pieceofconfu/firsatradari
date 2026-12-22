@@ -454,7 +454,8 @@ def detect_topic_tr(text: str) -> str:
 
 def localize_title(raw: RawOpportunity, country_tr: str, city_tr: str, program_type: str) -> str:
     """Başlık zaten Türkçeyse korur; İngilizceyse kurum/program adını koruyarak Türkçeleştirir."""
-    cleaned_raw = re.sub(r"\s+", " ", (raw.title or "").strip())
+    cleaned_raw = re.sub(r"[\U00010000-\U0010ffff\u2600-\u27bf\ufe0f]+", " ", (raw.title or ""))
+    cleaned_raw = re.sub(r"\s+", " ", cleaned_raw).strip()
     if raw.already_localized:
         return cleaned_raw
 

@@ -31,6 +31,8 @@ def _richness_score(opp: Opportunity) -> int:
         score += 3
     if opp.verified:
         score += 4
+    if opp.image_url:
+        score += 4
     if opp.city != "Çeşitli Şehirler":
         score += 2
     return score

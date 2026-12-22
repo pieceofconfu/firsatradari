@@ -236,6 +236,7 @@ def normalize_opportunity(
         pocket_money_try_approx=eur_to_try_approx(raw.pocket_money_eur, fx),
         summary_tr=summary_tr,
         details_tr=details_tr,
+        image_url=(raw.image_url or "").strip(),
         tags=tags,
         verified=raw.verified,
         scraped_at=now_iso,

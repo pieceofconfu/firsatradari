@@ -11,6 +11,7 @@ from scraper.sources.wp_opportunity_feeds import (
     is_student_opportunity,
     parse_wp_posts,
 )
+from scraper.sources.youth_work_hub import parse_ywh_items
 
 
 class TestLiveParsers(unittest.TestCase):
@@ -67,6 +68,37 @@ class TestLiveParsers(unittest.TestCase):
         self.assertEqual(parsed[0].city, "Bonn")
         self.assertEqual(parsed[0].deadline, "2027-02-10")
         self.assertEqual(parsed[0].pocket_money_eur, 992)
+
+    def test_youthworkshub_parser_extracts_turkey_eligible_and_thumbnail(self) -> None:
+        today = date(2026, 12, 22)
+        items = [
+            {
+                "id": 42177,
+                "slug": "42177",
+                "layout": "opportunity",
+                "title": "🇪🇸 ESC Volunteering in Spain 🌱 Nature Restoration",
+                "excerpt": "ReGenerate the Future in Gran Canaria.",
+                "thumbnailUrl": "https://api.youthworkshub.org/media/2026/12/sample.jpg",
+                "categorySlug": "esc-projects",
+                "country": "Spain",
+                "city": "Arteara",
+                "deadline": "2027-01-24T00:00:00",
+                "postDate": "2026-12-21T20:01:25",
+            },
+            {
+                "id": 99,
+                "slug": "99",
+                "layout": "article",
+                "title": "Blog Article Not Opportunity",
+                "deadline": "2027-01-24T00:00:00",
+            },
+        ]
+        parsed = parse_ywh_items(items, program_type_hint="ESC Gönüllülük", today=today)
+        self.assertEqual(len(parsed), 1)
+        self.assertEqual(parsed[0].source_url, "https://youthworkshub.org/42177")
+        self.assertEqual(parsed[0].image_url, "https://api.youthworkshub.org/media/2026/12/sample.jpg")
+        self.assertTrue(parsed[0].turkey_eligible_override)
+        self.assertEqual(parsed[0].deadline, "2027-01-24")
 
 
 if __name__ == "__main__":

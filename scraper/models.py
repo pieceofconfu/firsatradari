@@ -64,6 +64,7 @@ class RawOpportunity:
     pocket_money_period: str = "aylık"
     already_localized: bool = False
     details_override: dict[str, str] | None = None
+    image_url: str = ""
     tags: list[str] = field(default_factory=list)
     verified: bool = True
 
@@ -115,6 +116,7 @@ class Opportunity:
     pocket_money_try_approx: int | None
     summary_tr: str
     details_tr: OpportunityDetailsTR
+    image_url: str
     tags: list[str]
     verified: bool
     scraped_at: str

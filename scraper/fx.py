@@ -11,8 +11,8 @@ from scraper.models import FxRates
 
 LOGGER = logging.getLogger(__name__)
 FRANKFURTER_URL = "https://api.frankfurter.app/latest?from=EUR&to=TRY,USD"
-DEFAULT_TRY_PER_EUR = 37.50
-DEFAULT_TRY_PER_USD = 35.20
+DEFAULT_TRY_PER_EUR = 55.00
+DEFAULT_TRY_PER_USD = 51.40
 
 
 def fetch_fx_rates(offline: bool = False, timeout: int = 8) -> FxRates:

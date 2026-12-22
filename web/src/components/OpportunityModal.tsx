@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import type { Opportunity } from '../types/opportunity';
+import { getFallbackCoverImage, resolveCoverImage } from '../utils/coverImages';
 import { formatDateTR, formatDeadlineCountdownTR, formatEuroWithTry } from '../utils/dateUtils';
 import { buildShareTextTR, copyToClipboard } from '../utils/shareUtils';
 
@@ -26,10 +27,12 @@ export function OpportunityModal({
   onClose,
 }: OpportunityModalProps) {
   const [copied, setCopied] = useState(false);
+  const [imgSrc, setImgSrc] = useState('');
 
   useEffect(() => {
     if (!opportunity) return;
     setCopied(false);
+    setImgSrc(resolveCoverImage(opportunity));
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
@@ -86,7 +89,7 @@ export function OpportunityModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/60 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/65 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-opportunity-title"
@@ -96,42 +99,57 @@ export function OpportunityModal({
         className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl dark:border dark:border-slate-800 dark:bg-[#131F30] sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Başlık */}
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4 dark:border-slate-800 sm:px-6">
-          <div>
+        {/* Kapak görseli + başlık */}
+        <div className="relative h-40 w-full shrink-0 overflow-hidden bg-slate-900 sm:h-48">
+          {imgSrc && (
+            <img
+              src={imgSrc}
+              alt={opportunity.title_tr}
+              onError={() => {
+                const fallback = getFallbackCoverImage(opportunity);
+                if (imgSrc !== fallback) setImgSrc(fallback);
+              }}
+              className="h-full w-full object-cover"
+            />
+          )}
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/30"
+            aria-hidden="true"
+          />
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="absolute right-4 top-4 rounded-full bg-slate-950/65 p-2 text-white backdrop-blur-sm hover:bg-slate-900"
+            aria-label="Pencereyi kapat"
+          >
+            <X className="h-5 w-5" />
+          </button>
+
+          <div className="absolute bottom-4 left-5 right-5 sm:left-6 sm:right-6">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-              <span className="text-sm text-[#102033] dark:text-slate-100">
+              <span className="rounded-md bg-white/90 px-2.5 py-0.5 text-[#102033]">
                 {opportunity.country_flag} {opportunity.city}, {opportunity.country_tr}
               </span>
-              <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+              <span className="rounded-md bg-slate-900/80 px-2.5 py-0.5 text-white backdrop-blur-sm">
                 {opportunity.program_type}
               </span>
-              <span className="inline-flex items-center gap-1 rounded bg-amber-50 px-2 py-0.5 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+              <span className="inline-flex items-center gap-1 rounded-md bg-amber-400 px-2.5 py-0.5 text-slate-950">
                 <Clock className="h-3 w-3" aria-hidden="true" />
                 {countdown.label} ({formatDateTR(opportunity.deadline)})
               </span>
             </div>
             <h2
               id="modal-opportunity-title"
-              className="mt-2 text-lg font-extrabold leading-snug text-[#102033] dark:text-white sm:text-xl"
+              className="mt-2 line-clamp-2 text-lg font-extrabold leading-snug text-white sm:text-xl"
             >
               {opportunity.title_tr}
             </h2>
           </div>
-
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
-            aria-label="Pencereyi kapat"
-          >
-            <X className="h-5 w-5" />
-          </button>
         </div>
 
         {/* Kaydırılabilir içerik */}
         <div className="overflow-y-auto px-5 py-5 sm:px-6">
-          {/* Hızlı özet kutusu */}
           <div className="grid grid-cols-2 gap-2.5 rounded-xl border border-slate-200/80 bg-[#F7F8FA] p-3.5 text-xs dark:border-slate-800 dark:bg-[#0B1320] sm:grid-cols-4">
             <div>
               <div className="text-slate-500 dark:text-slate-400">Yaş ve Süre</div>
@@ -159,7 +177,6 @@ export function OpportunityModal({
             </div>
           </div>
 
-          {/* Türkiye uygunluk ve dil bilgisi */}
           <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
             <span
               className={`inline-flex items-center gap-1 rounded-full px-3 py-1 font-semibold ${

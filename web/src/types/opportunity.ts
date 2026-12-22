@@ -57,6 +57,7 @@ export interface Opportunity {
   pocket_money_try_approx: number | null;
   summary_tr: string;
   details_tr: OpportunityDetailsTR;
+  image_url?: string;
   tags: string[];
   verified: boolean;
   scraped_at: string;
