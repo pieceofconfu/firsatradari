@@ -1,16 +1,16 @@
 {
   "meta": {
-    "last_updated_utc": "2026-12-22T13:25:44Z",
-    "last_updated_tsi": "22.12.2026 16:25 TSİ",
-    "total_active": 633,
-    "turkey_eligible_count": 629,
+    "last_updated_utc": "2026-12-22T22:54:57Z",
+    "last_updated_tsi": "23.12.2026 01:54 TSİ",
+    "total_active": 645,
+    "turkey_eligible_count": 641,
     "eu_only_count": 4,
     "fx_rates": {
       "base": "EUR",
-      "try_per_eur": 55.07,
-      "try_per_usd": 51.44,
+      "try_per_eur": 55.01,
+      "try_per_usd": 51.46,
       "source": "frankfurter.app",
-      "fetched_at": "2026-12-21"
+      "fetched_at": "2026-12-22"
     },
     "sources_status": [
       {
@@ -40,7 +40,7 @@
       {
         "source": "global_wp_portals",
         "status": "ok",
-        "fetched_count": 182,
+        "fetched_count": 157,
         "error": null
       },
       {
@@ -7958,6 +7958,114 @@
       "scraped_at": "2026-12-22T13:25:44Z"
     },
     {
+      "id": "eu-finance-intern-capital-marke-6aedc44c",
+      "title_tr": "Finance Intern Capital Markets Murex Stajı in Santiago, Chile",
+      "source_name": "YouthWorksHub",
+      "source_url": "https://youthworkshub.org/41964",
+      "program_type": "Staj",
+      "education_levels": [
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Kısmi Destekli",
+      "funding_badges": [
+        "Konaklama",
+        "Ulaşım"
+      ],
+      "country_code": "EU",
+      "country_tr": "Avrupa (Çeşitli Ülkeler)",
+      "country_flag": "🇪🇺",
+      "city": "Çeşitli Şehirler",
+      "deadline": "2026-12-31",
+      "start_date": "",
+      "duration_tr": "3–6 Ay",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Yeşil Pasaport Avantajlı",
+      "green_passport_friendly": true,
+      "visa_cost_covered": false,
+      "language_requirement": "Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": null,
+      "pocket_money_period": "aylık",
+      "pocket_money_try_approx": null,
+      "summary_tr": "Avrupa (Çeşitli Ülkeler) konumunda gençlik çalışmaları ve sosyal kapsayıcılık odağında düzenlenen, 3–6 ay süreli kısmi hibe destekli staj fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım.",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Yeşil (Hususi) Pasaport sahipleri 90 güne kadar kısa dönem programlarda Schengen vizesinden muaf olarak katılabilir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'YouthWorksHub' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "https://api.youthworkshub.org/media/2026/12/5768dda229884182b8be6e4f3b54067f.jpg",
+      "tags": [
+        "Staj",
+        "Kısmi Destekli",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-22T22:54:57Z"
+    },
+    {
+      "id": "es-insite-support-intern-ferrov-7de8016f",
+      "title_tr": "InSite Support Intern Ferrovial Corporate Systems Stajı in Madrid, Spain (İspanya)",
+      "source_name": "YouthWorksHub",
+      "source_url": "https://youthworkshub.org/41966",
+      "program_type": "Staj",
+      "education_levels": [
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Kısmi Destekli",
+      "funding_badges": [
+        "Konaklama",
+        "Ulaşım"
+      ],
+      "country_code": "ES",
+      "country_tr": "İspanya",
+      "country_flag": "🇪🇸",
+      "city": "Çeşitli Şehirler",
+      "deadline": "2026-12-31",
+      "start_date": "",
+      "duration_tr": "3–6 Ay",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Yeşil Pasaport Avantajlı",
+      "green_passport_friendly": true,
+      "visa_cost_covered": false,
+      "language_requirement": "Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": null,
+      "pocket_money_period": "aylık",
+      "pocket_money_try_approx": null,
+      "summary_tr": "İspanya konumunda gençlik çalışmaları ve sosyal kapsayıcılık odağında düzenlenen, 3–6 ay süreli kısmi hibe destekli staj fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım.",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Yeşil (Hususi) Pasaport sahipleri 90 güne kadar kısa dönem programlarda Schengen vizesinden muaf olarak katılabilir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'YouthWorksHub' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "https://api.youthworkshub.org/media/2026/12/53242149a770482e8a71ff18da4ede94.jpg",
+      "tags": [
+        "Staj",
+        "Kısmi Destekli",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-22T22:54:57Z"
+    },
+    {
       "id": "gl-k-resel-ren-air-digital-arti-9fa23351",
       "title_tr": "Küresel ren AiR Digital Artist Residency Grants for Sculpture, Painting, Movement and Photography Arti...",
       "source_name": "YouthWorksHub",
@@ -8121,6 +8229,60 @@
       "scraped_at": "2026-12-22T13:25:44Z"
     },
     {
+      "id": "es-order-management-otd-intern--3413e507",
+      "title_tr": "Order Management OTD Intern Haier Europe Stajı in Barcelona, Spain (İspanya)",
+      "source_name": "YouthWorksHub",
+      "source_url": "https://youthworkshub.org/41965",
+      "program_type": "Staj",
+      "education_levels": [
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Kısmi Destekli",
+      "funding_badges": [
+        "Konaklama",
+        "Ulaşım"
+      ],
+      "country_code": "ES",
+      "country_tr": "İspanya",
+      "country_flag": "🇪🇸",
+      "city": "Çeşitli Şehirler",
+      "deadline": "2026-12-31",
+      "start_date": "",
+      "duration_tr": "3–6 Ay",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Yeşil Pasaport Avantajlı",
+      "green_passport_friendly": true,
+      "visa_cost_covered": false,
+      "language_requirement": "Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": null,
+      "pocket_money_period": "aylık",
+      "pocket_money_try_approx": null,
+      "summary_tr": "İspanya konumunda gençlik çalışmaları ve sosyal kapsayıcılık odağında düzenlenen, 3–6 ay süreli kısmi hibe destekli staj fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım.",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Yeşil (Hususi) Pasaport sahipleri 90 güne kadar kısa dönem programlarda Schengen vizesinden muaf olarak katılabilir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'YouthWorksHub' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "https://api.youthworkshub.org/media/2026/12/680d869711004275ae7ff2b11f6d9076.jpg",
+      "tags": [
+        "Staj",
+        "Kısmi Destekli",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-22T22:54:57Z"
+    },
+    {
       "id": "ch-uluslararas-dialogue-on-peac-ff95ab64",
       "title_tr": "Uluslararası Dialogue on Peace and Leadership 2027 Switzerland (Tam Fonlu) (İsviçre)",
       "source_name": "OpportunitiesCorners",
@@ -8174,6 +8336,60 @@
       ],
       "verified": true,
       "scraped_at": "2026-12-22T13:25:44Z"
+    },
+    {
+      "id": "ch-wto-ethics-risk-and-complian-9e89062e",
+      "title_tr": "WTO Ethics, Risk and Compliance Stajı 2027 — İsviçre – a 6-Month Uluslararası Stajı in Geneva",
+      "source_name": "OpportunitiesForYouth",
+      "source_url": "https://opportunitiesforyouth.org/2026/12/22/wto-ethics-risk-and-compliance-internship-2027-in-switzerland-apply-for-a-6-month-international-internship-in-geneva/",
+      "program_type": "Staj",
+      "education_levels": [
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Kısmi Destekli",
+      "funding_badges": [
+        "Konaklama",
+        "Ulaşım"
+      ],
+      "country_code": "CH",
+      "country_tr": "İsviçre",
+      "country_flag": "🇨🇭",
+      "city": "Cenevre",
+      "deadline": "2026-12-31",
+      "start_date": "",
+      "duration_tr": "3–6 Ay",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Yeşil Pasaport Avantajlı",
+      "green_passport_friendly": true,
+      "visa_cost_covered": false,
+      "language_requirement": "Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": null,
+      "pocket_money_period": "aylık",
+      "pocket_money_try_approx": null,
+      "summary_tr": "Cenevre, İsviçre konumunda dijital beceriler ve medya odağında düzenlenen, 3–6 ay süreli kısmi hibe destekli staj fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım.",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Yeşil (Hususi) Pasaport sahipleri 90 güne kadar kısa dönem programlarda Schengen vizesinden muaf olarak katılabilir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'OpportunitiesForYouth' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "",
+      "tags": [
+        "Staj",
+        "Kısmi Destekli",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-22T22:54:57Z"
     },
     {
       "id": "ca-wids-bursu-and-cgai-ara-t-rm-2bf4c277",
@@ -8772,6 +8988,60 @@
       ],
       "verified": true,
       "scraped_at": "2026-12-22T13:25:44Z"
+    },
+    {
+      "id": "gb-ara-t-rma-and-administrative-ea0984f0",
+      "title_tr": "Araştırma and Administrative Intern Christie's Restitution Stajı in London, United Kingdom (£26,936/ye...",
+      "source_name": "YouthWorksHub",
+      "source_url": "https://youthworkshub.org/41967",
+      "program_type": "Staj",
+      "education_levels": [
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Kısmi Destekli",
+      "funding_badges": [
+        "Konaklama",
+        "Ulaşım"
+      ],
+      "country_code": "GB",
+      "country_tr": "Birleşik Krallık",
+      "country_flag": "🇬🇧",
+      "city": "Çeşitli Şehirler",
+      "deadline": "2027-01-04",
+      "start_date": "",
+      "duration_tr": "3–6 Ay",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Belirtilmemiş",
+      "green_passport_friendly": false,
+      "visa_cost_covered": false,
+      "language_requirement": "Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": null,
+      "pocket_money_period": "aylık",
+      "pocket_money_try_approx": null,
+      "summary_tr": "Birleşik Krallık konumunda gençlik çalışmaları ve sosyal kapsayıcılık odağında düzenlenen, 3–6 ay süreli kısmi hibe destekli staj fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım.",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Bordo ve Yeşil Pasaport sahipleri için ilgili ülke konsolosluğunun güncel vize şartları kontrol edilmelidir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'YouthWorksHub' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "https://api.youthworkshub.org/media/2026/12/94dba5ab59b64f768cda316eb2dd3d1a.jpg",
+      "tags": [
+        "Staj",
+        "Kısmi Destekli",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-22T22:54:57Z"
     },
     {
       "id": "ge-esc-g-n-ll-l-k-in-georgia-ge-3938b225",
@@ -10303,6 +10573,59 @@
       ],
       "verified": true,
       "scraped_at": "2026-12-22T13:25:44Z"
+    },
+    {
+      "id": "us-columbia-sps-cuny-ara-t-rma--3ebdd6b0",
+      "title_tr": "Columbia SPS CUNY Araştırma / Burs Programı 2027 — ABD – Tam Fonlu Master’s Bursu",
+      "source_name": "OYA Opportunities",
+      "source_url": "https://oyaop.com/opportunity/scholarships-and-fellowships/columbia-sps-cuny-fellowship-2027-in-the-usa-fully-funded-masters-scholarship/",
+      "program_type": "Burs",
+      "education_levels": [
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Tam Fonlu / Ücretsiz",
+      "funding_badges": [
+        "Konaklama"
+      ],
+      "country_code": "US",
+      "country_tr": "ABD",
+      "country_flag": "🇺🇸",
+      "city": "New York",
+      "deadline": "2027-01-07",
+      "start_date": "",
+      "duration_tr": "1–2 Yıl",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Belirtilmemiş",
+      "green_passport_friendly": false,
+      "visa_cost_covered": false,
+      "language_requirement": "Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": null,
+      "pocket_money_period": "toplam",
+      "pocket_money_try_approx": null,
+      "summary_tr": "New York, ABD konumunda yapay zeka ve teknoloji odağında düzenlenen, 1–2 yıl süreli tam fonlu / ücretsiz burs fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Konaklama.",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Bordo ve Yeşil Pasaport sahipleri için ilgili ülke konsolosluğunun güncel vize şartları kontrol edilmelidir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'OYA Opportunities' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "",
+      "tags": [
+        "Burs",
+        "Tam Fonlu",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-22T22:54:57Z"
     },
     {
       "id": "gb-commonwealth-shared-bursu-20-55053b38",
@@ -29660,6 +29983,114 @@
       "scraped_at": "2026-12-22T13:25:44Z"
     },
     {
+      "id": "eu-harvard-kennedy-school-carr--8725e203",
+      "title_tr": "Harvard Kennedy School Carr-Ryan Center Araştırma / Burs Programı 2027–2028",
+      "source_name": "OpportunitiesForYouth",
+      "source_url": "https://opportunitiesforyouth.org/2026/12/22/harvard-kennedy-school-carr-ryan-center-fellowship-2027-2028-apply-for-a-human-rights-research-fellowship-at-harvard-university/",
+      "program_type": "Burs",
+      "education_levels": [
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Kısmi Destekli",
+      "funding_badges": [
+        "Konaklama",
+        "Ulaşım"
+      ],
+      "country_code": "EU",
+      "country_tr": "Avrupa (Çoklu Ülke)",
+      "country_flag": "🇪🇺",
+      "city": "Çeşitli Şehirler",
+      "deadline": "2027-02-28",
+      "start_date": "",
+      "duration_tr": "1–2 Yıl",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Yeşil Pasaport Avantajlı",
+      "green_passport_friendly": true,
+      "visa_cost_covered": false,
+      "language_requirement": "Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": null,
+      "pocket_money_period": "toplam",
+      "pocket_money_try_approx": null,
+      "summary_tr": "Avrupa (Çoklu Ülke) konumunda sanat ve yaratıcı atölyeler odağında düzenlenen, 1–2 yıl süreli kısmi hibe destekli burs fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım.",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Yeşil (Hususi) Pasaport sahipleri 90 güne kadar kısa dönem programlarda Schengen vizesinden muaf olarak katılabilir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'OpportunitiesForYouth' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "",
+      "tags": [
+        "Burs",
+        "Kısmi Destekli",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-22T22:54:57Z"
+    },
+    {
+      "id": "cn-products-digital-solutions-i-4e3855d2",
+      "title_tr": "Products/Digital Solutions Intern Christie's Marketing Team Stajı in Hong Kong (HKD50/hour) (Çin)",
+      "source_name": "YouthWorksHub",
+      "source_url": "https://youthworkshub.org/41969",
+      "program_type": "Staj",
+      "education_levels": [
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Kısmi Destekli",
+      "funding_badges": [
+        "Konaklama",
+        "Ulaşım"
+      ],
+      "country_code": "CN",
+      "country_tr": "Çin",
+      "country_flag": "🇨🇳",
+      "city": "Çeşitli Şehirler",
+      "deadline": "2027-02-28",
+      "start_date": "",
+      "duration_tr": "3–6 Ay",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Belirtilmemiş",
+      "green_passport_friendly": false,
+      "visa_cost_covered": false,
+      "language_requirement": "Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": null,
+      "pocket_money_period": "aylık",
+      "pocket_money_try_approx": null,
+      "summary_tr": "Çin konumunda dijital beceriler ve medya odağında düzenlenen, 3–6 ay süreli kısmi hibe destekli staj fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım.",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Bordo ve Yeşil Pasaport sahipleri için ilgili ülke konsolosluğunun güncel vize şartları kontrol edilmelidir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'YouthWorksHub' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "https://api.youthworkshub.org/media/2026/12/a68da88af343403ca7cba421d0f7513c.jpg",
+      "tags": [
+        "Staj",
+        "Kısmi Destekli",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-22T22:54:57Z"
+    },
+    {
       "id": "jp-program-japonya-fast-retaili-9ef521bb",
       "title_tr": "Programı — Japonya Fast Retailing (UNIQLO) Küresel Management Programı: 6-Day Business Leadership Prog...",
       "source_name": "YouthWorksHub",
@@ -29767,6 +30198,60 @@
       ],
       "verified": true,
       "scraped_at": "2026-12-22T13:25:44Z"
+    },
+    {
+      "id": "cn-video-production-intern-chri-2f422125",
+      "title_tr": "Video Production Intern Christie's Video Production Team Stajı in Hong Kong (HKD50/hour) (Çin)",
+      "source_name": "YouthWorksHub",
+      "source_url": "https://youthworkshub.org/41968",
+      "program_type": "Staj",
+      "education_levels": [
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Kısmi Destekli",
+      "funding_badges": [
+        "Konaklama",
+        "Ulaşım"
+      ],
+      "country_code": "CN",
+      "country_tr": "Çin",
+      "country_flag": "🇨🇳",
+      "city": "Çeşitli Şehirler",
+      "deadline": "2027-02-28",
+      "start_date": "",
+      "duration_tr": "3–6 Ay",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Belirtilmemiş",
+      "green_passport_friendly": false,
+      "visa_cost_covered": false,
+      "language_requirement": "Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": null,
+      "pocket_money_period": "aylık",
+      "pocket_money_try_approx": null,
+      "summary_tr": "Çin konumunda gençlik çalışmaları ve sosyal kapsayıcılık odağında düzenlenen, 3–6 ay süreli kısmi hibe destekli staj fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım.",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Bordo ve Yeşil Pasaport sahipleri için ilgili ülke konsolosluğunun güncel vize şartları kontrol edilmelidir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'YouthWorksHub' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "https://api.youthworkshub.org/media/2026/12/2bdaa625b5dc4df5bda08c279d3db056.jpg",
+      "tags": [
+        "Staj",
+        "Kısmi Destekli",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-22T22:54:57Z"
     },
     {
       "id": "gl-ai-ara-t-rma-ara-t-rma-burs--f1efb151",
@@ -32333,6 +32818,60 @@
       "scraped_at": "2026-12-22T13:25:44Z"
     },
     {
+      "id": "nl-manufacturing-and-engineerin-5d5fbfb9",
+      "title_tr": "Manufacturing and Engineering Campus Stajı Talent Pool Dow Stajı in Terneuzen, Netherlands (Hollanda)",
+      "source_name": "YouthWorksHub",
+      "source_url": "https://youthworkshub.org/41970",
+      "program_type": "Staj",
+      "education_levels": [
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Kısmi Destekli",
+      "funding_badges": [
+        "Konaklama",
+        "Ulaşım"
+      ],
+      "country_code": "NL",
+      "country_tr": "Hollanda",
+      "country_flag": "🇳🇱",
+      "city": "Çeşitli Şehirler",
+      "deadline": "2027-03-31",
+      "start_date": "",
+      "duration_tr": "3–6 Ay",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Yeşil Pasaport Avantajlı",
+      "green_passport_friendly": true,
+      "visa_cost_covered": false,
+      "language_requirement": "Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": null,
+      "pocket_money_period": "aylık",
+      "pocket_money_try_approx": null,
+      "summary_tr": "Hollanda konumunda gençlik çalışmaları ve sosyal kapsayıcılık odağında düzenlenen, 3–6 ay süreli kısmi hibe destekli staj fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım.",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Yeşil (Hususi) Pasaport sahipleri 90 güne kadar kısa dönem programlarda Schengen vizesinden muaf olarak katılabilir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'YouthWorksHub' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "https://api.youthworkshub.org/media/2026/12/79f74a6d4a024aeaaaf32bc271a87dbb.jpg",
+      "tags": [
+        "Staj",
+        "Kısmi Destekli",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-22T22:54:57Z"
+    },
+    {
       "id": "gl-uluslararas-children-s-peace-64339d82",
       "title_tr": "Uluslararası Children's Peace Prize Nominations for Young Changemakers Fighting for Children's Rights...",
       "source_name": "YouthWorksHub",
@@ -34009,6 +34548,114 @@
       ],
       "verified": true,
       "scraped_at": "2026-12-22T13:25:44Z"
+    },
+    {
+      "id": "de-advanced-digital-science-and-c782a118",
+      "title_tr": "Advanced Digital Science and Engineering Campus Intern Dow R&D Stajı in Wiesbaden, Germany (Almanya)",
+      "source_name": "YouthWorksHub",
+      "source_url": "https://youthworkshub.org/41971",
+      "program_type": "Staj",
+      "education_levels": [
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Kısmi Destekli",
+      "funding_badges": [
+        "Konaklama",
+        "Ulaşım"
+      ],
+      "country_code": "DE",
+      "country_tr": "Almanya",
+      "country_flag": "🇩🇪",
+      "city": "Çeşitli Şehirler",
+      "deadline": "2027-08-31",
+      "start_date": "",
+      "duration_tr": "3–6 Ay",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Yeşil Pasaport Avantajlı",
+      "green_passport_friendly": true,
+      "visa_cost_covered": false,
+      "language_requirement": "Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": null,
+      "pocket_money_period": "aylık",
+      "pocket_money_try_approx": null,
+      "summary_tr": "Almanya konumunda dijital beceriler ve medya odağında düzenlenen, 3–6 ay süreli kısmi hibe destekli staj fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım.",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Yeşil (Hususi) Pasaport sahipleri 90 güne kadar kısa dönem programlarda Schengen vizesinden muaf olarak katılabilir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'YouthWorksHub' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "https://api.youthworkshub.org/media/2026/12/0a0a212c5b024729b3f80f47c6bad4a0.jpg",
+      "tags": [
+        "Staj",
+        "Kısmi Destekli",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-22T22:54:57Z"
+    },
+    {
+      "id": "nl-ara-t-rma-and-development-ca-ec13b3bc",
+      "title_tr": "Araştırma and Development Campus Stajı Talent Pool Dow Stajı in Terneuzen, Netherlands (Hollanda)",
+      "source_name": "YouthWorksHub",
+      "source_url": "https://youthworkshub.org/41972",
+      "program_type": "Staj",
+      "education_levels": [
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Kısmi Destekli",
+      "funding_badges": [
+        "Konaklama",
+        "Ulaşım"
+      ],
+      "country_code": "NL",
+      "country_tr": "Hollanda",
+      "country_flag": "🇳🇱",
+      "city": "Çeşitli Şehirler",
+      "deadline": "2027-08-31",
+      "start_date": "",
+      "duration_tr": "3–6 Ay",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Yeşil Pasaport Avantajlı",
+      "green_passport_friendly": true,
+      "visa_cost_covered": false,
+      "language_requirement": "Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": null,
+      "pocket_money_period": "aylık",
+      "pocket_money_try_approx": null,
+      "summary_tr": "Hollanda konumunda gençlik çalışmaları ve sosyal kapsayıcılık odağında düzenlenen, 3–6 ay süreli kısmi hibe destekli staj fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım.",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Yeşil (Hususi) Pasaport sahipleri 90 güne kadar kısa dönem programlarda Schengen vizesinden muaf olarak katılabilir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'YouthWorksHub' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "https://api.youthworkshub.org/media/2026/12/af529137b7764a69adaf415bec58b7be.jpg",
+      "tags": [
+        "Staj",
+        "Kısmi Destekli",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-22T22:54:57Z"
     },
     {
       "id": "gb-bursu-birle-ik-krall-k-niver-f17a9be8",
