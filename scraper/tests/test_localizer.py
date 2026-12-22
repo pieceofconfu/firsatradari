@@ -67,9 +67,19 @@ class TestLocalizer(unittest.TestCase):
         )
         self.assertIn("Cep Harçlığı", localize_funding_badges(tr_raw, "ESC Gönüllülük"))
 
+        # 'UNESCO' veya 'description' içindeki 'esc' alt dizesi yanlışlıkla ESC Gönüllülük olmamalı
+        unesco_raw = RawOpportunity(
+            source_name="Scholars4Dev",
+            source_url="https://example.org/unesco-scholarship",
+            title="UNESCO Graduate Scholarship 2027",
+            description="Full description of master scholarship.",
+            deadline="2027-05-01",
+        )
+        self.assertEqual(detect_program_type(unesco_raw), "Burs")
+
         title_tr = localize_title(raw, "Portekiz", "Lizbon", ptype)
-        self.assertIn("Lizbon", title_tr)
-        self.assertIn("ESC Gönüllülük", title_tr)
+        self.assertIn("Portekiz", title_tr)
+        self.assertIn("Gönüllülük", title_tr)
         self.assertNotIn("Volunteering", title_tr)
 
     def test_visa_and_education_detection_edge_cases(self) -> None:

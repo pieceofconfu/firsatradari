@@ -20,9 +20,11 @@ from scraper.models import Opportunity, OpportunityDetailsTR, RawOpportunity, So
 from scraper.normalizer import is_expired, normalize_opportunity
 from scraper.social_formatter import build_social_feed
 from scraper.sources import (
+    fetch_ab_ilan,
     fetch_european_youth_portal,
     fetch_salto_youth,
     fetch_ulusal_ajans,
+    fetch_wp_opportunity_feeds,
     fetch_youth_work_hub,
     get_seed_opportunities,
 )
@@ -112,8 +114,10 @@ def run_pipeline(
         sources_status.append(SourceStatus(source="verified_seed_catalog", status="ok", fetched_count=len(seed_items)))
 
     live_sources: list[tuple[str, Callable[[], list[RawOpportunity]]]] = [
-        ("european_youth_portal", fetch_european_youth_portal),
+        ("ab_ilan_tr", fetch_ab_ilan),
         ("salto_youth", fetch_salto_youth),
+        ("global_wp_portals", fetch_wp_opportunity_feeds),
+        ("european_youth_portal", fetch_european_youth_portal),
         ("ulusal_ajans", fetch_ulusal_ajans),
         ("youth_work_hub", fetch_youth_work_hub),
     ]

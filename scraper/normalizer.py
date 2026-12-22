@@ -33,6 +33,21 @@ EU_ONLY_MARKERS = (
     "sadece ab vatandaşları",
 )
 
+NON_TURKEY_REGION_MARKERS = (
+    "across africa",
+    "african citizens",
+    "african nationals",
+    "african youth",
+    "sub-saharan africa",
+    "u.s. citizens only",
+    "us citizens only",
+    "american citizens only",
+    "canadian citizens only",
+    "uk citizens only",
+    "indian nationals only",
+    "nigerian students only",
+)
+
 
 def parse_iso_date(date_str: str) -> date | None:
     """YYYY-MM-DD, DD.MM.YYYY veya DD/MM/YYYY formatlarını date nesnesine çevirir."""
@@ -74,6 +89,8 @@ def evaluate_turkey_eligibility(raw: RawOpportunity, program_type: str) -> tuple
     combined = f"{raw.title} {raw.description}".lower()
     if raw.eu_only or any(marker in combined for marker in EU_ONLY_MARKERS):
         return False, "Sadece AB"
+    if any(marker in combined for marker in NON_TURKEY_REGION_MARKERS):
+        return False, "Bölge Kısıtlı (TR Dışı)"
 
     if raw.eligible_countries:
         lowered_countries = {c.strip().lower() for c in raw.eligible_countries}

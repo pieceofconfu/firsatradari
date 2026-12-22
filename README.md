@@ -11,6 +11,15 @@ Türkiye’deki **lise, üniversite ve yeni mezun gençler** için doğrulanmı�
 - **Günde 2 Kez Otomatik Tarama:** GitHub Actions (`cron: '0 6,18 * * *'`) ile günde 2 kez tarama, süresi dolanları temizleme, tekilleştirme ve paylaşıma hazır Instagram/Telegram/WhatsApp içerikleri (`public/data/social_feed.json`).
 - **Sıfır Sunucu & Sıfır Veritabanı Maliyeti:** Statik JSON + Vite/React/Tailwind; GitHub Pages, Cloudflare Pages veya Vercel üzerinde tamamen ücretsiz çalışır.
 
+## Canlı Taranan Kaynaklar
+
+- **AB-İlan (Türkiye)** — Erasmus+, ESC gönüllülük, gençlik değişimi ve burs duyuruları
+- **SALTO-YOUTH (Erasmus+)** — Avrupa Eğitim ve Gençlik Takvimi (çok sayfalı tarama)
+- **Avrupa Gençlik Portalı (ESC)** — Avrupa Dayanışma Programı gönüllülük fırsatları
+- **Türkiye Ulusal Ajansı** — Resmi Erasmus+ / ESC çağrıları
+- **Küresel Gençlik ve Burs Portalları (Açık JSON REST API):** OpportunitiesForYouth, OpportunitiesCorners, OpportunityDesk, Scholars4Dev, YouthOpportunitiesHub, OYA Opportunities
+- **Canlı Döviz Kuru:** `frankfurter.app` (EUR/TRY ve USD/TRY)
+
 ## Proje Yapısı
 
 ```text

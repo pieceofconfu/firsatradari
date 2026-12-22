@@ -1,8 +1,7 @@
 """Sıfır maliyetli kural tabanlı Türkçe yerelleştirme ve şablon sentezleyici.
 
-Harici ücretli LLM API'si gerektirmez; ham İngilizce alanları ve etiketleri
-doğal, genç dostu Türkçeye dönüştürür. İsteğe bağlı ücretsiz LLM kancası
-ortam değişkeni ile açılabilir (varsayılan: kapalı).
+Harici ücretli LLM API'si gerektirmez; ham İngilizce alanları ve başlıkları
+program/kurum adını koruyarak doğal, genç dostu Türkçeye dönüştürür.
 """
 
 from __future__ import annotations
@@ -93,18 +92,57 @@ COUNTRY_MAP: dict[str, tuple[str, str, str, bool]] = {
     "switzerland": ("CH", "İsviçre", "🇨🇭", True),
     "isviçre": ("CH", "İsviçre", "🇨🇭", True),
     "ch": ("CH", "İsviçre", "🇨🇭", True),
+    "luxembourg": ("LU", "Lüksemburg", "🇱🇺", True),
+    "lüksemburg": ("LU", "Lüksemburg", "🇱🇺", True),
+    "iceland": ("IS", "İzlanda", "🇮🇸", True),
+    "izlanda": ("IS", "İzlanda", "🇮🇸", True),
+    "malta": ("MT", "Malta", "🇲🇹", True),
     "united kingdom": ("GB", "Birleşik Krallık", "🇬🇧", False),
     "uk": ("GB", "Birleşik Krallık", "🇬🇧", False),
+    "england": ("GB", "Birleşik Krallık", "🇬🇧", False),
+    "scotland": ("GB", "Birleşik Krallık", "🇬🇧", False),
     "birleşik krallık": ("GB", "Birleşik Krallık", "🇬🇧", False),
+    "ingiltere": ("GB", "Birleşik Krallık", "🇬🇧", False),
     "ireland": ("IE", "İrlanda", "🇮🇪", False),
     "irlanda": ("IE", "İrlanda", "🇮🇪", False),
     "south korea": ("KR", "Güney Kore", "🇰🇷", False),
+    "korea": ("KR", "Güney Kore", "🇰🇷", False),
     "güney kore": ("KR", "Güney Kore", "🇰🇷", False),
     "japan": ("JP", "Japonya", "🇯🇵", False),
     "japonya": ("JP", "Japonya", "🇯🇵", False),
     "usa": ("US", "ABD", "🇺🇸", False),
     "united states": ("US", "ABD", "🇺🇸", False),
+    "america": ("US", "ABD", "🇺🇸", False),
     "abd": ("US", "ABD", "🇺🇸", False),
+    "canada": ("CA", "Kanada", "🇨🇦", False),
+    "kanada": ("CA", "Kanada", "🇨🇦", False),
+    "australia": ("AU", "Avustralya", "🇦🇺", False),
+    "avustralya": ("AU", "Avustralya", "🇦🇺", False),
+    "new zealand": ("NZ", "Yeni Zelanda", "🇳🇿", False),
+    "singapore": ("SG", "Singapur", "🇸🇬", False),
+    "singapur": ("SG", "Singapur", "🇸🇬", False),
+    "china": ("CN", "Çin", "🇨🇳", False),
+    "çin": ("CN", "Çin", "🇨🇳", False),
+    "taiwan": ("TW", "Tayvan", "🇹🇼", False),
+    "tayvan": ("TW", "Tayvan", "🇹🇼", False),
+    "malaysia": ("MY", "Malezya", "🇲🇾", False),
+    "malezya": ("MY", "Malezya", "🇲🇾", False),
+    "azerbaijan": ("AZ", "Azerbaycan", "🇦🇿", False),
+    "azerbaycan": ("AZ", "Azerbaycan", "🇦🇿", False),
+    "georgia": ("GE", "Gürcistan", "🇬🇪", False),
+    "gürcistan": ("GE", "Gürcistan", "🇬🇪", False),
+    "qatar": ("QA", "Katar", "🇶🇦", False),
+    "katar": ("QA", "Katar", "🇶🇦", False),
+    "uae": ("AE", "BAE", "🇦🇪", False),
+    "dubai": ("AE", "BAE", "🇦🇪", False),
+    "thailand": ("TH", "Tayland", "🇹🇭", False),
+    "serbia": ("RS", "Sırbistan", "🇷🇸", False),
+    "bosnia": ("BA", "Bosna-Hersek", "🇧🇦", False),
+    "turkey": ("TR", "Türkiye", "🇹🇷", False),
+    "türkiye": ("TR", "Türkiye", "🇹🇷", False),
+    "remote": ("GL", "Çevrimiçi / Uluslararası", "🌍", False),
+    "online": ("GL", "Çevrimiçi / Uluslararası", "🌍", False),
+    "worldwide": ("GL", "Uluslararası (Çoklu Ülke)", "🌍", False),
     "europe": ("EU", "Avrupa (Çoklu Ülke)", "🇪🇺", True),
     "avrupa": ("EU", "Avrupa (Çoklu Ülke)", "🇪🇺", True),
 }
@@ -137,26 +175,123 @@ CITY_TR_MAP: dict[str, str] = {
     "madrid": "Madrid",
     "berlin": "Berlin",
     "paris": "Paris",
+    "bonn": "Bonn",
+    "baku": "Bakü",
+    "dublin": "Dublin",
+    "oslo": "Oslo",
+    "helsinki": "Helsinki",
+    "krakow": "Krakow",
+    "oxford": "Oxford",
+    "cambridge": "Cambridge",
+    "toronto": "Toronto",
+    "sydney": "Sidney",
+    "melbourne": "Melbourne",
+    "new york": "New York",
+    "washington": "Washington",
+    "doha": "Doha",
 }
 
 TOPIC_KEYWORDS_TR: list[tuple[str, str]] = [
     ("environment", "çevre ve sürdürülebilirlik"),
     ("climate", "iklim eylemi ve doğa koruma"),
+    ("ocean", "iklim ve okyanus koruma"),
     ("sustainability", "sürdürülebilirlik"),
     ("digital", "dijital beceriler ve medya"),
     ("media", "medya okuryazarlığı ve iletişim"),
     ("culture", "kültür-sanat ve topluluk etkinlikleri"),
     ("art", "sanat ve yaratıcı atölyeler"),
+    ("peace", "barış eğitimi ve arabuluculuk"),
+    ("migration", "göç, kapsayıcılık ve topluluk"),
     ("youth", "gençlik çalışmaları ve sosyal kapsayıcılık"),
     ("inclusion", "sosyal kapsayıcılık ve eşitlik"),
     ("sport", "spor ve sağlıklı yaşam"),
-    ("education", "yaygın eğitim ve atölye kolaylaştırıcılığı"),
+    ("education", "eğitim ve akademik gelişim"),
     ("entrepreneurship", "girişimcilik ve kariyer becerileri"),
+    ("leadership", "liderlik ve küresel gençlik"),
     ("ai", "yapay zeka ve teknoloji"),
     ("robotics", "robotik ve mühendislik"),
     ("research", "akademik araştırma ve laboratuvar çalışmaları"),
     ("human rights", "insan hakları ve aktif vatandaşlık"),
+    ("health", "sağlık bilimleri ve kamu sağlığı"),
+    ("policy", "kamu politikası ve uluslararası ilişkiler"),
     ("volunteer", "toplumsal dayanışma ve gönüllülük"),
+]
+
+# İngilizce başlıkları kurum/program adını koruyarak doğal Türkçeye çeviren kurallar
+TITLE_PHRASE_MAP: list[tuple[str, str]] = [
+    (r"\bfully[\s-]?funded\b", "Tam Fonlu"),
+    (r"\bpartially[\s-]?funded\b", "Kısmi Destekli"),
+    (r"\bpaid\b", "Ücretli"),
+    (r"\bfree\b", "Ücretsiz"),
+    (r"\bsummer\s+school\b", "Yaz Okulu"),
+    (r"\bwinter\s+school\b", "Kış Okulu"),
+    (r"\byouth\s+exchange\b", "Gençlik Değişimi"),
+    (r"\btraining\s+course\b", "Eğitim Kursu"),
+    (r"\btraining\s+for\s+trainers\b", "Eğitmen Eğitimi"),
+    (r"\bvolunteer(?:ing)?\s+fellowship\b", "Gönüllülük Programı"),
+    (r"\bvolunteering\b", "Gönüllülük"),
+    (r"\bvolunteer\b", "Gönüllülük"),
+    (r"\bscholarships?\b", "Bursu"),
+    (r"\binternships?\b", "Stajı"),
+    (r"\btraineeships?\b", "Stajı"),
+    (r"\bfellowships?\b", "Araştırma / Burs Programı"),
+    (r"\bexchange\s+program(?:me)?\b", "Değişim Programı"),
+    (r"\bmaster(?:'s)?\s+degree\b", "Yüksek Lisans"),
+    (r"\bundergraduate\b", "Lisans"),
+    (r"\bpostgraduate\b", "Lisansüstü"),
+    (r"\bgraduate\b", "Lisansüstü"),
+    (r"\bdoctoral|phd\b", "Doktora"),
+    (r"\bresearch\b", "Araştırma"),
+    (r"\binternational\b", "Uluslararası"),
+    (r"\bglobal\b", "Küresel"),
+    (r"\beuropean\b", "Avrupa"),
+    (r"\bgovernment\b", "Hükümet"),
+    (r"\buniversity\b", "Üniversitesi"),
+    (r"\byouth\s+workers?\b", "Gençlik Çalışanları"),
+    (r"\byouth\s+camp\b", "Gençlik Kampı"),
+    (r"\bcamp\b", "Kampı"),
+    (r"\bsummit\b", "Zirvesi"),
+    (r"\bconference\b", "Konferansı"),
+    (r"\bprogram(?:me)?\b", "Programı"),
+    (r"\bremote\b", "Uzaktan"),
+    (r"\bworldwide\b", "Dünya Çapında"),
+    (r"\bfor\s+international\s+students\b", "(Uluslararası Öğrenciler)"),
+    (r"\bapply\s+now\b", ""),
+    (r"\bapplications?\s+(?:are\s+)?open\b", ""),
+    (r"\bapply\s+for\b", ""),
+    (r"\bin\s+germany\b", "— Almanya"),
+    (r"\bin\s+usa\b", "— ABD"),
+    (r"\bin\s+the\s+usa\b", "— ABD"),
+    (r"\bin\s+united\s+states\b", "— ABD"),
+    (r"\bin\s+uk\b", "— Birleşik Krallık"),
+    (r"\bin\s+the\s+uk\b", "— Birleşik Krallık"),
+    (r"\bin\s+united\s+kingdom\b", "— Birleşik Krallık"),
+    (r"\bin\s+italy\b", "— İtalya"),
+    (r"\bin\s+france\b", "— Fransa"),
+    (r"\bin\s+spain\b", "— İspanya"),
+    (r"\bin\s+japan\b", "— Japonya"),
+    (r"\bin\s+south\s+korea\b", "— Güney Kore"),
+    (r"\bin\s+korea\b", "— Güney Kore"),
+    (r"\bin\s+canada\b", "— Kanada"),
+    (r"\bin\s+australia\b", "— Avustralya"),
+    (r"\bin\s+switzerland\b", "— İsviçre"),
+    (r"\bin\s+sweden\b", "— İsveç"),
+    (r"\bin\s+netherlands\b", "— Hollanda"),
+    (r"\bin\s+belgium\b", "— Belçika"),
+    (r"\bin\s+austria\b", "— Avusturya"),
+    (r"\bin\s+poland\b", "— Polonya"),
+    (r"\bin\s+portugal\b", "— Portekiz"),
+    (r"\bin\s+hungary\b", "— Macaristan"),
+    (r"\bin\s+malaysia\b", "— Malezya"),
+    (r"\bin\s+azerbaijan\b", "— Azerbaycan"),
+    (r"\bin\s+china\b", "— Çin"),
+    (r"\bin\s+singapore\b", "— Singapur"),
+    (r"\bin\s+qatar\b", "— Katar"),
+    (r"\bin\s+denmark\b", "— Danimarka"),
+    (r"\bin\s+finland\b", "— Finlandiya"),
+    (r"\bin\s+norway\b", "— Norveç"),
+    (r"\bin\s+greece\b", "— Yunanistan"),
+    (r"\bin\s+europe\b", "— Avrupa"),
 ]
 
 
@@ -167,10 +302,36 @@ def resolve_country(country_raw: str) -> tuple[str, str, str, bool]:
         return COUNTRY_MAP[cleaned]
 
     for key, info in COUNTRY_MAP.items():
-        if len(key) >= 4 and key in cleaned:
+        if len(key) >= 4 and re.search(rf"\b{re.escape(key)}\b", cleaned):
             return info
 
     return ("EU", "Avrupa (Çeşitli Ülkeler)", "🇪🇺", True)
+
+
+def detect_country_from_text(text: str) -> str:
+    """Başlık veya içerikten geçen ilk ülke adını çıkarır."""
+    lowered = (text or "").lower()
+    for key in COUNTRY_MAP:
+        if len(key) < 4 or key in ("europe", "avrupa", "worldwide", "remote", "online", "turkey", "türkiye"):
+            continue
+        if re.search(rf"\b{re.escape(key)}\b", lowered):
+            return key
+    if re.search(r"\b(usa|u\.s\.a\.|u\.s\.)\b", lowered):
+        return "usa"
+    if re.search(r"\b(uk|u\.k\.)\b", lowered):
+        return "uk"
+    if re.search(r"\b(remote|online)\b", lowered):
+        return "remote"
+    return "europe"
+
+
+def detect_city_from_text(text: str) -> str:
+    """Metin içinde bilinen bir şehir adı geçiyorsa Türkçesini döner."""
+    lowered = (text or "").lower()
+    for en_city, tr_city in CITY_TR_MAP.items():
+        if re.search(rf"\b{re.escape(en_city)}\b", lowered):
+            return tr_city
+    return ""
 
 
 def localize_city(city_raw: str) -> str:
@@ -184,15 +345,17 @@ def localize_city(city_raw: str) -> str:
 def detect_program_type(raw: RawOpportunity) -> str:
     """Program türünü 5 standart Türkçe kategoriden birine eşler."""
     combined = f"{raw.program_type_hint} {raw.title} {raw.description}".lower()
-    if any(k in combined for k in ("esc", "solidarity corps", "gönüllülük", "volunteering")):
+    if re.search(r"\besc\b", combined) or any(
+        k in combined for k in ("solidarity corps", "avrupa dayanışma", "gönüllülük", "volunteering", "volunteer")
+    ):
         return "ESC Gönüllülük"
-    if any(k in combined for k in ("youth exchange", "gençlik değişimi", "training course", "eğitim kursu")):
-        return "Gençlik Değişimi"
-    if any(k in combined for k in ("summer school", "yaz okulu", "winter school", "kamp")):
+    if any(k in combined for k in ("summer school", "yaz okulu", "winter school", "kış okulu", "youth camp", "kamp")):
         return "Yaz Okulu"
     if any(k in combined for k in ("internship", "traineeship", "staj")):
         return "Staj"
-    if any(k in combined for k in ("scholarship", "fellowship", "burs", "master", "phd", "erasmus mundus")):
+    if any(k in combined for k in ("youth exchange", "gençlik değişimi", "training course", "eğitim kursu", "salto", "summit", "youth workers")):
+        return "Gençlik Değişimi"
+    if any(k in combined for k in ("scholarship", "fellowship", "burs", "master", "phd", "erasmus mundus", "grant", "ugrad")):
         return "Burs"
     return "Gençlik Değişimi"
 
@@ -205,11 +368,11 @@ def detect_education_levels(raw: RawOpportunity, age_min: int, age_max: int, pro
     combined = f"{raw.title} {raw.description}".lower()
     levels: list[str] = []
 
-    if age_min <= 17 or any(k in combined for k in ("high school", "lise", "16-", "15-", "14-")):
+    if age_min <= 17 or any(k in combined for k in ("high school", "lise", "16-", "15-", "14-", "secondary school")):
         levels.append("Lise")
-    if any(k in combined for k in ("undergraduate", "university", "üniversite", "student", "bachelor")) or age_min <= 22:
+    if any(k in combined for k in ("undergraduate", "university", "üniversite", "student", "bachelor", "lisans")) or age_min <= 22:
         levels.append("Üniversite")
-    if any(k in combined for k in ("graduate", "yeni mezun", "master", "young professional")) or age_max >= 24:
+    if any(k in combined for k in ("graduate", "yeni mezun", "master", "phd", "fellowship", "young professional", "yüksek lisans")) or age_max >= 24:
         levels.append("Yeni Mezun")
 
     if program_type == "ESC Gönüllülük" and not levels:
@@ -223,10 +386,10 @@ def localize_funding_badges(raw: RawOpportunity, program_type: str) -> list[str]
     badges: list[str] = []
 
     rules = [
-        ("Konaklama", ("accommodation", "housing", "lodging", "konaklama", "dorm", "yurt")),
-        ("Ulaşım", ("travel", "flight", "ulaşım", "uçak", "bilet")),
+        ("Konaklama", ("accommodation", "housing", "lodging", "konaklama", "dorm", "yurt", "tuition")),
+        ("Ulaşım", ("travel", "flight", "airfare", "ulaşım", "uçak", "bilet")),
         ("Yemek", ("food", "meal", "board", "yemek")),
-        ("Cep Harçlığı", ("pocket money", "allowance", "stipend", "harçl", "maaş", "bursu")),
+        ("Cep Harçlığı", ("pocket money", "allowance", "stipend", "harçl", "maaş", "bursu", "grant", "salary", "eur ", "usd ", "$")),
     ]
     for label, keywords in rules:
         if any(k in combined for k in keywords):
@@ -247,9 +410,9 @@ def detect_funding_status(raw: RawOpportunity, badges: list[str]) -> str:
         return raw.funding_status
 
     combined = f"{raw.funding_status} {raw.title} {raw.description}".lower()
-    if any(k in combined for k in ("partial", "kısmi", "co-funded", "participation fee", "katılım ücreti")):
+    if any(k in combined for k in ("partial", "kısmi", "co-funded", "participation fee", "katılım ücreti", "self-funded")):
         return "Kısmi Destekli"
-    if len(badges) >= 3 or any(k in combined for k in ("fully funded", "tam fonlu", "100%", "ücretsiz", "esc", "erasmus+")):
+    if len(badges) >= 3 or any(k in combined for k in ("fully funded", "fully-funded", "tam fonlu", "100%", "ücretsiz", "esc", "erasmus+", "stipend", "paid")):
         return "Tam Fonlu / Ücretsiz"
     return "Kısmi Destekli"
 
@@ -290,20 +453,34 @@ def detect_topic_tr(text: str) -> str:
 
 
 def localize_title(raw: RawOpportunity, country_tr: str, city_tr: str, program_type: str) -> str:
-    """Başlık zaten Türkçeyse korur; İngilizceyse temiz, doğal Türkçe başlık üretir."""
+    """Başlık zaten Türkçeyse korur; İngilizceyse kurum/program adını koruyarak Türkçeleştirir."""
+    cleaned_raw = re.sub(r"\s+", " ", (raw.title or "").strip())
     if raw.already_localized:
-        return raw.title.strip()
+        return cleaned_raw
 
-    topic_tr = detect_topic_tr(f"{raw.title} {raw.description}")
-    place = city_tr if city_tr != "Çeşitli Şehirler" else country_tr
-    templates = {
-        "ESC Gönüllülük": f"{place} ({country_tr}) — {topic_tr.capitalize()} ESC Gönüllülük Programı",
-        "Gençlik Değişimi": f"{place} ({country_tr}) — {topic_tr.capitalize()} Erasmus+ Gençlik Değişimi",
-        "Yaz Okulu": f"{country_tr} — {topic_tr.capitalize()} Uluslararası Yaz Okulu",
-        "Staj": f"{place} ({country_tr}) — {topic_tr.capitalize()} Fonlu Staj Fırsatı",
-        "Burs": f"{country_tr} — {topic_tr.capitalize()} Uluslararası Burs Programı",
-    }
-    return templates.get(program_type, f"{country_tr} — {program_type} ({topic_tr.capitalize()})")
+    # Çok uzun SEO başlıklarını ilk temel cümleye sadeleştir
+    short_title = cleaned_raw.split(": Apply")[0].split(" | ")[0].strip()
+    translated = short_title
+    for pattern, repl in TITLE_PHRASE_MAP:
+        translated = re.sub(pattern, repl, translated, flags=re.IGNORECASE)
+
+    translated = re.sub(r"\(\s*\)", "", translated)
+    translated = re.sub(r"\s{2,}", " ", translated).strip(" -:|,")
+
+    # Çeviri sonrasında hala ağırlıklı olarak İngilizce kalıp varsa temiz şablonla birleştir
+    if not translated or len(translated) < 6:
+        topic_tr = detect_topic_tr(f"{raw.title} {raw.description}")
+        place = city_tr if city_tr != "Çeşitli Şehirler" else country_tr
+        return f"{place} ({country_tr}) — {topic_tr.capitalize()} {program_type}"
+
+    # Ülke veya program türü başlıkta hiç geçmiyorsa anlaşılırlık için ekle
+    lowered_tr = translated.lower()
+    if country_tr.lower() not in lowered_tr and not country_tr.startswith("Avrupa") and not country_tr.startswith("Çevrimiçi"):
+        translated = f"{translated} ({country_tr})"
+
+    if len(translated) > 105:
+        translated = translated[:102].rstrip(" ,:-") + "..."
+    return translated
 
 
 def localize_language_requirement(raw: RawOpportunity, program_type: str) -> str:
@@ -312,13 +489,15 @@ def localize_language_requirement(raw: RawOpportunity, program_type: str) -> str
         return raw.language_requirement
 
     combined = f"{raw.language_requirement} {raw.description}".lower()
+    if any(k in combined for k in ("no ielts", "without ielts", "ielts is not required")):
+        return "İngilizce (B1–B2) — IELTS/TOEFL zorunluluğu yok (üniversite dil belgesi veya beyan kabul edilir)"
     if any(k in combined for k in ("ielts", "toefl", "c1", "advanced english")):
         return "İleri İngilizce (B2–C1) — IELTS/TOEFL veya üniversite dil belgesi istenebilir"
     if any(k in combined for k in ("b2", "upper-intermediate", "fluent")):
         return "İyi Düzey İngilizce (B2) — mülakat veya beyan ile değerlendirilir"
     if program_type in ("ESC Gönüllülük", "Gençlik Değişimi"):
         return "Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz"
-    return "Orta Düzey İngilizce (B1–B2) iletişim becerisi beklenir"
+    return "Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir"
 
 
 def resolve_visa_category(
@@ -336,7 +515,7 @@ def resolve_visa_category(
     visa_covered = raw.visa_cost_covered
     if visa_covered is None:
         visa_covered = program_type == "ESC Gönüllülük" or any(
-            k in combined for k in ("visa cost", "visa reimbursed", "vize masraf", "vize desteği", "visa support")
+            k in combined for k in ("visa cost", "visa reimbursed", "visa support", "visa sponsorship", "vize masraf", "vize desteği")
         )
     green_friendly = raw.green_passport_friendly if raw.green_passport_friendly is not None else is_schengen
 
@@ -361,10 +540,10 @@ def build_summary_tr(
 
     topic = detect_topic_tr(f"{raw.title} {raw.description}")
     place = f"{city_tr}, {country_tr}" if city_tr != "Çeşitli Şehirler" else country_tr
-    funding_phrase = "tamamen ücretsiz ve fonlu" if funding_status == "Tam Fonlu / Ücretsiz" else "kısmi hibe destekli"
+    funding_phrase = "tam fonlu / ücretsiz" if funding_status == "Tam Fonlu / Ücretsiz" else "kısmi hibe destekli"
     return (
         f"{place} konumunda {topic} odağında düzenlenen, {duration_tr.lower()} süreli "
-        f"{funding_phrase} {program_type.lower()} fırsatı."
+        f"{funding_phrase} {program_type.lower()} fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır."
     )
 
 
@@ -415,7 +594,7 @@ def build_details_tr(
     pocket_try = eur_to_try_approx(pocket_money_eur, fx)
     if pocket_money_eur and pocket_try:
         free_parts.append(
-            f"Cep harçlığı: {pocket_money_period} {pocket_money_eur} EUR (~{pocket_try:,} TL).".replace(",", ".")
+            f"Cep harçlığı / burs desteği: {pocket_money_period} {pocket_money_eur} EUR (~{pocket_try:,} TL).".replace(",", ".")
         )
     whats_free = " ".join(free_parts)
 
@@ -432,7 +611,7 @@ def build_details_tr(
     visa_and_turkey_terms = " ".join(visa_parts)
 
     apply_steps = [
-        f"1) '{raw.source_name}' resmi sayfasındaki başvuru formunu ücretsiz olarak incele.",
+        f"1) '{raw.source_name}' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele.",
         "2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla.",
     ]
     if sending_org_required:
