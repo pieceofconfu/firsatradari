@@ -9,6 +9,61 @@
   }
 
   *:focus-visible {
-    @apply outline-2 outline-offset-2 outline-crimson-600 dark:outline-rose-400;
+    @apply outline-2 outline-offset-2 outline-cobalt-600 dark:outline-blue-400;
+  }
+}
+
+/* Taste-skill: tek seferlik sakin giriş animasyonu + Instagram kalp pop */
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heartPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
+.animate-hero-enter {
+  animation: heroEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-heart-pop {
+  animation: heartPop 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Yatay hikaye çubuğunda kaydırma çubuğunu gizle */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-enter,
+  .animate-heart-pop {
+    animation: none;
   }
 }

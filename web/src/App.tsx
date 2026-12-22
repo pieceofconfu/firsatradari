@@ -1,17 +1,18 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ChevronDown, RefreshCw, ShieldCheck } from 'lucide-react';
+import { BadgeCheck, BookOpen, ChevronDown, Flame, RefreshCw } from 'lucide-react';
 import { EmptyState } from './components/EmptyState';
-import { FilterBar } from './components/FilterBar';
+import { FilterBar, type ViewLayout } from './components/FilterBar';
 import { GuideSection } from './components/GuideSection';
 import { Header, type ActiveTab } from './components/Header';
 import { OpportunityCard } from './components/OpportunityCard';
 import { OpportunityModal } from './components/OpportunityModal';
 import { SponsorSlot } from './components/SponsorSlot';
+import { StoryRail } from './components/StoryRail';
 import { useFavorites } from './hooks/useFavorites';
 import { useOpportunities } from './hooks/useOpportunities';
 import { useTheme } from './hooks/useTheme';
-import type { FilterState, Opportunity, ProgramType } from './types/opportunity';
-import { HERO_BANNER_IMAGE } from './utils/coverImages';
+import type { FilterState, Opportunity } from './types/opportunity';
+import { getDaysRemaining } from './utils/dateUtils';
 import {
   DEFAULT_FILTERS,
   extractUniqueCountries,
@@ -19,14 +20,6 @@ import {
 } from './utils/filterOpportunities';
 
 const PAGE_SIZE = 18;
-const QUICK_PROGRAMS: (ProgramType | 'Tümü')[] = [
-  'Tümü',
-  'ESC Gönüllülük',
-  'Gençlik Değişimi',
-  'Burs',
-  'Staj',
-  'Yaz Okulu',
-];
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
@@ -37,6 +30,7 @@ export default function App() {
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
   const [selectedOpportunity, setSelectedOpportunity] = useState<Opportunity | null>(null);
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
+  const [viewLayout, setViewLayout] = useState<ViewLayout>('grid');
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
@@ -57,12 +51,36 @@ export default function App() {
     [allOpportunities, filters.turkeyOnly]
   );
 
-  const programCounts = useMemo(() => {
-    const counts: Record<string, number> = { Tümü: turkeyEligibleBase.length };
+  const storyCounts = useMemo(() => {
+    let urgent7 = 0;
+    let esc = 0;
+    let exchange = 0;
+    let scholarship = 0;
+    let internship = 0;
+    let summer = 0;
+    let greenPassport = 0;
+
     for (const opp of turkeyEligibleBase) {
-      counts[opp.program_type] = (counts[opp.program_type] || 0) + 1;
+      const days = getDaysRemaining(opp.deadline);
+      if (days !== null && days >= 0 && days <= 7) urgent7 += 1;
+      if (opp.program_type === 'ESC Gönüllülük') esc += 1;
+      if (opp.program_type === 'Gençlik Değişimi') exchange += 1;
+      if (opp.program_type === 'Burs') scholarship += 1;
+      if (opp.program_type === 'Staj') internship += 1;
+      if (opp.program_type === 'Yaz Okulu') summer += 1;
+      if (opp.visa_category === 'Yeşil Pasaport Avantajlı') greenPassport += 1;
     }
-    return counts;
+
+    return {
+      all: turkeyEligibleBase.length,
+      urgent7,
+      esc,
+      exchange,
+      scholarship,
+      internship,
+      summer,
+      greenPassport,
+    };
   }, [turkeyEligibleBase]);
 
   const filteredOpportunities = useMemo(
@@ -80,6 +98,11 @@ export default function App() {
     [allOpportunities, favoriteIds]
   );
 
+  const gridContainerClass =
+    viewLayout === 'feed'
+      ? 'mx-auto grid max-w-xl grid-cols-1 gap-6'
+      : 'grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3';
+
   return (
     <div className="flex min-h-screen flex-col">
       <Header
@@ -91,49 +114,96 @@ export default function App() {
       />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
-        {/* Görsel üst tanıtım ve güncellik şeridi */}
-        {activeTab !== 'guide' && (
-          <section className="mb-6 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm dark:border-slate-800 dark:bg-[#131F30]">
-            <div className="grid grid-cols-1 lg:grid-cols-12">
-              <div className="flex flex-col justify-between p-5 sm:p-7 lg:col-span-8">
-                <div>
-                  <h1 className="text-2xl font-extrabold tracking-tight text-[#102033] dark:text-white sm:text-3xl">
-                    Türkiye’den yurt dışına doğrulanmış ve ücretsiz fırsatlar
-                  </h1>
-                  <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-                    Lise, üniversite ve yeni mezun gençler için YouthWorksHub, SALTO-YOUTH,
-                    AB-İlan ve küresel burs kaynaklarından günde iki kez taranan Erasmus+, ESC
-                    gönüllülük, gençlik değişimi, fonlu staj, yaz okulu ve burs çağrıları.
-                  </p>
-                </div>
-
-                {data && (
-                  <div className="mt-5 flex flex-wrap items-center gap-2 text-xs">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-medteal-50 px-3 py-1.5 font-bold text-medteal-700 dark:bg-emerald-950/70 dark:text-emerald-300">
-                      <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                      {data.meta.turkey_eligible_count} Türkiye’ye açık aktif fırsat
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5 font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                      <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                      Son tarama: {data.meta.last_updated_tsi}
-                    </span>
-                    <span className="rounded-full bg-slate-100 px-3 py-1.5 font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                      Canlı kur: 1 EUR ≈ {data.meta.fx_rates.try_per_eur.toLocaleString('tr-TR')} TL
-                    </span>
-                  </div>
-                )}
+        {/* Instagram doğrulanmış profil kartı esintili marka üst alanı */}
+        {activeTab === 'opportunities' && (
+          <section className="animate-hero-enter mb-5 rounded-3xl border border-[#EAECEF] bg-white px-5 py-6 dark:border-[#1E2D45] dark:bg-[#111B2E] sm:px-8 sm:py-7">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
+              {/* Yuvarlak profil logosu */}
+              <div className="relative h-20 w-20 shrink-0 sm:h-24 sm:w-24">
+                <span className="flex h-full w-full items-center justify-center rounded-full bg-gradient-to-tr from-[#E11D2E] via-[#F59E0B] to-[#1B64F2] p-[3px] shadow-sm">
+                  <span className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white p-[2.5px]">
+                    <img
+                      src="./brand/logo-circle.png"
+                      alt="Fırsat Radarı profil logosu"
+                      className="h-full w-full rounded-full object-cover"
+                    />
+                  </span>
+                </span>
+                <span
+                  className="absolute bottom-0 right-0 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-cobalt-600 text-white shadow-sm dark:border-[#111B2E]"
+                  title="Doğrulanmış ücretsiz fırsat platformu"
+                >
+                  <BadgeCheck className="h-4 w-4" aria-hidden="true" />
+                </span>
               </div>
 
-              <div className="relative hidden min-h-[210px] overflow-hidden lg:col-span-4 lg:block">
-                <img
-                  src={HERO_BANNER_IMAGE}
-                  alt="Uluslararası gençlik değişimi ve kampüs deneyimi"
-                  className="h-full w-full object-cover"
-                />
-                <div
-                  className="absolute inset-0 bg-gradient-to-r from-white via-white/15 to-transparent dark:from-[#131F30] dark:via-[#131F30]/20"
-                  aria-hidden="true"
-                />
+              {/* Profil başlığı, metrikler ve tek cümle bio */}
+              <div className="flex-1">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <h1 className="text-2xl font-extrabold tracking-tight text-navy-900 dark:text-white sm:text-3xl">
+                    Fırsat <span className="text-cobalt-600 dark:text-blue-400">Radarı</span>
+                  </h1>
+                  <span className="rounded-full bg-cobalt-50 px-2.5 py-0.5 text-xs font-bold text-cobalt-700 dark:bg-blue-950/70 dark:text-blue-300">
+                    @firsatradari
+                  </span>
+                  {data && (
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+                      <RefreshCw className="h-3 w-3" aria-hidden="true" />
+                      {data.meta.last_updated_tsi}
+                    </span>
+                  )}
+                </div>
+
+                {/* Instagram profil sayıları */}
+                {data && (
+                  <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1.5 text-sm">
+                    <div>
+                      <span className="font-extrabold text-navy-900 dark:text-white">
+                        {data.meta.turkey_eligible_count}
+                      </span>{' '}
+                      <span className="text-slate-600 dark:text-slate-400">Türkiye’ye açık ilan</span>
+                    </div>
+                    <div>
+                      <span className="font-extrabold text-navy-900 dark:text-white">
+                        1 EUR ≈ {data.meta.fx_rates.try_per_eur.toLocaleString('tr-TR')} ₺
+                      </span>{' '}
+                      <span className="text-slate-600 dark:text-slate-400">canlı kur</span>
+                    </div>
+                    <div>
+                      <span className="font-extrabold text-medteal-700 dark:text-emerald-400">
+                        0 ₺
+                      </span>{' '}
+                      <span className="text-slate-600 dark:text-slate-400">aracı ücreti</span>
+                    </div>
+                  </div>
+                )}
+
+                <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  Lise, üniversite ve yeni mezun Türk gençler için günde 2 kez otomatik taranan
+                  ücretsiz Erasmus+, ESC gönüllülük, gençlik değişimi, fonlu staj, yaz okulu ve burs
+                  çağrıları.
+                </p>
+
+                <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setFilters({ ...DEFAULT_FILTERS, deadlineRange: 'Son 7 Gün' })
+                    }
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-cobalt-600 px-4 py-2 text-xs font-bold text-white transition-all hover:bg-cobalt-700 active:scale-[0.98] sm:text-sm"
+                  >
+                    <Flame className="h-4 w-4" aria-hidden="true" />
+                    <span>Son 7 Gün Acil İlanlar</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('guide')}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE1EA] bg-[#FAFAFA] px-4 py-2 text-xs font-bold text-navy-900 transition-all hover:border-cobalt-600 hover:text-cobalt-600 active:scale-[0.98] dark:border-[#1E2D45] dark:bg-[#0B111E] dark:text-slate-100 sm:text-sm"
+                  >
+                    <BookOpen className="h-4 w-4" aria-hidden="true" />
+                    <span>Türkiye’den Nasıl Başvurulur?</span>
+                  </button>
+                </div>
               </div>
             </div>
           </section>
@@ -141,11 +211,11 @@ export default function App() {
 
         {/* Yükleme ve hata durumları */}
         {loading && activeTab !== 'guide' && (
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3, 4, 5, 6].map((n) => (
               <div
                 key={n}
-                className="h-96 animate-pulse rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#131F30]"
+                className="h-[430px] animate-pulse rounded-2xl border border-[#EAECEF] bg-white dark:border-[#1E2D45] dark:bg-[#111B2E]"
               />
             ))}
           </div>
@@ -158,43 +228,11 @@ export default function App() {
           </div>
         )}
 
-        {/* Fırsatlar sekmesi */}
+        {/* Keşfet sekmesi */}
         {!loading && !error && activeTab === 'opportunities' && (
           <div className="space-y-5">
-            {/* Tek tıkla kategori kısayolları */}
-            <div
-              className="flex flex-wrap items-center gap-2"
-              role="group"
-              aria-label="Hızlı program türü seçimi"
-            >
-              {QUICK_PROGRAMS.map((prog) => {
-                const active = filters.programType === prog;
-                const count = programCounts[prog] ?? 0;
-                return (
-                  <button
-                    key={prog}
-                    type="button"
-                    onClick={() => setFilters((prev) => ({ ...prev, programType: prog }))}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                      active
-                        ? 'border-[#102033] bg-[#102033] text-white dark:border-white dark:bg-white dark:text-[#102033]'
-                        : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#131F30] dark:text-slate-200 dark:hover:bg-slate-800'
-                    }`}
-                  >
-                    <span>{prog}</span>
-                    <span
-                      className={`rounded-full px-1.5 py-0.5 text-[11px] font-bold leading-none ${
-                        active
-                          ? 'bg-crimson-600 text-white'
-                          : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
-                      }`}
-                    >
-                      {count}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+            {/* Instagram Hikayeler / Öne Çıkanlar şeridi */}
+            <StoryRail filters={filters} onChange={setFilters} counts={storyCounts} />
 
             <FilterBar
               filters={filters}
@@ -202,13 +240,15 @@ export default function App() {
               countries={countries}
               resultCount={filteredOpportunities.length}
               euOnlyCount={data?.meta.eu_only_count ?? 0}
+              viewLayout={viewLayout}
+              onViewLayoutChange={setViewLayout}
             />
 
             {filteredOpportunities.length === 0 ? (
               <EmptyState mode="filter" onAction={() => setFilters(DEFAULT_FILTERS)} />
             ) : (
               <>
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                <div className={gridContainerClass}>
                   {visibleOpportunities.slice(0, 6).map((opp) => (
                     <OpportunityCard
                       key={opp.id}
@@ -216,6 +256,7 @@ export default function App() {
                       isFavorite={isFavorite(opp.id)}
                       onToggleFavorite={toggleFavorite}
                       onSelect={setSelectedOpportunity}
+                      variant={viewLayout}
                     />
                   ))}
                 </div>
@@ -223,7 +264,7 @@ export default function App() {
                 {visibleOpportunities.length > 6 && (
                   <>
                     <SponsorSlot slotId="liste-ortasi-etik-alan" />
-                    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                    <div className={gridContainerClass}>
                       {visibleOpportunities.slice(6).map((opp) => (
                         <OpportunityCard
                           key={opp.id}
@@ -231,6 +272,7 @@ export default function App() {
                           isFavorite={isFavorite(opp.id)}
                           onToggleFavorite={toggleFavorite}
                           onSelect={setSelectedOpportunity}
+                          variant={viewLayout}
                         />
                       ))}
                     </div>
@@ -238,14 +280,14 @@ export default function App() {
                 )}
 
                 {visibleCount < filteredOpportunities.length && (
-                  <div className="flex flex-col items-center gap-2 pt-3">
+                  <div className="flex flex-col items-center gap-2 pt-4">
                     <button
                       type="button"
                       onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                      className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-[#102033] shadow-sm transition-colors hover:border-crimson-600 hover:text-crimson-600 dark:border-slate-700 dark:bg-[#131F30] dark:text-white dark:hover:border-rose-400"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#DCE1EA] bg-white px-7 py-3 text-sm font-bold text-navy-900 shadow-sm transition-all hover:border-cobalt-600 hover:text-cobalt-600 active:scale-[0.98] dark:border-[#1E2D45] dark:bg-[#111B2E] dark:text-white dark:hover:border-blue-400"
                     >
                       <span>
-                        Daha Fazla Fırsat Göster ({visibleOpportunities.length} /{' '}
+                        Daha Fazla Fırsat Yükle ({visibleOpportunities.length} /{' '}
                         {filteredOpportunities.length})
                       </span>
                       <ChevronDown className="h-4 w-4" aria-hidden="true" />
@@ -259,15 +301,15 @@ export default function App() {
           </div>
         )}
 
-        {/* Favorilerim sekmesi */}
+        {/* Kaydedilenler sekmesi */}
         {!loading && !error && activeTab === 'favorites' && (
-          <div className="space-y-4">
+          <div className="space-y-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-[#102033] dark:text-white">
-                Kaydettiğin Fırsatlar ({favoriteOpportunities.length})
+              <h2 className="text-lg font-extrabold text-navy-900 dark:text-white">
+                Kaydedilen Fırsatlar ({favoriteOpportunities.length})
               </h2>
               <span className="text-xs text-slate-500 dark:text-slate-400">
-                Yalnızca bu tarayıcıda saklanır, üyelik gerekmez.
+                Yalnızca bu cihazda saklanır, üyelik gerekmez.
               </span>
             </div>
 
@@ -277,7 +319,7 @@ export default function App() {
                 onAction={() => setActiveTab('opportunities')}
               />
             ) : (
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+              <div className={gridContainerClass}>
                 {favoriteOpportunities.map((opp) => (
                   <OpportunityCard
                     key={opp.id}
@@ -285,6 +327,7 @@ export default function App() {
                     isFavorite={isFavorite(opp.id)}
                     onToggleFavorite={toggleFavorite}
                     onSelect={setSelectedOpportunity}
+                    variant={viewLayout}
                   />
                 ))}
               </div>
@@ -292,7 +335,7 @@ export default function App() {
           </div>
         )}
 
-        {/* Türkiye'den Nasıl Başvurulur? sekmesi */}
+        {/* Başvuru Rehberi sekmesi */}
         {activeTab === 'guide' && (
           <div className="space-y-6">
             <GuideSection />
@@ -301,14 +344,22 @@ export default function App() {
         )}
       </main>
 
-      <footer className="mt-10 border-t border-slate-200/80 bg-white py-6 text-xs text-slate-500 dark:border-slate-800 dark:bg-[#0B1320] dark:text-slate-400">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-4 sm:flex-row sm:items-center sm:px-6">
+      <footer className="mt-12 border-t border-[#EAECEF] bg-white py-7 text-xs text-slate-500 dark:border-[#1E2D45] dark:bg-[#0B111E] dark:text-slate-400">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
+          <div className="flex items-center gap-3">
+            <img
+              src="./brand/logo-circle.png"
+              alt="Fırsat Radarı"
+              className="h-8 w-8 rounded-full border border-[#EAECEF] object-cover dark:border-[#1E2D45]"
+            />
+            <p>
+              <strong className="text-navy-900 dark:text-white">Fırsat Radarı</strong> — Günde iki
+              kez otomatik güncellenen, 0 maliyetli ve aracısız öğrenci yurtdışı fırsat platformu.
+            </p>
+          </div>
           <p>
-            <strong>FırsatRadarı</strong> — Günde iki kez otomatik güncellenen, 0 maliyetli ve
-            aracısız Türkiye gençlik fırsat platformu.
-          </p>
-          <p>
-            Başvurular doğrudan resmi kurum sayfalarından yapılır; ücretli aracılık hizmeti sunulmaz.
+            Başvurular doğrudan resmi kurum sayfalarından yapılır. Kapak fotoğrafları ilgili
+            kaynaklardan ve Unsplash açık lisanslı arşivinden sağlanır.
           </p>
         </div>
       </footer>

@@ -4,11 +4,23 @@ import { TURKEY_APPLICATION_GUIDE } from '../data/guideContent';
 export function GuideSection() {
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-slate-200/90 bg-white p-6 dark:border-slate-800 dark:bg-[#131F30]">
-        <h2 className="text-xl font-extrabold text-[#102033] dark:text-white sm:text-2xl">
-          Türkiye’den Yurt Dışına Ücretsiz Başvuru Rehberi
-        </h2>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <div className="rounded-3xl border border-[#EAECEF] bg-white p-6 dark:border-[#1E2D45] dark:bg-[#111B2E]">
+        <div className="flex items-center gap-3.5">
+          <img
+            src="./brand/logo-circle.png"
+            alt="Fırsat Radarı"
+            className="h-12 w-12 rounded-full border border-[#EAECEF] object-cover dark:border-[#1E2D45]"
+          />
+          <div>
+            <h2 className="text-xl font-extrabold text-navy-900 dark:text-white sm:text-2xl">
+              Türkiye’den Yurt Dışına Ücretsiz Başvuru Rehberi
+            </h2>
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              Fırsat Radarı · Sıfır aracı ücretiyle adım adım başvuru
+            </p>
+          </div>
+        </div>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
           Erasmus+, Avrupa Dayanışma Programı (ESC) ve resmi devlet burslarına başvurmak için aracı
           kurumlara tek kuruş ödemen gerekmez. Aşağıdaki 5 adımlı yol haritası, Türkiye’den başvuran
           lise, üniversite ve yeni mezun gençlerin en sık sorduğu soruları sade Türkçeyle yanıtlar.

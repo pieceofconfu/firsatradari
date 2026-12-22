@@ -1,4 +1,4 @@
-import { BookOpen, Compass, Heart, Moon, Sun } from 'lucide-react';
+import { Bookmark, BookOpen, Compass, Moon, Sun } from 'lucide-react';
 
 export type ActiveTab = 'opportunities' | 'favorites' | 'guide';
 
@@ -17,34 +17,60 @@ export function Header({
   theme,
   onToggleTheme,
 }: HeaderProps) {
-  const navItems: { id: ActiveTab; label: string; shortLabel: string; icon: typeof Compass; badge?: number }[] = [
-    { id: 'opportunities', label: 'Fırsatlar', shortLabel: 'Fırsatlar', icon: Compass },
-    { id: 'favorites', label: 'Favorilerim', shortLabel: 'Favoriler', icon: Heart, badge: favoritesCount },
-    { id: 'guide', label: "Türkiye'den Nasıl Başvurulur?", shortLabel: 'Başvuru Rehberi', icon: BookOpen },
+  const navItems: {
+    id: ActiveTab;
+    label: string;
+    shortLabel: string;
+    icon: typeof Compass;
+    badge?: number;
+  }[] = [
+    { id: 'opportunities', label: 'Keşfet', shortLabel: 'Keşfet', icon: Compass },
+    {
+      id: 'favorites',
+      label: 'Kaydedilenler',
+      shortLabel: 'Kayıtlı',
+      icon: Bookmark,
+      badge: favoritesCount,
+    },
+    {
+      id: 'guide',
+      label: 'Başvuru Rehberi',
+      shortLabel: 'Rehber',
+      icon: BookOpen,
+    },
   ];
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-[#0B1320]/95">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-30 border-b border-[#EAECEF] bg-white/95 backdrop-blur-md dark:border-[#1E2D45] dark:bg-[#0B111E]/95">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+        {/* Yuvarlak profil logosu + iki renkli marka adı */}
         <button
           type="button"
           onClick={() => onTabChange('opportunities')}
-          className="flex items-center gap-2.5 text-left"
-          aria-label="FırsatRadarı ana sayfa"
+          className="group flex items-center gap-3 text-left transition-transform active:scale-[0.98]"
+          aria-label="Fırsat Radarı ana sayfa"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-crimson-600 text-white shadow-sm">
-            <Compass className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <span className="flex flex-col">
-            <span className="text-base font-extrabold tracking-tight text-[#102033] dark:text-white sm:text-lg">
-              FırsatRadarı
+          <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-tr from-[#E11D2E] via-[#F59E0B] to-[#1B64F2] p-[2px] shadow-sm transition-transform duration-200 group-hover:scale-105">
+            <span className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white p-[1.5px]">
+              <img
+                src="./brand/logo-circle.png"
+                alt="Fırsat Radarı logosu"
+                className="h-full w-full rounded-full object-cover"
+              />
             </span>
-            <span className="hidden text-xs font-medium text-slate-500 dark:text-slate-400 sm:block">
-              Türkiye’den ücretsiz yurt dışı fırsatları
+          </span>
+          <span className="flex flex-col leading-none">
+            <span className="text-[17px] font-extrabold tracking-tight sm:text-lg">
+              <span className="text-navy-900 dark:text-white">Fırsat</span>{' '}
+              <span className="text-cobalt-600 dark:text-blue-400">Radarı</span>
+            </span>
+            <span className="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              Öğrenci yurtdışı fırsatları
             </span>
           </span>
         </button>
 
+        {/* Masaüstü sekmeler */}
         <nav className="hidden items-center gap-1 md:flex" aria-label="Ana menü">
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -54,20 +80,20 @@ export function Header({
                 key={item.id}
                 type="button"
                 onClick={() => onTabChange(item.id)}
-                className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all active:scale-[0.98] ${
                   isActive
-                    ? 'bg-[#102033] text-white dark:bg-white dark:text-[#102033]'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-[#102033] dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                    ? 'bg-navy-900 text-white shadow-sm dark:bg-white dark:text-navy-900'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-navy-900 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-white'
                 }`}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
                 <span>{item.label}</span>
                 {typeof item.badge === 'number' && item.badge > 0 && (
                   <span
-                    className={`rounded-full px-1.5 py-0.5 text-xs font-bold leading-none ${
+                    className={`rounded-full px-1.5 py-0.5 text-[11px] font-bold leading-none ${
                       isActive
                         ? 'bg-crimson-600 text-white'
-                        : 'bg-crimson-50 text-crimson-600 dark:bg-rose-950 dark:text-rose-300'
+                        : 'bg-cobalt-50 text-cobalt-600 dark:bg-blue-950 dark:text-blue-300'
                     }`}
                   >
                     {item.badge}
@@ -78,19 +104,20 @@ export function Header({
           })}
         </nav>
 
+        {/* Tema düğmesi */}
         <button
           type="button"
           onClick={onToggleTheme}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-[#131F30] dark:text-slate-200 dark:hover:bg-slate-800"
-          aria-label={theme === 'dark' ? 'Açık temaya geç' : 'Koyu temaya geç'}
-          title={theme === 'dark' ? 'Açık tema' : 'Koyu tema'}
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#EAECEF] bg-[#FAFAFA] text-navy-900 transition-all hover:border-cobalt-600 hover:text-cobalt-600 active:scale-95 dark:border-[#1E2D45] dark:bg-[#111B2E] dark:text-slate-200 dark:hover:border-blue-400"
+          aria-label={theme === 'dark' ? 'Aydınlık temaya geç' : 'Koyu temaya geç'}
+          title={theme === 'dark' ? 'Aydınlık tema' : 'Koyu tema'}
         >
           {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
         </button>
       </div>
 
-      {/* Mobil sekme çubuğu */}
-      <div className="flex border-t border-slate-200/80 px-2 py-1.5 dark:border-slate-800 md:hidden">
+      {/* Mobil alt sekme çubuğu */}
+      <div className="flex border-t border-[#EAECEF] px-3 py-1.5 dark:border-[#1E2D45] md:hidden">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -99,9 +126,9 @@ export function Header({
               key={item.id}
               type="button"
               onClick={() => onTabChange(item.id)}
-              className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition-colors ${
+              className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-xs font-semibold transition-colors ${
                 isActive
-                  ? 'bg-[#102033] text-white dark:bg-white dark:text-[#102033]'
+                  ? 'bg-navy-900 text-white dark:bg-white dark:text-navy-900'
                   : 'text-slate-600 dark:text-slate-300'
               }`}
             >

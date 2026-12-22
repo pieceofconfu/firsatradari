@@ -1,4 +1,8 @@
-# FırsatRadarı 🧭🇹🇷
+<p align="center">
+  <img src="public/brand/logo-full.png" alt="Fırsat Radarı — Öğrenci Yurtdışı Fırsatları" width="440" />
+</p>
+
+# Fırsat Radarı 🧭🇹🇷
 
 **Canlı Uygulama:** [https://firsatradari.pieceofconfu.workers.dev](https://firsatradari.pieceofconfu.workers.dev)
 

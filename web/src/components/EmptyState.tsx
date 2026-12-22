@@ -43,7 +43,7 @@ export function EmptyState({ mode, onAction }: EmptyStateProps) {
       <button
         type="button"
         onClick={onAction}
-        className="mt-5 inline-flex items-center gap-2 rounded-xl bg-crimson-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-crimson-700"
+        className="mt-5 inline-flex items-center gap-2 rounded-xl bg-cobalt-600 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-cobalt-700 active:scale-[0.98]"
       >
         <RotateCcw className="h-4 w-4" />
         <span>Tüm Filtreleri Temizle</span>
