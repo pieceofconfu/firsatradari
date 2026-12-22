@@ -352,15 +352,27 @@ export default function App() {
               alt="Fırsat Radarı"
               className="h-8 w-8 rounded-full border border-[#EAECEF] object-cover dark:border-[#1E2D45]"
             />
-            <p>
-              <strong className="text-navy-900 dark:text-white">Fırsat Radarı</strong> — Günde iki
-              kez otomatik güncellenen, 0 maliyetli ve aracısız öğrenci yurtdışı fırsat platformu.
-            </p>
+            <div>
+              <p>
+                <strong className="text-navy-900 dark:text-white">Fırsat Radarı</strong> — Günde iki
+                kez otomatik güncellenen, 0 maliyetli ve aracısız öğrenci yurtdışı fırsat platformu.
+              </p>
+              <p className="mt-0.5 text-[11px] text-slate-400 dark:text-slate-500">
+                Başvurular doğrudan resmi kurum sayfalarından yapılır. Kapak görselleri ilgili
+                kaynaklardan ve Unsplash açık arşivinden sağlanır.
+              </p>
+            </div>
           </div>
-          <p>
-            Başvurular doğrudan resmi kurum sayfalarından yapılır. Kapak fotoğrafları ilgili
-            kaynaklardan ve Unsplash açık lisanslı arşivinden sağlanır.
-          </p>
+
+          <a
+            href="https://pieceofconfu.github.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#EAECEF] bg-[#FAFAFA] px-3.5 py-1.5 text-xs font-bold text-navy-900 transition-colors hover:border-cobalt-600 hover:text-cobalt-600 dark:border-[#1E2D45] dark:bg-[#111B2E] dark:text-slate-200 dark:hover:border-blue-400 dark:hover:text-blue-400"
+          >
+            <span className="font-medium text-slate-500 dark:text-slate-400">by</span>
+            <span>Erim ONAY</span>
+          </a>
         </div>
       </footer>
 

@@ -43,14 +43,14 @@ export function Header({
   return (
     <header className="sticky top-0 z-30 border-b border-[#EAECEF] bg-white/95 backdrop-blur-md dark:border-[#1E2D45] dark:bg-[#0B111E]/95">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
-        {/* Yuvarlak profil logosu + iki renkli marka adı */}
-        <button
-          type="button"
-          onClick={() => onTabChange('opportunities')}
-          className="group flex items-center gap-3 text-left transition-transform active:scale-[0.98]"
-          aria-label="Fırsat Radarı ana sayfa"
-        >
-          <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-tr from-[#E11D2E] via-[#F59E0B] to-[#1B64F2] p-[2px] shadow-sm transition-transform duration-200 group-hover:scale-105">
+        {/* Yuvarlak profil logosu + iki renkli marka adı + by Erim ONAY */}
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => onTabChange('opportunities')}
+            className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-tr from-[#E11D2E] via-[#F59E0B] to-[#1B64F2] p-[2px] shadow-sm transition-transform duration-200 hover:scale-105 active:scale-[0.97]"
+            aria-label="Fırsat Radarı ana sayfa"
+          >
             <span className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white p-[1.5px]">
               <img
                 src="./brand/logo-circle.png"
@@ -58,17 +58,27 @@ export function Header({
                 className="h-full w-full rounded-full object-cover"
               />
             </span>
-          </span>
-          <span className="flex flex-col leading-none">
-            <span className="text-[17px] font-extrabold tracking-tight sm:text-lg">
+          </button>
+
+          <div className="flex flex-col leading-none">
+            <button
+              type="button"
+              onClick={() => onTabChange('opportunities')}
+              className="text-left text-[17px] font-extrabold tracking-tight transition-opacity hover:opacity-85 sm:text-lg"
+            >
               <span className="text-navy-900 dark:text-white">Fırsat</span>{' '}
               <span className="text-cobalt-600 dark:text-blue-400">Radarı</span>
-            </span>
-            <span className="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              Öğrenci yurtdışı fırsatları
-            </span>
-          </span>
-        </button>
+            </button>
+            <a
+              href="https://pieceofconfu.github.io/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-0.5 text-[11px] font-semibold tracking-tight text-slate-500 transition-colors hover:text-cobalt-600 dark:text-slate-400 dark:hover:text-blue-400"
+            >
+              by Erim ONAY
+            </a>
+          </div>
+        </div>
 
         {/* Masaüstü sekmeler */}
         <nav className="hidden items-center gap-1 md:flex" aria-label="Ana menü">
