@@ -1,4 +1,4 @@
-name: FırsatRadarı Web Yayını (GitHub Pages)
+name: FırsatRadarı Web Test ve Derleme
 
 on:
   push:
@@ -6,28 +6,15 @@ on:
     paths:
       - 'web/**'
       - 'public/data/**'
+      - 'worker/**'
       - '.github/workflows/deploy_pages.yml'
-  workflow_run:
-    workflows: ['FırsatRadarı Otomatik Tarama (Günde 2 Kez)']
-    types:
-      - completed
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build-and-test:
     runs-on: ubuntu-latest
     steps:
       - name: Depoyu indir
@@ -50,14 +37,9 @@ jobs:
         working-directory: web
         run: npm run build
 
-      - name: GitHub Pages yapılandır
-        uses: actions/configure-pages@v5
-
-      - name: Statik dosyaları yükle
-        uses: actions/upload-pages-artifact@v3
+      - name: Derlenen paketi artefakt olarak yükle
+        uses: actions/upload-artifact@v4
         with:
+          name: firsatradari-dist
           path: web/dist
-
-      - name: Yayınla
-        id: deployment
-        uses: actions/deploy-pages@v4
+          retention-days: 7
