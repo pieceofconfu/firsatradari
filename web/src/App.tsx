@@ -9,6 +9,7 @@ import { OpportunityModal } from './components/OpportunityModal';
 import { SponsorSlot } from './components/SponsorSlot';
 import { StoryRail } from './components/StoryRail';
 import { useFavorites } from './hooks/useFavorites';
+import { useLiveVisitors } from './hooks/useLiveVisitors';
 import { useOpportunities } from './hooks/useOpportunities';
 import { useTheme } from './hooks/useTheme';
 import type { FilterState, Opportunity } from './types/opportunity';
@@ -25,6 +26,7 @@ export default function App() {
   const { theme, toggleTheme } = useTheme();
   const { favoriteIds, toggleFavorite, isFavorite } = useFavorites();
   const { data, loading, error } = useOpportunities();
+  const onlineCount = useLiveVisitors();
 
   const [activeTab, setActiveTab] = useState<ActiveTab>('opportunities');
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
@@ -109,6 +111,7 @@ export default function App() {
         activeTab={activeTab}
         onTabChange={setActiveTab}
         favoritesCount={favoriteOpportunities.length}
+        onlineCount={onlineCount}
         theme={theme}
         onToggleTheme={toggleTheme}
       />

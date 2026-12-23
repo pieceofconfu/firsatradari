@@ -1,4 +1,5 @@
 import { Bookmark, BookOpen, Compass, Moon, Sun } from 'lucide-react';
+import { formatLiveVisitorsLabel } from '../hooks/useLiveVisitors';
 
 export type ActiveTab = 'opportunities' | 'favorites' | 'guide';
 
@@ -6,6 +7,7 @@ interface HeaderProps {
   activeTab: ActiveTab;
   onTabChange: (tab: ActiveTab) => void;
   favoritesCount: number;
+  onlineCount: number;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
 }
@@ -14,6 +16,7 @@ export function Header({
   activeTab,
   onTabChange,
   favoritesCount,
+  onlineCount,
   theme,
   onToggleTheme,
 }: HeaderProps) {
@@ -114,16 +117,30 @@ export function Header({
           })}
         </nav>
 
-        {/* Tema düğmesi */}
-        <button
-          type="button"
-          onClick={onToggleTheme}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#EAECEF] bg-[#FAFAFA] text-navy-900 transition-all hover:border-cobalt-600 hover:text-cobalt-600 active:scale-95 dark:border-[#1E2D45] dark:bg-[#111B2E] dark:text-slate-200 dark:hover:border-blue-400"
-          aria-label={theme === 'dark' ? 'Aydınlık temaya geç' : 'Koyu temaya geç'}
-          title={theme === 'dark' ? 'Aydınlık tema' : 'Koyu tema'}
-        >
-          {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-        </button>
+        {/* Sağ alan: Canlı ziyaretçi göstergesi + tema düğmesi */}
+        <div className="flex items-center gap-2">
+          <div
+            className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50/80 px-3 py-1.5 text-xs font-bold text-emerald-800 dark:border-emerald-900/70 dark:bg-emerald-950/50 dark:text-emerald-300"
+            title="Şu an sitede aktif olan canlı ziyaretçi sayısı"
+            aria-live="polite"
+          >
+            <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+            </span>
+            <span className="whitespace-nowrap">{formatLiveVisitorsLabel(onlineCount)}</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#EAECEF] bg-[#FAFAFA] text-navy-900 transition-all hover:border-cobalt-600 hover:text-cobalt-600 active:scale-95 dark:border-[#1E2D45] dark:bg-[#111B2E] dark:text-slate-200 dark:hover:border-blue-400"
+            aria-label={theme === 'dark' ? 'Aydınlık temaya geç' : 'Koyu temaya geç'}
+            title={theme === 'dark' ? 'Aydınlık tema' : 'Koyu tema'}
+          >
+            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobil alt sekme çubuğu */}
