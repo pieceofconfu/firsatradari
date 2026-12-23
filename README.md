@@ -10,6 +10,24 @@ Türkiye’deki **lise, üniversite ve yeni mezun gençler** için yurt dışın
 
 ---
 
+## Uygulama İçi Ekran Görüntüleri
+
+### Ana Sayfa, Canlı Döviz Kuru ve Hızlı Kategoriler
+<p align="center">
+  <img src="docs/screenshots/home.png" alt="Fırsat Radarı — Ana Sayfa ve Hızlı Kategoriler" width="900" />
+</p>
+
+### Türkiye'ye Özel Detaylı Filtreler ve Fırsat Kartları
+<p align="center">
+  <img src="docs/screenshots/filters-and-cards.png" alt="Fırsat Radarı — Detaylı Filtreler ve Fırsat Kartları" width="900" />
+</p>
+
+### Türkçe Fırsat Detay Penceresi ve Tek Tıkla Paylaşım
+<p align="center">
+  <img src="docs/screenshots/detail-modal.png" alt="Fırsat Radarı — Fırsat Detay Penceresi" width="900" />
+</p>
+
+---
 ## Neler Sunar?
 
 - **Geniş Canlı Kaynak Ağı (300+ Aktif Fırsat):**
