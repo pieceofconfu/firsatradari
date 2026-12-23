@@ -1,9 +1,9 @@
 {
   "meta": {
-    "last_updated_utc": "2026-12-22T22:54:57Z",
-    "last_updated_tsi": "23.12.2026 01:54 TSİ",
-    "total_active": 645,
-    "turkey_eligible_count": 641,
+    "last_updated_utc": "2026-12-23T13:30:31Z",
+    "last_updated_tsi": "23.12.2026 16:30 TSİ",
+    "total_active": 648,
+    "turkey_eligible_count": 644,
     "eu_only_count": 4,
     "fx_rates": {
       "base": "EUR",
@@ -22,13 +22,13 @@
       {
         "source": "youthworkshub",
         "status": "ok",
-        "fetched_count": 562,
+        "fetched_count": 558,
         "error": null
       },
       {
         "source": "ab_ilan_tr",
         "status": "ok",
-        "fetched_count": 9,
+        "fetched_count": 10,
         "error": null
       },
       {
@@ -40,7 +40,7 @@
       {
         "source": "global_wp_portals",
         "status": "ok",
-        "fetched_count": 157,
+        "fetched_count": 158,
         "error": null
       },
       {
@@ -58,280 +58,6 @@
     ]
   },
   "opportunities": [
-    {
-      "id": "eu-esc-g-n-ll-l-k-in-kenya-huma-61f95e4f",
-      "title_tr": "ESC Gönüllülük in Kenya Humanitarian Gönüllülük in Project Development",
-      "source_name": "YouthWorksHub",
-      "source_url": "https://youthworkshub.org/38197",
-      "program_type": "ESC Gönüllülük",
-      "education_levels": [
-        "Üniversite",
-        "Yeni Mezun"
-      ],
-      "funding_status": "Tam Fonlu / Ücretsiz",
-      "funding_badges": [
-        "Konaklama",
-        "Ulaşım",
-        "Yemek",
-        "Cep Harçlığı"
-      ],
-      "country_code": "EU",
-      "country_tr": "Avrupa (Çeşitli Ülkeler)",
-      "country_flag": "🇪🇺",
-      "city": "Nairobi",
-      "deadline": "2026-12-22",
-      "start_date": "",
-      "duration_tr": "2–12 Ay",
-      "age_min": 18,
-      "age_max": 30,
-      "age_label": "18-30 yaş",
-      "turkey_eligible": true,
-      "eligibility_scope": "Türkiye'ye Açık",
-      "visa_category": "Vize Desteği Var",
-      "green_passport_friendly": true,
-      "visa_cost_covered": true,
-      "language_requirement": "Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz",
-      "sending_org_required": true,
-      "sending_org_note": "Evet — Türkiye'den akredite bir Gönderici Kuruluş (Sending Organization) gerekir. Avrupa Gençlik Portalı veya Ulusal Ajans veri tabanından tamamen ücretsiz bulunabilir.",
-      "travel_grant_eur": null,
-      "travel_grant_try_approx": null,
-      "pocket_money_eur": null,
-      "pocket_money_period": "aylık",
-      "pocket_money_try_approx": null,
-      "summary_tr": "Nairobi, Avrupa (Çeşitli Ülkeler) konumunda yapay zeka ve teknoloji odağında düzenlenen, 2–12 ay süreli tam fonlu / ücretsiz esc gönüllülük fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
-      "details_tr": {
-        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
-        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım, Yemek, Cep Harçlığı.",
-        "visa_and_turkey_terms": "Vize başvuru masrafları ve oturum izni giderleri proje bütçesinden karşılanır veya iade edilir. Yeşil (Hususi) Pasaport sahipleri 90 güne kadar kısa dönem programlarda Schengen vizesinden muaf olarak katılabilir. Gönderici kuruluş durumu: Evet — Türkiye'den akredite bir Gönderici Kuruluş (Sending Organization) gerekir. Avrupa Gençlik Portalı veya Ulusal Ajans veri tabanından tamamen ücretsiz bulunabilir.",
-        "how_to_apply": "1) 'YouthWorksHub' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. 3) Türkiye'den ücretsiz destek veren akredite bir Gönderici Kuruluş (ESC/Erasmus+ derneği) seçip bilgilerini forma ekle. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
-      },
-      "image_url": "https://api.youthworkshub.org/media/2026/12/67b8bb74f56b4e6a9e308c222cec199e.jpg",
-      "tags": [
-        "ESC Gönüllülük",
-        "Tam Fonlu",
-        "Türkiye'ye Açık"
-      ],
-      "verified": true,
-      "scraped_at": "2026-12-22T13:25:44Z"
-    },
-    {
-      "id": "es-erasmus-e-itim-kursu-i-spany-9155f066",
-      "title_tr": "Erasmus+ Eğitim Kursu — İspanya Eğitmen Eğitimi in Peace Education and Mediation",
-      "source_name": "YouthWorksHub",
-      "source_url": "https://youthworkshub.org/34992",
-      "program_type": "Gençlik Değişimi",
-      "education_levels": [
-        "Üniversite",
-        "Yeni Mezun"
-      ],
-      "funding_status": "Tam Fonlu / Ücretsiz",
-      "funding_badges": [
-        "Konaklama",
-        "Ulaşım",
-        "Yemek"
-      ],
-      "country_code": "ES",
-      "country_tr": "İspanya",
-      "country_flag": "🇪🇸",
-      "city": "Solsona",
-      "deadline": "2026-12-22",
-      "start_date": "",
-      "duration_tr": "7–10 Gün",
-      "age_min": 18,
-      "age_max": 30,
-      "age_label": "18-30 yaş",
-      "turkey_eligible": true,
-      "eligibility_scope": "Türkiye'ye Açık",
-      "visa_category": "Yeşil Pasaport Avantajlı",
-      "green_passport_friendly": true,
-      "visa_cost_covered": false,
-      "language_requirement": "Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz",
-      "sending_org_required": false,
-      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
-      "travel_grant_eur": null,
-      "travel_grant_try_approx": null,
-      "pocket_money_eur": null,
-      "pocket_money_period": "aylık",
-      "pocket_money_try_approx": null,
-      "summary_tr": "Solsona, İspanya konumunda medya okuryazarlığı ve iletişim odağında düzenlenen, 7–10 gün süreli tam fonlu / ücretsiz gençlik değişimi fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
-      "details_tr": {
-        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
-        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım, Yemek.",
-        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Yeşil (Hususi) Pasaport sahipleri 90 güne kadar kısa dönem programlarda Schengen vizesinden muaf olarak katılabilir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
-        "how_to_apply": "1) 'YouthWorksHub' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
-      },
-      "image_url": "https://api.youthworkshub.org/media/2026/12/19182ee1d8b247b5acd0059464e5d18b.jpg",
-      "tags": [
-        "Gençlik Değişimi",
-        "Tam Fonlu",
-        "Türkiye'ye Açık"
-      ],
-      "verified": true,
-      "scraped_at": "2026-12-22T13:25:44Z"
-    },
-    {
-      "id": "gl-online-g-n-ll-l-k-unv-outrea-aceda442",
-      "title_tr": "Online Gönüllülük UNV Outreach Support for Gönüllülük Mobilisation and Profile Creation in India ‍ (Uz...",
-      "source_name": "YouthWorksHub",
-      "source_url": "https://youthworkshub.org/38518",
-      "program_type": "ESC Gönüllülük",
-      "education_levels": [
-        "Üniversite",
-        "Yeni Mezun"
-      ],
-      "funding_status": "Kısmi Destekli",
-      "funding_badges": [
-        "Konaklama",
-        "Ulaşım"
-      ],
-      "country_code": "GL",
-      "country_tr": "Çevrimiçi / Uluslararası",
-      "country_flag": "🌍",
-      "city": "Çeşitli Şehirler",
-      "deadline": "2026-12-22",
-      "start_date": "",
-      "duration_tr": "2–12 Ay",
-      "age_min": 18,
-      "age_max": 30,
-      "age_label": "18-30 yaş",
-      "turkey_eligible": true,
-      "eligibility_scope": "Türkiye'ye Açık",
-      "visa_category": "Vize Desteği Var",
-      "green_passport_friendly": false,
-      "visa_cost_covered": true,
-      "language_requirement": "Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz",
-      "sending_org_required": false,
-      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
-      "travel_grant_eur": null,
-      "travel_grant_try_approx": null,
-      "pocket_money_eur": null,
-      "pocket_money_period": "aylık",
-      "pocket_money_try_approx": null,
-      "summary_tr": "Çevrimiçi / Uluslararası konumunda gençlik çalışmaları ve sosyal kapsayıcılık odağında düzenlenen, 2–12 ay süreli kısmi hibe destekli esc gönüllülük fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
-      "details_tr": {
-        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
-        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım.",
-        "visa_and_turkey_terms": "Vize başvuru masrafları ve oturum izni giderleri proje bütçesinden karşılanır veya iade edilir. Bordo ve Yeşil Pasaport sahipleri için ilgili ülke konsolosluğunun güncel vize şartları kontrol edilmelidir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
-        "how_to_apply": "1) 'YouthWorksHub' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
-      },
-      "image_url": "https://api.youthworkshub.org/media/2026/12/a8ee09b759764662859732c26c437de6.jpg",
-      "tags": [
-        "ESC Gönüllülük",
-        "Kısmi Destekli",
-        "Türkiye'ye Açık"
-      ],
-      "verified": true,
-      "scraped_at": "2026-12-22T13:25:44Z"
-    },
-    {
-      "id": "gl-online-g-n-ll-l-k-in-social--47adb4d8",
-      "title_tr": "Online Gönüllülük in Social Media and Graphic Design UN Online Gönüllülük with a Kenyan Community Orga...",
-      "source_name": "YouthWorksHub",
-      "source_url": "https://youthworkshub.org/38488",
-      "program_type": "ESC Gönüllülük",
-      "education_levels": [
-        "Üniversite",
-        "Yeni Mezun"
-      ],
-      "funding_status": "Kısmi Destekli",
-      "funding_badges": [
-        "Konaklama",
-        "Ulaşım"
-      ],
-      "country_code": "GL",
-      "country_tr": "Uluslararası (Çoklu Ülke)",
-      "country_flag": "🌍",
-      "city": "Çeşitli Şehirler",
-      "deadline": "2026-12-22",
-      "start_date": "",
-      "duration_tr": "2–12 Ay",
-      "age_min": 18,
-      "age_max": 30,
-      "age_label": "18-30 yaş",
-      "turkey_eligible": true,
-      "eligibility_scope": "Türkiye'ye Açık",
-      "visa_category": "Vize Desteği Var",
-      "green_passport_friendly": false,
-      "visa_cost_covered": true,
-      "language_requirement": "Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz",
-      "sending_org_required": false,
-      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
-      "travel_grant_eur": null,
-      "travel_grant_try_approx": null,
-      "pocket_money_eur": null,
-      "pocket_money_period": "aylık",
-      "pocket_money_try_approx": null,
-      "summary_tr": "Uluslararası (Çoklu Ülke) konumunda medya okuryazarlığı ve iletişim odağında düzenlenen, 2–12 ay süreli kısmi hibe destekli esc gönüllülük fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
-      "details_tr": {
-        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
-        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım.",
-        "visa_and_turkey_terms": "Vize başvuru masrafları ve oturum izni giderleri proje bütçesinden karşılanır veya iade edilir. Bordo ve Yeşil Pasaport sahipleri için ilgili ülke konsolosluğunun güncel vize şartları kontrol edilmelidir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
-        "how_to_apply": "1) 'YouthWorksHub' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
-      },
-      "image_url": "https://api.youthworkshub.org/media/2026/12/4e2075677a48425f99f54071c12d1673.jpg",
-      "tags": [
-        "ESC Gönüllülük",
-        "Kısmi Destekli",
-        "Türkiye'ye Açık"
-      ],
-      "verified": true,
-      "scraped_at": "2026-12-22T13:25:44Z"
-    },
-    {
-      "id": "ae-young-economic-forum-2027-in-ba7cbaaf",
-      "title_tr": "Young Economic Forum 2027 in Dubai (Tam Fonlu) (BAE)",
-      "source_name": "OpportunitiesCorners",
-      "source_url": "https://opportunitiescorners.com/young-economic-forum-2027-in-dubai/",
-      "program_type": "Gençlik Değişimi",
-      "education_levels": [
-        "Üniversite",
-        "Yeni Mezun"
-      ],
-      "funding_status": "Tam Fonlu / Ücretsiz",
-      "funding_badges": [
-        "Konaklama",
-        "Ulaşım",
-        "Yemek"
-      ],
-      "country_code": "AE",
-      "country_tr": "BAE",
-      "country_flag": "🇦🇪",
-      "city": "Çeşitli Şehirler",
-      "deadline": "2026-12-22",
-      "start_date": "",
-      "duration_tr": "7–10 Gün",
-      "age_min": 18,
-      "age_max": 30,
-      "age_label": "18-30 yaş",
-      "turkey_eligible": true,
-      "eligibility_scope": "Türkiye'ye Açık",
-      "visa_category": "Belirtilmemiş",
-      "green_passport_friendly": false,
-      "visa_cost_covered": false,
-      "language_requirement": "Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz",
-      "sending_org_required": false,
-      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
-      "travel_grant_eur": null,
-      "travel_grant_try_approx": null,
-      "pocket_money_eur": null,
-      "pocket_money_period": "toplam",
-      "pocket_money_try_approx": null,
-      "summary_tr": "BAE konumunda sanat ve yaratıcı atölyeler odağında düzenlenen, 7–10 gün süreli tam fonlu / ücretsiz gençlik değişimi fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
-      "details_tr": {
-        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
-        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım, Yemek.",
-        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Bordo ve Yeşil Pasaport sahipleri için ilgili ülke konsolosluğunun güncel vize şartları kontrol edilmelidir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
-        "how_to_apply": "1) 'OpportunitiesCorners' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
-      },
-      "image_url": "",
-      "tags": [
-        "Gençlik Değişimi",
-        "Tam Fonlu",
-        "Türkiye'ye Açık"
-      ],
-      "verified": true,
-      "scraped_at": "2026-12-22T13:25:44Z"
-    },
     {
       "id": "gr-climbing-beyond-barriers-pro-622e04cb",
       "title_tr": "Climbing Beyond Barriers Project Assistant and Climbing Coach Yoga and Sport with Refugees Stajı in Le...",
@@ -12858,6 +12584,59 @@
       "scraped_at": "2026-12-22T13:25:44Z"
     },
     {
+      "id": "eu-thriving-girls-ara-t-rma-bur-d49654ad",
+      "title_tr": "Thriving Girls Araştırma / Burs Programı 2027 – USD 5,000 Araştırma Grant for African Women",
+      "source_name": "OYA Opportunities",
+      "source_url": "https://oyaop.com/opportunity/scholarships-and-fellowships/thriving-girls-fellowship-2027-usd-5000-research-grant-for-african-women/",
+      "program_type": "Burs",
+      "education_levels": [
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Tam Fonlu / Ücretsiz",
+      "funding_badges": [
+        "Cep Harçlığı"
+      ],
+      "country_code": "EU",
+      "country_tr": "Avrupa (Çoklu Ülke)",
+      "country_flag": "🇪🇺",
+      "city": "Çeşitli Şehirler",
+      "deadline": "2027-01-11",
+      "start_date": "",
+      "duration_tr": "1–2 Yıl",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Yeşil Pasaport Avantajlı",
+      "green_passport_friendly": true,
+      "visa_cost_covered": false,
+      "language_requirement": "Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": 4600,
+      "pocket_money_period": "aylık",
+      "pocket_money_try_approx": 253050,
+      "summary_tr": "Avrupa (Çoklu Ülke) konumunda eğitim ve akademik gelişim odağında düzenlenen, 1–2 yıl süreli tam fonlu / ücretsiz burs fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Cep Harçlığı. Cep harçlığı / burs desteği: aylık 4600 EUR (~253.050 TL).",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Yeşil (Hususi) Pasaport sahipleri 90 güne kadar kısa dönem programlarda Schengen vizesinden muaf olarak katılabilir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'OYA Opportunities' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "",
+      "tags": [
+        "Burs",
+        "Tam Fonlu",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-23T13:30:31Z"
+    },
+    {
       "id": "at-vbc-yaz-okulu-2027-avusturya-ae457b96",
       "title_tr": "VBC Yaz Okulu 2027 — Avusturya (Tam Fonlu)",
       "source_name": "OpportunitiesCorners",
@@ -16183,6 +15962,60 @@
       ],
       "verified": true,
       "scraped_at": "2026-12-22T13:25:44Z"
+    },
+    {
+      "id": "eu-unesco-t-rkiye-mill-komisyon-bdcd5236",
+      "title_tr": "UNESCO Türkiye Millî Komisyonu 2027 Kış Dönemi Staj Programı Başvurularınızı Bekliyor",
+      "source_name": "AB-İlan (Türkiye)",
+      "source_url": "https://ab-ilan.com/unesco-turkiye-milli-komisyonu-2027-kis-donemi-staj-programi-basvurularinizi-bekliyor/",
+      "program_type": "Staj",
+      "education_levels": [
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Tam Fonlu / Ücretsiz",
+      "funding_badges": [
+        "Konaklama",
+        "Ulaşım"
+      ],
+      "country_code": "EU",
+      "country_tr": "Avrupa (Çoklu Ülke)",
+      "country_flag": "🇪🇺",
+      "city": "Çeşitli Şehirler",
+      "deadline": "2027-01-17",
+      "start_date": "",
+      "duration_tr": "3–6 Ay",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Yeşil Pasaport Avantajlı",
+      "green_passport_friendly": true,
+      "visa_cost_covered": false,
+      "language_requirement": "Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": null,
+      "pocket_money_period": "aylık",
+      "pocket_money_try_approx": null,
+      "summary_tr": "UNESCO Türkiye Millî Komisyonu 2027 Kış Dönemi Staj Programı için başvurular açıldı. UNESCO Türkiye Millî Komisyonu 2027 Kış Dönemi için Eğitim, Doğa Bilimleri, Sosyal ve Beşerî Bilimler, Kültür, Bilgi ve İletişim olmak üzere UNESCO’nun beş sektöründe lisans seviyesinde eğitim gören stajyerler alacaktır. 18 Ocak 2027 P",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım.",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Yeşil (Hususi) Pasaport sahipleri 90 güne kadar kısa dönem programlarda Schengen vizesinden muaf olarak katılabilir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'AB-İlan (Türkiye)' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "",
+      "tags": [
+        "Staj",
+        "Tam Fonlu",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-23T13:30:31Z"
     },
     {
       "id": "us-10-ara-t-rma-burs-program-op-d2010fe2",
@@ -21809,6 +21642,61 @@
       "scraped_at": "2026-12-22T13:25:44Z"
     },
     {
+      "id": "it-the-unsaid-on-language-and-c-feaf3092",
+      "title_tr": "The Unsaid: on language and culture (İtalya)",
+      "source_name": "SALTO-YOUTH (Erasmus+)",
+      "source_url": "https://www.salto-youth.net/tools/european-training-calendar/training/the-unsaid-on-language-and-culture.15636/",
+      "program_type": "Gençlik Değişimi",
+      "education_levels": [
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Tam Fonlu / Ücretsiz",
+      "funding_badges": [
+        "Konaklama",
+        "Ulaşım",
+        "Yemek"
+      ],
+      "country_code": "IT",
+      "country_tr": "İtalya",
+      "country_flag": "🇮🇹",
+      "city": "Çeşitli Şehirler",
+      "deadline": "2027-01-22",
+      "start_date": "",
+      "duration_tr": "7–10 Gün",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Yeşil Pasaport Avantajlı",
+      "green_passport_friendly": true,
+      "visa_cost_covered": false,
+      "language_requirement": "Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": null,
+      "pocket_money_period": "aylık",
+      "pocket_money_try_approx": null,
+      "summary_tr": "İtalya konumunda kültür-sanat ve topluluk etkinlikleri odağında düzenlenen, 7–10 gün süreli tam fonlu / ücretsiz gençlik değişimi fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım, Yemek.",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Yeşil (Hususi) Pasaport sahipleri 90 güne kadar kısa dönem programlarda Schengen vizesinden muaf olarak katılabilir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'SALTO-YOUTH (Erasmus+)' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "",
+      "tags": [
+        "Gençlik Değişimi",
+        "Tam Fonlu",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-23T13:30:31Z"
+    },
+    {
       "id": "gb-60-master-s-doktora-bursu-an-78bd2c52",
       "title_tr": "60 Master’s, Doktora Bursu and Araştırma / Burs Programı Opportunities Currently Open – December 20, 2...",
       "source_name": "OpportunityDesk",
@@ -22738,6 +22626,60 @@
       "scraped_at": "2026-12-22T13:25:44Z"
     },
     {
+      "id": "eu-emildai-2027-2029-bursu-stud-e14efabb",
+      "title_tr": "EMILDAI 2027–2029 Bursu: Study for a Master’s Degree — Avrupa with a Tam Fonlu Erasmus Mundus Bursu Wo...",
+      "source_name": "OpportunitiesForYouth",
+      "source_url": "https://opportunitiesforyouth.org/2026/12/23/emildai-2027-2029-scholarships-study-for-a-masters-degree-in-europe-with-a-fully-funded-erasmus-mundus-scholarship-worth-e1400-monthly/",
+      "program_type": "Burs",
+      "education_levels": [
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Tam Fonlu / Ücretsiz",
+      "funding_badges": [
+        "Konaklama",
+        "Ulaşım"
+      ],
+      "country_code": "EU",
+      "country_tr": "Avrupa (Çoklu Ülke)",
+      "country_flag": "🇪🇺",
+      "city": "Çeşitli Şehirler",
+      "deadline": "2027-01-27",
+      "start_date": "",
+      "duration_tr": "1–2 Yıl",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Yeşil Pasaport Avantajlı",
+      "green_passport_friendly": true,
+      "visa_cost_covered": false,
+      "language_requirement": "Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": 1400,
+      "pocket_money_period": "aylık",
+      "pocket_money_try_approx": 77010,
+      "summary_tr": "Avrupa (Çoklu Ülke) konumunda çevre ve sürdürülebilirlik odağında düzenlenen, 1–2 yıl süreli tam fonlu / ücretsiz burs fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım. Cep harçlığı / burs desteği: aylık 1400 EUR (~77.010 TL).",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Yeşil (Hususi) Pasaport sahipleri 90 güne kadar kısa dönem programlarda Schengen vizesinden muaf olarak katılabilir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'OpportunitiesForYouth' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "",
+      "tags": [
+        "Burs",
+        "Tam Fonlu",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-23T13:30:31Z"
+    },
+    {
       "id": "fr-erasmus-mundus-k-resel-coop--3c4dba9d",
       "title_tr": "Erasmus Mundus Küresel COOP Bursu Economics Master — Fransa, Italy and Brazil (€1,400/month + Fees)",
       "source_name": "YouthWorksHub",
@@ -22844,6 +22786,117 @@
       ],
       "verified": true,
       "scraped_at": "2026-12-22T13:25:44Z"
+    },
+    {
+      "id": "gb-tam-fonlu-doktora-studentshi-3711b419",
+      "title_tr": "Tam Fonlu Doktora Studentship in Public Leadership and Social Enterprise at The Open Üniversitesi, UK...",
+      "source_name": "OpportunitiesForYouth",
+      "source_url": "https://opportunitiesforyouth.org/2026/12/23/fully-funded-phd-studentship-in-public-leadership-and-social-enterprise-at-the-open-university-uk-2027-2028/",
+      "program_type": "Burs",
+      "education_levels": [
+        "Lise",
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Tam Fonlu / Ücretsiz",
+      "funding_badges": [
+        "Konaklama",
+        "Ulaşım"
+      ],
+      "country_code": "GB",
+      "country_tr": "Birleşik Krallık",
+      "country_flag": "🇬🇧",
+      "city": "Çeşitli Şehirler",
+      "deadline": "2027-01-27",
+      "start_date": "",
+      "duration_tr": "1–2 Yıl",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Belirtilmemiş",
+      "green_passport_friendly": false,
+      "visa_cost_covered": false,
+      "language_requirement": "Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": null,
+      "pocket_money_period": "toplam",
+      "pocket_money_try_approx": null,
+      "summary_tr": "Birleşik Krallık konumunda sanat ve yaratıcı atölyeler odağında düzenlenen, 1–2 yıl süreli tam fonlu / ücretsiz burs fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Lise, Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Orta–İyi İngilizce (B1–B2) iletişim becerisi beklenir. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım.",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Bordo ve Yeşil Pasaport sahipleri için ilgili ülke konsolosluğunun güncel vize şartları kontrol edilmelidir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'OpportunitiesForYouth' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "",
+      "tags": [
+        "Burs",
+        "Tam Fonlu",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-23T13:30:31Z"
+    },
+    {
+      "id": "us-youth-ambassadors-program-20-6c7a4eaa",
+      "title_tr": "Youth Ambassadors Programı 2027: Tam Fonlu Uluslararası Exchange Opportunities for U.S. High School St...",
+      "source_name": "OpportunitiesForYouth",
+      "source_url": "https://opportunitiesforyouth.org/2026/12/23/youth-ambassadors-program-2027-fully-funded-international-exchange-opportunities-for-u-s-high-school-students-and-adult-mentors/",
+      "program_type": "Gençlik Değişimi",
+      "education_levels": [
+        "Lise",
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Tam Fonlu / Ücretsiz",
+      "funding_badges": [
+        "Konaklama",
+        "Ulaşım",
+        "Yemek"
+      ],
+      "country_code": "US",
+      "country_tr": "ABD",
+      "country_flag": "🇺🇸",
+      "city": "Çeşitli Şehirler",
+      "deadline": "2027-01-27",
+      "start_date": "",
+      "duration_tr": "7–10 Gün",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Belirtilmemiş",
+      "green_passport_friendly": false,
+      "visa_cost_covered": false,
+      "language_requirement": "Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": null,
+      "pocket_money_period": "toplam",
+      "pocket_money_try_approx": null,
+      "summary_tr": "ABD konumunda sanat ve yaratıcı atölyeler odağında düzenlenen, 7–10 gün süreli tam fonlu / ücretsiz gençlik değişimi fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Lise, Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım, Yemek.",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Bordo ve Yeşil Pasaport sahipleri için ilgili ülke konsolosluğunun güncel vize şartları kontrol edilmelidir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'OpportunitiesForYouth' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "",
+      "tags": [
+        "Gençlik Değişimi",
+        "Tam Fonlu",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-23T13:30:31Z"
     },
     {
       "id": "fr-amir-eit-label-bursu-materia-36a43570",
@@ -29109,6 +29162,61 @@
       "scraped_at": "2026-12-22T13:25:44Z"
     },
     {
+      "id": "ae-dubai-business-associates-pr-8ed09227",
+      "title_tr": "Dubai Business Associates Programı 2027 (Tam Fonlu) (BAE)",
+      "source_name": "OpportunitiesCorners",
+      "source_url": "https://opportunitiescorners.com/dubai-business-associates-program-2027/",
+      "program_type": "Gençlik Değişimi",
+      "education_levels": [
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Tam Fonlu / Ücretsiz",
+      "funding_badges": [
+        "Konaklama",
+        "Ulaşım",
+        "Yemek"
+      ],
+      "country_code": "AE",
+      "country_tr": "BAE",
+      "country_flag": "🇦🇪",
+      "city": "Çeşitli Şehirler",
+      "deadline": "2027-02-21",
+      "start_date": "",
+      "duration_tr": "7–10 Gün",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Belirtilmemiş",
+      "green_passport_friendly": false,
+      "visa_cost_covered": false,
+      "language_requirement": "Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": null,
+      "pocket_money_period": "aylık",
+      "pocket_money_try_approx": null,
+      "summary_tr": "BAE konumunda sanat ve yaratıcı atölyeler odağında düzenlenen, 7–10 gün süreli tam fonlu / ücretsiz gençlik değişimi fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım, Yemek.",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Bordo ve Yeşil Pasaport sahipleri için ilgili ülke konsolosluğunun güncel vize şartları kontrol edilmelidir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'OpportunitiesCorners' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "",
+      "tags": [
+        "Gençlik Değişimi",
+        "Tam Fonlu",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-23T13:30:31Z"
+    },
+    {
       "id": "us-ara-t-rma-burs-program-in-th-da694af8",
       "title_tr": "Araştırma / Burs Programı in the United States Caltech Summer Lisans Araştırma Araştırma / Burs Progra...",
       "source_name": "YouthWorksHub",
@@ -30198,6 +30306,61 @@
       ],
       "verified": true,
       "scraped_at": "2026-12-22T13:25:44Z"
+    },
+    {
+      "id": "jp-uniqlo-k-resel-management-pr-6f227f3b",
+      "title_tr": "UNIQLO Küresel Management Programı 2027 — Japonya: Tam Fonlu Six-Day Leadership Programı for Lisans an...",
+      "source_name": "OpportunitiesForYouth",
+      "source_url": "https://opportunitiesforyouth.org/2026/12/23/uniqlo-global-management-program-2027-in-japan-fully-funded-six-day-leadership-programme-for-undergraduate-and-postgraduate-students-worldwide/",
+      "program_type": "Gençlik Değişimi",
+      "education_levels": [
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Tam Fonlu / Ücretsiz",
+      "funding_badges": [
+        "Konaklama",
+        "Ulaşım",
+        "Yemek"
+      ],
+      "country_code": "JP",
+      "country_tr": "Japonya",
+      "country_flag": "🇯🇵",
+      "city": "Tokyo",
+      "deadline": "2027-02-28",
+      "start_date": "",
+      "duration_tr": "7–10 Gün",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Belirtilmemiş",
+      "green_passport_friendly": false,
+      "visa_cost_covered": false,
+      "language_requirement": "Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": null,
+      "pocket_money_period": "toplam",
+      "pocket_money_try_approx": null,
+      "summary_tr": "Tokyo, Japonya konumunda sanat ve yaratıcı atölyeler odağında düzenlenen, 7–10 gün süreli tam fonlu / ücretsiz gençlik değişimi fırsatı. Başvurular doğrudan resmi kaynak üzerinden yapılır.",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım, Yemek.",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Bordo ve Yeşil Pasaport sahipleri için ilgili ülke konsolosluğunun güncel vize şartları kontrol edilmelidir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'OpportunitiesForYouth' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "",
+      "tags": [
+        "Gençlik Değişimi",
+        "Tam Fonlu",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-23T13:30:31Z"
     },
     {
       "id": "cn-video-production-intern-chri-2f422125",
