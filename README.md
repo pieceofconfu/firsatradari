@@ -103,9 +103,3 @@ npm run build   # Üretim derlemesi (web/dist)
 ```
 
 ---
-
-## İsteğe Bağlı: Ücretsiz Telegram Kanal Bildirimi
-
-GitHub deposunda **Settings → Secrets and variables → Actions** altına şu iki gizli anahtarı eklersen her otomatik taramada öne çıkan fırsatlar Telegram kanalına da gönderilir:
-- `TELEGRAM_BOT_TOKEN` (`@BotFather` üzerinden ücretsiz alınır)
-- `TELEGRAM_CHAT_ID` (`@kanal_adi` veya sohbet kimliği)
