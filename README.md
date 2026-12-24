@@ -10,6 +10,24 @@ Türkiye’deki **lise, üniversite ve yeni mezun gençler** için yurt dışın
 
 ---
 
+## Uygulama İçi Ekran Görüntüleri
+
+### Ana Sayfa, Canlı Döviz Kuru ve Hızlı Kategoriler
+<p align="center">
+  <img src="docs/screenshots/home.png" alt="Fırsat Radarı — Ana Sayfa ve Hızlı Kategoriler" width="900" />
+</p>
+
+### Türkiye'ye Özel Detaylı Filtreler ve Fırsat Kartları
+<p align="center">
+  <img src="docs/screenshots/filters-and-cards.png" alt="Fırsat Radarı — Detaylı Filtreler ve Fırsat Kartları" width="900" />
+</p>
+
+### Türkçe Fırsat Detay Penceresi ve Tek Tıkla Paylaşım
+<p align="center">
+  <img src="docs/screenshots/detail-modal.png" alt="Fırsat Radarı — Fırsat Detay Penceresi" width="900" />
+</p>
+
+---
 ## Neler Sunar?
 
 - **Geniş Canlı Kaynak Ağı (300+ Aktif Fırsat):**
@@ -85,9 +103,3 @@ npm run build   # Üretim derlemesi (web/dist)
 ```
 
 ---
-
-## İsteğe Bağlı: Ücretsiz Telegram Kanal Bildirimi
-
-GitHub deposunda **Settings → Secrets and variables → Actions** altına şu iki gizli anahtarı eklersen her otomatik taramada öne çıkan fırsatlar Telegram kanalına da gönderilir:
-- `TELEGRAM_BOT_TOKEN` (`@BotFather` üzerinden ücretsiz alınır)
-- `TELEGRAM_CHAT_ID` (`@kanal_adi` veya sohbet kimliği)
