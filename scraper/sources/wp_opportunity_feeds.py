@@ -15,6 +15,7 @@ from bs4 import BeautifulSoup
 
 from scraper.localizer import detect_city_from_text, detect_country_from_text
 from scraper.models import RawOpportunity
+from scraper.schedule_parser import extract_duration_from_text, extract_start_date_from_text
 from scraper.sources.base import safe_get
 
 
@@ -202,9 +203,13 @@ def parse_wp_posts(
         if not is_student_opportunity(title, f"{excerpt} {content[:400]}"):
             continue
 
-        deadline = extract_real_deadline(f"{title} {excerpt} {content[:2500]}", post_date, today=today)
+        schedule_text = f"{title} {excerpt} {content[:2500]}"
+        deadline = extract_real_deadline(schedule_text, post_date, today=today)
         if not deadline:
             continue
+
+        start_date = extract_start_date_from_text(schedule_text, deadline_iso=deadline, today=today)
+        duration = extract_duration_from_text(schedule_text)
 
         full_text = f"{title} {excerpt} {content[:1200]}"
         country = detect_country_from_text(f"{title} {excerpt}")
@@ -220,6 +225,8 @@ def parse_wp_posts(
                 country=country,
                 city=city,
                 deadline=deadline,
+                start_date=start_date,
+                duration=duration,
                 pocket_money_eur=stipend_eur,
                 pocket_money_period="aylık" if "month" in full_text.lower() else "toplam",
                 sending_org_required=False,

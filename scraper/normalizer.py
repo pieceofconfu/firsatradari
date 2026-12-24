@@ -24,6 +24,12 @@ from scraper.localizer import (
     resolve_visa_category,
 )
 from scraper.models import FxRates, Opportunity, RawOpportunity
+from scraper.schedule_parser import (
+    extract_age_range_from_text,
+    extract_duration_from_text,
+    extract_start_date_from_text,
+    parse_duration_days,
+)
 
 
 TURKEY_ALIASES = {"tr", "turkey", "türkiye", "turkiye", "all", "worldwide", "global", "programme countries", "erasmus+"}
@@ -151,7 +157,15 @@ def normalize_opportunity(
         return None
 
     deadline_iso = deadline_date.isoformat()
+    raw_text_for_schedule = f"{raw.title} {raw.description}"
     start_date_obj = parse_iso_date(raw.start_date)
+    if start_date_obj is None:
+        inferred_start = extract_start_date_from_text(
+            raw_text_for_schedule,
+            deadline_iso=deadline_iso,
+            today=ref_today,
+        )
+        start_date_obj = parse_iso_date(inferred_start)
     start_date_iso = start_date_obj.isoformat() if start_date_obj else ""
 
     program_type = detect_program_type(raw)
@@ -164,10 +178,20 @@ def normalize_opportunity(
         else ("Yurt İçi" if country_code == "TR" else "Yurt Dışı")
     )
     city_tr = localize_city(raw.city)
-    duration_tr = localize_duration(raw.duration, program_type)
+    effective_raw_duration = (raw.duration or "").strip() or extract_duration_from_text(
+        raw_text_for_schedule
+    )
+    duration_estimated = not bool(effective_raw_duration)
+    duration_tr = localize_duration(effective_raw_duration, program_type)
+    duration_min_days, duration_max_days = parse_duration_days(duration_tr)
 
-    age_min = raw.age_min if raw.age_min is not None else 18
-    age_max = raw.age_max if raw.age_max is not None else 30
+    inferred_age_min, inferred_age_max = (
+        extract_age_range_from_text(raw_text_for_schedule)
+        if raw.age_min is None and raw.age_max is None
+        else (None, None)
+    )
+    age_min = raw.age_min if raw.age_min is not None else (inferred_age_min or 18)
+    age_max = raw.age_max if raw.age_max is not None else (inferred_age_max or 30)
     age_label = f"{age_min}-{age_max} yaş"
 
     education_levels = detect_education_levels(raw, age_min, age_max, program_type)
@@ -255,4 +279,7 @@ def normalize_opportunity(
         location_scope=location_scope,
         health_branches=health_branches,
         fee_note=(raw.fee_note or "").strip(),
+        duration_min_days=duration_min_days,
+        duration_max_days=duration_max_days,
+        duration_estimated=duration_estimated,
     )

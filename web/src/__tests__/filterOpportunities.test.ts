@@ -6,6 +6,7 @@ import {
   filterActiveOpportunities,
   filterOpportunities,
   normalizeTurkishText,
+  parseDurationDays,
 } from '../utils/filterOpportunities';
 
 const sampleList: Opportunity[] = [
@@ -294,5 +295,130 @@ describe('filterOpportunities — filtre kombinasyonları ve Türkçe arama', ()
       refDate
     );
     expect(onlyPaid.map((o) => o.id)).toEqual(['health-us-paid']);
+  });
+
+  it('parseDurationDays Türkçe/İngilizce süreleri doğru gün aralığına çevirir', () => {
+    expect(parseDurationDays('7 Gün')).toEqual({ minDays: 7, maxDays: 7 });
+    expect(parseDurationDays('7–10 Gün')).toEqual({ minDays: 7, maxDays: 10 });
+    expect(parseDurationDays('20–30 İş Günü')).toEqual({ minDays: 20, maxDays: 30 });
+    expect(parseDurationDays('2–4 Hafta')).toEqual({ minDays: 14, maxDays: 28 });
+    expect(parseDurationDays('3–6 Ay')).toEqual({ minDays: 90, maxDays: 180 });
+    expect(parseDurationDays('1–2 Yıl')).toEqual({ minDays: 365, maxDays: 730 });
+    expect(parseDurationDays('Belirtilmemiş')).toBeNull();
+    expect(parseDurationDays('')).toBeNull();
+  });
+
+  it('program süresi hazır aralıklarını (7 gün, 25 gün, 1 ay, 3 ay) sınır değerleriyle filtreler', () => {
+    const extraDurations: Opportunity[] = [
+      { ...sampleList[1], id: 'd-7', duration_tr: '7 Gün', duration_min_days: 7, duration_max_days: 7 },
+      { ...sampleList[1], id: 'd-20', duration_tr: '20 Gün', duration_min_days: 20, duration_max_days: 20 },
+      { ...sampleList[1], id: 'd-28', duration_tr: '4 Hafta', duration_min_days: 28, duration_max_days: 28 },
+      { ...sampleList[0], id: 'd-60', duration_tr: '2 Ay', duration_min_days: 60, duration_max_days: 60 },
+      { ...sampleList[0], id: 'd-180', duration_tr: '6 Ay', duration_min_days: 180, duration_max_days: 180 },
+      { ...sampleList[0], id: 'd-unknown', duration_tr: 'Belirtilmemiş', duration_min_days: null, duration_max_days: null },
+    ];
+
+    const under7 = filterOpportunities(
+      extraDurations,
+      { ...DEFAULT_FILTERS, durationRange: '7 Günden Kısa' },
+      refDate
+    );
+    expect(under7.map((o) => o.id)).toEqual(['d-7']);
+
+    const under25 = filterOpportunities(
+      extraDurations,
+      { ...DEFAULT_FILTERS, durationRange: '25 Günden Kısa' },
+      refDate
+    );
+    expect(under25.map((o) => o.id)).toEqual(['d-7', 'd-20']);
+
+    const over1Month = filterOpportunities(
+      extraDurations,
+      { ...DEFAULT_FILTERS, durationRange: '1 Aydan Uzun' },
+      refDate
+    );
+    expect(over1Month.map((o) => o.id)).toEqual(['d-60', 'd-180']);
+
+    const over3Months = filterOpportunities(
+      extraDurations,
+      { ...DEFAULT_FILTERS, durationRange: '3 Aydan Uzun' },
+      refDate
+    );
+    expect(over3Months.map((o) => o.id)).toEqual(['d-180']);
+  });
+
+  it('program başlangıç tarihine göre önce/sonra/aralık filtrelemesi yapar ve tarihsizleri ayıklar', () => {
+    const datedList: Opportunity[] = [
+      { ...sampleList[0], id: 's-feb', start_date: '2027-02-15' },
+      { ...sampleList[1], id: 's-jun25', start_date: '2027-06-25' },
+      { ...sampleList[1], id: 's-jul10', start_date: '2027-07-10' },
+      { ...sampleList[1], id: 's-empty', start_date: '' },
+    ];
+
+    // 25 Haziran ve öncesi başlayan programlar (sınır dahil)
+    const beforeJun25 = filterOpportunities(
+      datedList,
+      { ...DEFAULT_FILTERS, startDateBefore: '2027-06-25' },
+      refDate
+    );
+    expect(beforeJun25.map((o) => o.id)).toEqual(['s-feb', 's-jun25']);
+
+    // Belirli bir aralık: 1 Mart – 25 Haziran
+    const springWindow = filterOpportunities(
+      datedList,
+      { ...DEFAULT_FILTERS, startDateAfter: '2027-03-01', startDateBefore: '2027-06-25' },
+      refDate
+    );
+    expect(springWindow.map((o) => o.id)).toEqual(['s-jun25']);
+
+    // Ters aralık (after > before) boş dönmeli
+    const reversed = filterOpportunities(
+      datedList,
+      { ...DEFAULT_FILTERS, startDateAfter: '2027-08-01', startDateBefore: '2027-06-01' },
+      refDate
+    );
+    expect(reversed).toHaveLength(0);
+
+    // Tarih filtresi boşken start_date olmayan ilanlar da gösterilmeli
+    const allOpen = filterOpportunities(datedList, DEFAULT_FILTERS, refDate);
+    expect(allOpen.map((o) => o.id)).toContain('s-empty');
+  });
+
+  it('yaş filtresi alt/üst sınırları dahil ederek ve geçersiz girdileri ayıklayarak çalışır', () => {
+    // esc-1: 18-30, ye-2: 16-22, eu-3: 21-30 (turkeyOnly: false ile hepsini test edelim)
+    const age16 = filterOpportunities(
+      sampleList,
+      { ...DEFAULT_FILTERS, turkeyOnly: false, age: '16' },
+      refDate
+    );
+    expect(age16.map((o) => o.id)).toEqual(['ye-2']);
+
+    const age21 = filterOpportunities(
+      sampleList,
+      { ...DEFAULT_FILTERS, turkeyOnly: false, age: '21' },
+      refDate
+    );
+    expect(age21.map((o) => o.id)).toEqual(['esc-1', 'ye-2', 'eu-3']);
+
+    const age30 = filterOpportunities(
+      sampleList,
+      { ...DEFAULT_FILTERS, turkeyOnly: false, age: '30' },
+      refDate
+    );
+    expect(age30.map((o) => o.id)).toEqual(['esc-1', 'eu-3']);
+
+    const age31 = filterOpportunities(
+      sampleList,
+      { ...DEFAULT_FILTERS, turkeyOnly: false, age: '31' },
+      refDate
+    );
+    expect(age31).toHaveLength(0);
+
+    const invalidAge = filterOpportunities(
+      sampleList,
+      { ...DEFAULT_FILTERS, turkeyOnly: false, age: 'abc' },
+      refDate
+    );
+    expect(invalidAge).toHaveLength(0);
   });
 });

@@ -103,6 +103,8 @@ def parse_ywh_health_items(
         country = (item.get("country") or "").strip() or "Europe"
         city = (item.get("city") or "").strip()
         thumbnail = (item.get("thumbnailUrl") or "").strip()
+        raw_start_date = (item.get("startDate") or item.get("start_date") or "")[:10]
+        raw_duration = str(item.get("duration") or "").strip()
         stipend_eur = _extract_stipend_eur(combined)
 
         results.append(
@@ -114,6 +116,8 @@ def parse_ywh_health_items(
                 country=country,
                 city=city,
                 deadline=raw_deadline,
+                start_date=raw_start_date,
+                duration=raw_duration,
                 program_type_hint=program_hint,
                 funding_status="Tam Fonlu / Ücretsiz" if (stipend_eur or "fully funded" in combined.lower() or "paid" in combined.lower()) else "",
                 funding_items=["Cep Harçlığı"] if stipend_eur else [],

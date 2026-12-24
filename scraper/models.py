@@ -150,6 +150,9 @@ class Opportunity:
     location_scope: str = "Yurt Dışı"
     health_branches: list[str] = field(default_factory=list)
     fee_note: str = ""
+    duration_min_days: int | None = None
+    duration_max_days: int | None = None
+    duration_estimated: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

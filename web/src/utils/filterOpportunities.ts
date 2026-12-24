@@ -1,4 +1,5 @@
 import type {
+  DurationFilter,
   FilterState,
   LocationScope,
   Opportunity,
@@ -17,6 +18,10 @@ export const DEFAULT_FILTERS: FilterState = {
   visaCategory: 'Tümü',
   country: 'Tümü',
   deadlineRange: 'Tümü',
+  durationRange: 'Tümü',
+  startDateAfter: '',
+  startDateBefore: '',
+  age: '',
   turkeyOnly: true,
 };
 
@@ -77,6 +82,102 @@ function matchesDeadlineRange(
   return true;
 }
 
+const DURATION_UNIT_FACTORS: Record<string, number> = {
+  gün: 1,
+  gun: 1,
+  'iş günü': 1,
+  'is gunu': 1,
+  day: 1,
+  days: 1,
+  hafta: 7,
+  week: 7,
+  weeks: 7,
+  ay: 30,
+  month: 30,
+  months: 30,
+  yıl: 365,
+  yil: 365,
+  year: 365,
+  years: 365,
+};
+
+const DURATION_TEXT_RE =
+  /(\d{1,3})\s*(?:(?:-|–|—|to)\s*(\d{1,3}))?\s*(iş\s+günü|is\s+gunu|days?|weeks?|months?|years?|gün|gun|hafta|ay|yıl|yil)/i;
+
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Süre metnini (ör. "7–10 Gün", "2–4 Hafta", "6 Ay") gün aralığına çevirir. */
+export function parseDurationDays(
+  durationText: string
+): { minDays: number; maxDays: number } | null {
+  const cleaned = normalizeTurkishText(durationText || '');
+  if (!cleaned) return null;
+
+  const match = DURATION_TEXT_RE.exec(cleaned);
+  if (!match) return null;
+
+  const low = Number(match[1]);
+  const high = match[2] ? Number(match[2]) : low;
+  const unitKey = match[3].replace(/\s+/g, ' ');
+  const factor = DURATION_UNIT_FACTORS[unitKey];
+
+  if (!factor || low <= 0 || high < low) return null;
+  return { minDays: low * factor, maxDays: high * factor };
+}
+
+function resolveDurationBounds(
+  opp: Opportunity
+): { minDays: number; maxDays: number } | null {
+  if (
+    typeof opp.duration_min_days === 'number' &&
+    typeof opp.duration_max_days === 'number' &&
+    opp.duration_min_days > 0 &&
+    opp.duration_max_days >= opp.duration_min_days
+  ) {
+    return { minDays: opp.duration_min_days, maxDays: opp.duration_max_days };
+  }
+  return parseDurationDays(opp.duration_tr);
+}
+
+function matchesDurationRange(opp: Opportunity, range: DurationFilter): boolean {
+  if (range === 'Tümü') return true;
+  const bounds = resolveDurationBounds(opp);
+  if (!bounds) return false;
+
+  if (range === '7 Günden Kısa') return bounds.maxDays <= 7;
+  if (range === '25 Günden Kısa') return bounds.maxDays <= 25;
+  if (range === '1 Aydan Uzun') return bounds.minDays >= 30;
+  if (range === '3 Aydan Uzun') return bounds.minDays >= 90;
+  return true;
+}
+
+function matchesStartDateRange(
+  startDateIso: string,
+  afterIso: string,
+  beforeIso: string
+): boolean {
+  const after = afterIso.trim();
+  const before = beforeIso.trim();
+  if (!after && !before) return true;
+
+  const start = (startDateIso || '').trim().slice(0, 10);
+  if (!ISO_DATE_RE.test(start)) return false;
+
+  if (after && ISO_DATE_RE.test(after) && start < after) return false;
+  if (before && ISO_DATE_RE.test(before) && start > before) return false;
+  return true;
+}
+
+function matchesAge(opp: Opportunity, ageInput: string): boolean {
+  const trimmed = (ageInput || '').trim();
+  if (!trimmed) return true;
+  if (!/^\d{1,2}$/.test(trimmed)) return false;
+
+  const parsedAge = Number(trimmed);
+  if (parsedAge <= 0) return false;
+  return parsedAge >= opp.age_min && parsedAge <= opp.age_max;
+}
+
 /** Verilen filtre kombinasyonlarına göre fırsatları süzer ve son tarihe göre sıralar. */
 export function filterOpportunities(
   opportunities: Opportunity[],
@@ -119,6 +220,15 @@ export function filterOpportunities(
         return false;
       }
       if (!matchesDeadlineRange(opp.deadline, filters.deadlineRange, referenceDate)) {
+        return false;
+      }
+      if (!matchesDurationRange(opp, filters.durationRange)) {
+        return false;
+      }
+      if (!matchesStartDateRange(opp.start_date, filters.startDateAfter, filters.startDateBefore)) {
+        return false;
+      }
+      if (!matchesAge(opp, filters.age)) {
         return false;
       }
       return matchesSearch(opp, normalizedQuery);

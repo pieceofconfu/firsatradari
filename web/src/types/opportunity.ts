@@ -33,6 +33,13 @@ export type VisaCategory =
 
 export type DeadlineFilter = 'Tümü' | 'Son 7 Gün' | 'Bu Ay';
 
+export type DurationFilter =
+  | 'Tümü'
+  | '7 Günden Kısa'
+  | '25 Günden Kısa'
+  | '1 Aydan Uzun'
+  | '3 Aydan Uzun';
+
 export interface OpportunityDetailsTR {
   who_can_apply: string;
   whats_free: string;
@@ -82,6 +89,9 @@ export interface Opportunity {
   location_scope?: LocationScope;
   health_branches?: HealthBranch[];
   fee_note?: string;
+  duration_min_days?: number | null;
+  duration_max_days?: number | null;
+  duration_estimated?: boolean;
 }
 
 export interface FxRates {
@@ -123,5 +133,9 @@ export interface FilterState {
   visaCategory: VisaCategory | 'Tümü';
   country: string;
   deadlineRange: DeadlineFilter;
+  durationRange: DurationFilter;
+  startDateAfter: string;
+  startDateBefore: string;
+  age: string;
   turkeyOnly: boolean;
 }

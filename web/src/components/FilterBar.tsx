@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { LayoutGrid, Rows3, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
 import type {
   DeadlineFilter,
+  DurationFilter,
   EducationLevel,
   FilterState,
   FundingStatus,
@@ -50,6 +51,13 @@ const VISA_OPTIONS: (VisaCategory | 'Tümü')[] = [
   'Belirtilmemiş',
 ];
 const DEADLINE_OPTIONS: DeadlineFilter[] = ['Tümü', 'Son 7 Gün', 'Bu Ay'];
+const DURATION_OPTIONS: DurationFilter[] = [
+  'Tümü',
+  '7 Günden Kısa',
+  '25 Günden Kısa',
+  '1 Aydan Uzun',
+  '3 Aydan Uzun',
+];
 
 const selectClass =
   'w-full rounded-xl border border-[#EAECEF] bg-[#FAFAFA] px-3 py-2 text-sm text-navy-900 transition-colors hover:border-slate-300 focus:border-cobalt-600 focus:bg-white dark:border-[#1E2D45] dark:bg-[#0B111E] dark:text-slate-100';
@@ -75,9 +83,16 @@ export function FilterBar({
     filters.visaCategory !== 'Tümü',
     filters.country !== 'Tümü',
     filters.deadlineRange !== 'Tümü',
+    filters.durationRange !== 'Tümü',
+    filters.startDateAfter.trim().length > 0,
+    filters.startDateBefore.trim().length > 0,
+    filters.age.trim().length > 0,
     !filters.turkeyOnly,
     filters.search.trim().length > 0,
   ].filter(Boolean).length;
+
+  const hasStartDateFilter =
+    filters.startDateAfter.trim().length > 0 || filters.startDateBefore.trim().length > 0;
 
   const update = <K extends keyof FilterState>(key: K, value: FilterState[K]) => {
     onChange({ ...filters, [key]: value });
@@ -325,6 +340,66 @@ export function FilterBar({
               ))}
             </select>
           </label>
+
+          <label className="flex flex-col gap-1">
+            <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+              Program Süresi
+            </span>
+            <select
+              value={filters.durationRange}
+              onChange={(e) => update('durationRange', e.target.value as DurationFilter)}
+              className={selectClass}
+            >
+              {DURATION_OPTIONS.map((opt) => (
+                <option key={opt} value={opt}>
+                  {opt}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="flex flex-col gap-1">
+            <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+              Başlangıç: En Erken
+            </span>
+            <input
+              type="date"
+              value={filters.startDateAfter}
+              onChange={(e) => update('startDateAfter', e.target.value)}
+              className={selectClass}
+              aria-label="Program başlangıç en erken tarih"
+            />
+          </label>
+
+          <label className="flex flex-col gap-1">
+            <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+              Başlangıç: En Geç (Öncesi)
+            </span>
+            <input
+              type="date"
+              value={filters.startDateBefore}
+              onChange={(e) => update('startDateBefore', e.target.value)}
+              className={selectClass}
+              aria-label="Program başlangıç en geç tarih"
+            />
+          </label>
+
+          <label className="flex flex-col gap-1">
+            <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+              Yaşın
+            </span>
+            <input
+              type="number"
+              min={13}
+              max={65}
+              inputMode="numeric"
+              value={filters.age}
+              onChange={(e) => update('age', e.target.value)}
+              placeholder="Ör. 21"
+              className={selectClass}
+              aria-label="Yaş filtresi"
+            />
+          </label>
         </div>
       )}
 
@@ -343,6 +418,11 @@ export function FilterBar({
           {euOnlyCount > 0 && filters.turkeyOnly && (
             <span className="text-xs text-slate-500 dark:text-slate-400">
               ({euOnlyCount} bölge kısıtlı ilan gizli)
+            </span>
+          )}
+          {hasStartDateFilter && (
+            <span className="text-xs font-medium text-cobalt-700 dark:text-blue-300">
+              • Başlangıç tarihi bilinen ilanlarda filtrelenir
             </span>
           )}
         </div>
