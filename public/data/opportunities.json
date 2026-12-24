@@ -1,9 +1,9 @@
 {
   "meta": {
-    "last_updated_utc": "2026-12-24T10:07:33Z",
-    "last_updated_tsi": "24.12.2026 13:07 TSİ",
-    "total_active": 699,
-    "turkey_eligible_count": 695,
+    "last_updated_utc": "2026-12-24T13:39:03Z",
+    "last_updated_tsi": "24.12.2026 16:39 TSİ",
+    "total_active": 701,
+    "turkey_eligible_count": 697,
     "eu_only_count": 4,
     "fx_rates": {
       "base": "EUR",
@@ -40,7 +40,7 @@
       {
         "source": "ab_ilan_tr",
         "status": "ok",
-        "fetched_count": 10,
+        "fetched_count": 11,
         "error": null
       },
       {
@@ -52,7 +52,7 @@
       {
         "source": "global_wp_portals",
         "status": "ok",
-        "fetched_count": 184,
+        "fetched_count": 169,
         "error": null
       },
       {
@@ -17307,6 +17307,66 @@
       "fee_note": ""
     },
     {
+      "id": "fi-finlandiya-da-kapsay-c-l-k-v-cd8633f2",
+      "title_tr": "Finlandiya’da “Kapsayıcılık ve Eşitlik” Erasmus+ Eğitim Kursuna Davetlisiniz",
+      "source_name": "AB-İlan (Türkiye)",
+      "source_url": "https://ab-ilan.com/finlandiyada-kapsayicilik-ve-esitlik-erasmus-egitim-kursuna-davetlisiniz/",
+      "program_type": "Gençlik Değişimi",
+      "education_levels": [
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Tam Fonlu / Ücretsiz",
+      "funding_badges": [
+        "Konaklama",
+        "Ulaşım",
+        "Yemek"
+      ],
+      "country_code": "FI",
+      "country_tr": "Finlandiya",
+      "country_flag": "🇫🇮",
+      "city": "Çeşitli Şehirler",
+      "deadline": "2027-01-18",
+      "start_date": "",
+      "duration_tr": "7–10 Gün",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Yeşil Pasaport Avantajlı",
+      "green_passport_friendly": true,
+      "visa_cost_covered": false,
+      "language_requirement": "Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": null,
+      "pocket_money_period": "aylık",
+      "pocket_money_try_approx": null,
+      "summary_tr": "Eğitim Kursu: RISE – Raising Inclusion, Safety and Equality Eğitim Tarihleri: 22-26 Şubat 2027 Eğitim Yeri:Pargas, Finlandiya RISE, gençlik çalışanlarını eşitliği aktif olarak teşvik etme, ırkçılık ve ayrımcılıkla mücadele etme ve gençler için daha güvenli ve kapsayıcı ortamlar oluşturma konusunda güçlendirmeyi amaçlay",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım, Yemek.",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Yeşil (Hususi) Pasaport sahipleri 90 güne kadar kısa dönem programlarda Schengen vizesinden muaf olarak katılabilir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'AB-İlan (Türkiye)' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "",
+      "tags": [
+        "Yurt Dışı",
+        "Gençlik Değişimi",
+        "Tam Fonlu",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-24T13:39:03Z",
+      "category": "Genel",
+      "location_scope": "Yurt Dışı",
+      "health_branches": [],
+      "fee_note": ""
+    },
+    {
       "id": "jp-jfunu-bursu-for-msc-in-susta-d71be110",
       "title_tr": "JFUNU Bursu for MSc in Sustainability Programı for Developing Country Students (Japonya)",
       "source_name": "Scholars4Dev",
@@ -17595,6 +17655,66 @@
       ],
       "verified": true,
       "scraped_at": "2026-12-22T13:25:44Z",
+      "category": "Genel",
+      "location_scope": "Yurt Dışı",
+      "health_branches": [],
+      "fee_note": ""
+    },
+    {
+      "id": "eu-i-spanya-da-erasmus-e-itim-k-59ad9750",
+      "title_tr": "İspanya’da Erasmus+ Eğitim Kursu Fırsatı",
+      "source_name": "AB-İlan (Türkiye)",
+      "source_url": "https://ab-ilan.com/ispanyada-erasmus-egitim-kursu-firsati-4/",
+      "program_type": "Gençlik Değişimi",
+      "education_levels": [
+        "Üniversite",
+        "Yeni Mezun"
+      ],
+      "funding_status": "Tam Fonlu / Ücretsiz",
+      "funding_badges": [
+        "Konaklama",
+        "Ulaşım",
+        "Yemek"
+      ],
+      "country_code": "EU",
+      "country_tr": "Avrupa (Çoklu Ülke)",
+      "country_flag": "🇪🇺",
+      "city": "Çeşitli Şehirler",
+      "deadline": "2027-01-18",
+      "start_date": "",
+      "duration_tr": "7–10 Gün",
+      "age_min": 18,
+      "age_max": 30,
+      "age_label": "18-30 yaş",
+      "turkey_eligible": true,
+      "eligibility_scope": "Türkiye'ye Açık",
+      "visa_category": "Yeşil Pasaport Avantajlı",
+      "green_passport_friendly": true,
+      "visa_cost_covered": false,
+      "language_requirement": "Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz",
+      "sending_org_required": false,
+      "sending_org_note": "Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+      "travel_grant_eur": null,
+      "travel_grant_try_approx": null,
+      "pocket_money_eur": null,
+      "pocket_money_period": "aylık",
+      "pocket_money_try_approx": null,
+      "summary_tr": "Eğitim Kursu: Plan. Facilitate. Empower. Training of trainers and project managers for quality Human Rights Education Eğitim Tarihleri: 12-19 Ocak 2027 Eğitim Yeri: Guriezo, İspanya İnsan Hakları Eğitimi (HRE) faaliyetlerinin niteliğini artırmak amacıyla gençlik çalışanlarına, gençlik liderlerine ve eğitmenlere ileri d",
+      "details_tr": {
+        "who_can_apply": "18-30 yaş aralığındaki Üniversite, Yeni Mezun düzeyindeki adaylar başvurabilir. Dil şartı: Temel–Orta İngilizce (A2–B1) yeterli; resmi IELTS/TOEFL belgesi aranmaz. Türkiye'de ikamet eden veya Türkiye vatandaşı gençler doğrudan başvurabilir.",
+        "whats_free": "Karşılanan kalemler: Konaklama, Ulaşım, Yemek.",
+        "visa_and_turkey_terms": "Vize masrafı iadesi çağrı rehberinde ayrıca teyit edilmelidir; davet mektubu ev sahibi kurumca sağlanır. Yeşil (Hususi) Pasaport sahipleri 90 güne kadar kısa dönem programlarda Schengen vizesinden muaf olarak katılabilir. Gönderici kuruluş durumu: Hayır — Gönderici kuruluş şartı olmadan doğrudan bireysel başvuru yapılabilir.",
+        "how_to_apply": "1) 'AB-İlan (Türkiye)' kaynağındaki resmi çağrı ve başvuru formunu ücretsiz olarak incele. 2) Europass formatında güncel CV ve programa özel kısa bir İngilizce motivasyon mektubu hazırla. Resmi AB ve kamu destekli programlarda hiçbir aracı kuruma danışmanlık ücreti ödemen gerekmez."
+      },
+      "image_url": "",
+      "tags": [
+        "Yurt Dışı",
+        "Gençlik Değişimi",
+        "Tam Fonlu",
+        "Türkiye'ye Açık"
+      ],
+      "verified": true,
+      "scraped_at": "2026-12-24T13:39:03Z",
       "category": "Genel",
       "location_scope": "Yurt Dışı",
       "health_branches": [],
