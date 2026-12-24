@@ -30,8 +30,12 @@ const COUNTRY_PHOTOS: Record<string, string> = {
   AU: 'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=800&q=75', // Sidney
   SG: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=800&q=75', // Singapur
   MY: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=800&q=75', // Malezya
+  TR: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=800&q=75', // İstanbul / Türkiye
   GL: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=75', // Uluslararası gençlik
 };
+
+const HEALTH_FALLBACK_PHOTO =
+  'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=75';
 
 const PROGRAM_PHOTOS: Record<ProgramType, string> = {
   'ESC Gönüllülük':
@@ -49,11 +53,18 @@ const PROGRAM_PHOTOS: Record<ProgramType, string> = {
 export const HERO_BANNER_IMAGE =
   'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1000&q=80';
 
-export function getFallbackCoverImage(opportunity: Pick<Opportunity, 'country_code' | 'program_type'>): string {
+export function getFallbackCoverImage(
+  opportunity: Pick<Opportunity, 'country_code' | 'program_type' | 'category'>
+): string {
+  if (opportunity.category === 'Sağlık') {
+    return HEALTH_FALLBACK_PHOTO;
+  }
   return COUNTRY_PHOTOS[opportunity.country_code] ?? PROGRAM_PHOTOS[opportunity.program_type];
 }
 
-export function resolveCoverImage(opportunity: Pick<Opportunity, 'image_url' | 'country_code' | 'program_type'>): string {
+export function resolveCoverImage(
+  opportunity: Pick<Opportunity, 'image_url' | 'country_code' | 'program_type' | 'category'>
+): string {
   const custom = (opportunity.image_url || '').trim();
   if (custom.startsWith('https://')) {
     return custom;

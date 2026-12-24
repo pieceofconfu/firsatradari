@@ -4,6 +4,7 @@ import {
   formatDeadlineCountdownTR,
   formatEuroWithTry,
   getDaysRemaining,
+  isOpportunityExpired,
 } from '../utils/dateUtils';
 
 describe('dateUtils — Türkçe tarih ve geri sayım biçimlendirme', () => {
@@ -41,6 +42,13 @@ describe('dateUtils — Türkçe tarih ve geri sayım biçimlendirme', () => {
       label: '69 gün kaldı',
       urgency: 'normal',
     });
+  });
+
+  it('süresi dolmuş ilanları doğru tespit eder', () => {
+    expect(isOpportunityExpired('2026-12-21', refDate)).toBe(true);
+    expect(isOpportunityExpired('2026-12-22', refDate)).toBe(false);
+    expect(isOpportunityExpired('2026-12-23', refDate)).toBe(false);
+    expect(isOpportunityExpired('hatalı-tarih', refDate)).toBe(false);
   });
 
   it('ISO tarihi GG.AA.YYYY biçimine çevirir', () => {

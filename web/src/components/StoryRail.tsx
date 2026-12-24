@@ -6,7 +6,7 @@ export interface StoryHighlight {
   label: string;
   image: string;
   count: number;
-  ringVariant: 'brand' | 'urgent' | 'cobalt';
+  ringVariant: 'brand' | 'urgent' | 'cobalt' | 'health';
   isActive: (filters: FilterState) => boolean;
   apply: (prev: FilterState) => FilterState;
 }
@@ -16,6 +16,7 @@ interface StoryRailProps {
   onChange: (next: FilterState) => void;
   counts: {
     all: number;
+    health: number;
     urgent7: number;
     esc: number;
     exchange: number;
@@ -35,10 +36,25 @@ export function StoryRail({ filters, onChange, counts }: StoryRailProps) {
       count: counts.all,
       ringVariant: 'brand',
       isActive: (f) =>
+        f.category === 'Tümü' &&
         f.programType === 'Tümü' &&
         f.deadlineRange === 'Tümü' &&
         f.visaCategory === 'Tümü',
       apply: () => ({ ...DEFAULT_FILTERS }),
+    },
+    {
+      id: 'health',
+      label: 'Sağlık Stajı',
+      image:
+        'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=240&q=75',
+      count: counts.health,
+      ringVariant: 'health',
+      isActive: (f) => f.category === 'Sağlık',
+      apply: (prev) => ({
+        ...DEFAULT_FILTERS,
+        turkeyOnly: prev.turkeyOnly,
+        category: 'Sağlık',
+      }),
     },
     {
       id: 'urgent7',
@@ -150,6 +166,8 @@ export function StoryRail({ filters, onChange, counts }: StoryRailProps) {
           const active = story.isActive(filters);
           const ringBg = active
             ? 'bg-gradient-to-tr from-[#E11D2E] via-[#F59E0B] to-[#1B64F2]'
+            : story.ringVariant === 'health'
+            ? 'bg-gradient-to-tr from-[#0D7C66] to-[#1B64F2]'
             : story.ringVariant === 'urgent'
             ? 'bg-gradient-to-tr from-[#E11D2E] to-[#F59E0B]'
             : 'bg-slate-200 dark:bg-slate-700';

@@ -3,6 +3,7 @@ import type { Opportunity } from '../types/opportunity';
 import {
   DEFAULT_FILTERS,
   extractUniqueCountries,
+  filterActiveOpportunities,
   filterOpportunities,
   normalizeTurkishText,
 } from '../utils/filterOpportunities';
@@ -206,5 +207,92 @@ describe('filterOpportunities — filtre kombinasyonları ve Türkçe arama', ()
 
   it('benzersiz ülkeleri Türkçe alfabetik sırada çıkarır', () => {
     expect(extractUniqueCountries(sampleList)).toEqual(['Fransa', 'İspanya', 'Portekiz']);
+  });
+
+  it('süresi dolmuş ilanları Tümü filtresinde ve aktif listede gizler', () => {
+    const expiredItem: Opportunity = {
+      ...sampleList[0],
+      id: 'expired-1',
+      deadline: '2026-12-21',
+    };
+    const todayLastDayItem: Opportunity = {
+      ...sampleList[0],
+      id: 'today-1',
+      deadline: '2026-12-22',
+    };
+    const mixed = [expiredItem, todayLastDayItem, ...sampleList];
+
+    const active = filterActiveOpportunities(mixed, refDate);
+    expect(active.map((o) => o.id)).not.toContain('expired-1');
+    expect(active.map((o) => o.id)).toContain('today-1');
+
+    const filteredAll = filterOpportunities(
+      mixed,
+      { ...DEFAULT_FILTERS, turkeyOnly: false, deadlineRange: 'Tümü' },
+      refDate
+    );
+    expect(filteredAll.map((o) => o.id)).not.toContain('expired-1');
+    expect(filteredAll.map((o) => o.id)).toContain('today-1');
+  });
+
+  it('Sağlık kategorisi, Yurt İçi/Yurt Dışı, branş ve ücretli program filtrelerini uygular', () => {
+    const healthDomestic: Opportunity = {
+      ...sampleList[0],
+      id: 'health-tr-1',
+      title_tr: 'Koç Üniversitesi Hastanesi Yaz Stajı',
+      program_type: 'Staj',
+      funding_status: 'Ücretsiz Resmi Staj',
+      country_code: 'TR',
+      country_tr: 'Türkiye',
+      country_flag: '🇹🇷',
+      city: 'İstanbul',
+      category: 'Sağlık',
+      location_scope: 'Yurt İçi',
+      health_branches: ['Tıp', 'Hemşirelik / Ebelik'],
+    };
+    const healthAbroadPaid: Opportunity = {
+      ...sampleList[0],
+      id: 'health-us-paid',
+      title_tr: 'ABD Klinik Gözlemcilik Rotasyonu',
+      program_type: 'Staj',
+      funding_status: 'Ücretli Program',
+      country_code: 'US',
+      country_tr: 'ABD',
+      country_flag: '🇺🇸',
+      city: 'Chicago',
+      category: 'Sağlık',
+      location_scope: 'Yurt Dışı',
+      health_branches: ['Tıp'],
+      fee_note: 'Program ücreti $1.600+',
+    };
+    const combined = [...sampleList, healthDomestic, healthAbroadPaid];
+
+    const onlyHealth = filterOpportunities(
+      combined,
+      { ...DEFAULT_FILTERS, category: 'Sağlık' },
+      refDate
+    );
+    expect(onlyHealth.map((o) => o.id)).toEqual(['health-tr-1', 'health-us-paid']);
+
+    const onlyDomestic = filterOpportunities(
+      combined,
+      { ...DEFAULT_FILTERS, category: 'Sağlık', locationScope: 'Yurt İçi' },
+      refDate
+    );
+    expect(onlyDomestic.map((o) => o.id)).toEqual(['health-tr-1']);
+
+    const onlyNursing = filterOpportunities(
+      combined,
+      { ...DEFAULT_FILTERS, category: 'Sağlık', healthBranch: 'Hemşirelik / Ebelik' },
+      refDate
+    );
+    expect(onlyNursing.map((o) => o.id)).toEqual(['health-tr-1']);
+
+    const onlyPaid = filterOpportunities(
+      combined,
+      { ...DEFAULT_FILTERS, category: 'Sağlık', fundingStatus: 'Ücretli Program' },
+      refDate
+    );
+    expect(onlyPaid.map((o) => o.id)).toEqual(['health-us-paid']);
   });
 });

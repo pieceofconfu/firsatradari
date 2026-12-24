@@ -5,6 +5,8 @@ import type {
   EducationLevel,
   FilterState,
   FundingStatus,
+  LocationScope,
+  OpportunityCategory,
   ProgramType,
   VisaCategory,
 } from '../types/opportunity';
@@ -22,6 +24,8 @@ interface FilterBarProps {
   onViewLayoutChange: (layout: ViewLayout) => void;
 }
 
+const CATEGORY_OPTIONS: (OpportunityCategory | 'Tümü')[] = ['Tümü', 'Sağlık', 'Genel'];
+const LOCATION_SCOPE_OPTIONS: (LocationScope | 'Tümü')[] = ['Tümü', 'Yurt Dışı', 'Yurt İçi'];
 const EDUCATION_OPTIONS: (EducationLevel | 'Tümü')[] = ['Tümü', 'Lise', 'Üniversite', 'Yeni Mezun'];
 const PROGRAM_OPTIONS: (ProgramType | 'Tümü')[] = [
   'Tümü',
@@ -35,11 +39,14 @@ const FUNDING_OPTIONS: (FundingStatus | 'Tümü')[] = [
   'Tümü',
   'Tam Fonlu / Ücretsiz',
   'Kısmi Destekli',
+  'Ücretsiz Resmi Staj',
+  'Ücretli Program',
 ];
 const VISA_OPTIONS: (VisaCategory | 'Tümü')[] = [
   'Tümü',
   'Vize Desteği Var',
   'Yeşil Pasaport Avantajlı',
+  'Yurt İçi (Vize Gerekmez)',
   'Belirtilmemiş',
 ];
 const DEADLINE_OPTIONS: DeadlineFilter[] = ['Tümü', 'Son 7 Gün', 'Bu Ay'];
@@ -59,6 +66,9 @@ export function FilterBar({
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const activeFilterCount = [
+    filters.category !== 'Tümü',
+    filters.locationScope !== 'Tümü',
+    filters.healthBranch !== 'Tümü',
     filters.educationLevel !== 'Tümü',
     filters.programType !== 'Tümü',
     filters.fundingStatus !== 'Tümü',
@@ -165,7 +175,50 @@ export function FilterBar({
 
       {/* Açılır detaylı filtre ızgarası */}
       {filtersOpen && (
-        <div className="mt-4 grid grid-cols-1 gap-3 border-t border-[#EAECEF] pt-4 dark:border-[#1E2D45] sm:grid-cols-2 lg:grid-cols-6">
+        <div className="mt-4 grid grid-cols-1 gap-3 border-t border-[#EAECEF] pt-4 dark:border-[#1E2D45] sm:grid-cols-2 lg:grid-cols-4">
+          <label className="flex flex-col gap-1">
+            <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+              Alan / Kategori
+            </span>
+            <select
+              value={filters.category}
+              onChange={(e) => {
+                const nextCategory = e.target.value as FilterState['category'];
+                onChange({
+                  ...filters,
+                  category: nextCategory,
+                  healthBranch: nextCategory === 'Sağlık' ? filters.healthBranch : 'Tümü',
+                });
+              }}
+              className={selectClass}
+            >
+              {CATEGORY_OPTIONS.map((opt) => (
+                <option key={opt} value={opt}>
+                  {opt}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="flex flex-col gap-1">
+            <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+              Konum Kapsamı
+            </span>
+            <select
+              value={filters.locationScope}
+              onChange={(e) =>
+                update('locationScope', e.target.value as FilterState['locationScope'])
+              }
+              className={selectClass}
+            >
+              {LOCATION_SCOPE_OPTIONS.map((opt) => (
+                <option key={opt} value={opt}>
+                  {opt}
+                </option>
+              ))}
+            </select>
+          </label>
+
           <label className="flex flex-col gap-1">
             <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
               Eğitim Seviyesi

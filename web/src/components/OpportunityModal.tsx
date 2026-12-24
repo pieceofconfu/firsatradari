@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  AlertTriangle,
   BadgeCheck,
   Bookmark,
   Check,
@@ -11,6 +12,7 @@ import {
 import type { Opportunity } from '../types/opportunity';
 import { getFallbackCoverImage, resolveCoverImage } from '../utils/coverImages';
 import { formatDateTR, formatDeadlineCountdownTR, formatEuroWithTry } from '../utils/dateUtils';
+import { getLocationScope } from '../utils/filterOpportunities';
 import { buildShareTextTR, copyToClipboard } from '../utils/shareUtils';
 
 interface OpportunityModalProps {
@@ -68,11 +70,17 @@ export function OpportunityModal({
     }
   };
 
+  const isDomestic = getLocationScope(opportunity) === 'Yurt İçi';
+  const isPaid = opportunity.funding_status === 'Ücretli Program';
+
   const sections = [
     { title: 'Kimler Başvurabilir?', body: opportunity.details_tr.who_can_apply },
-    { title: 'Neler Ücretsiz?', body: opportunity.details_tr.whats_free },
     {
-      title: 'Vize / Pasaport ve Türkiye Şartları',
+      title: isPaid ? 'Ücret / Katılım Bedeli ve Dahil Kalemler' : 'Neler Ücretsiz?',
+      body: opportunity.details_tr.whats_free,
+    },
+    {
+      title: isDomestic ? 'Yurt İçi Staj ve Sigorta Şartları' : 'Vize / Pasaport ve Türkiye Şartları',
       body: opportunity.details_tr.visa_and_turkey_terms,
     },
     { title: 'Nasıl Başvurulur?', body: opportunity.details_tr.how_to_apply },
@@ -167,6 +175,16 @@ export function OpportunityModal({
               {opportunity.title_tr}
             </h2>
 
+            {opportunity.fee_note && (
+              <div className="mt-3 flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-900 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                <div>
+                  <span className="font-bold">Ücret / Katılım Bedeli Notu: </span>
+                  {opportunity.fee_note}
+                </div>
+              </div>
+            )}
+
             {/* Hızlı özet kutusu */}
             <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-2xl border border-[#EAECEF] bg-[#FAFAFA] p-3.5 text-xs dark:border-[#1E2D45] dark:bg-[#0B111E] sm:grid-cols-4">
               <div>
@@ -176,22 +194,36 @@ export function OpportunityModal({
                 </div>
               </div>
               <div>
-                <div className="text-slate-500 dark:text-slate-400">Fon Durumu</div>
-                <div className="mt-0.5 font-bold text-medteal-700 dark:text-emerald-300">
+                <div className="text-slate-500 dark:text-slate-400">Fon / Ücret Durumu</div>
+                <div
+                  className={`mt-0.5 font-bold ${
+                    isPaid
+                      ? 'text-amber-700 dark:text-amber-300'
+                      : 'text-medteal-700 dark:text-emerald-300'
+                  }`}
+                >
                   {opportunity.funding_status}
                 </div>
               </div>
               <div>
-                <div className="text-slate-500 dark:text-slate-400">Ulaşım Desteği</div>
+                <div className="text-slate-500 dark:text-slate-400">
+                  {isDomestic ? 'Konum Kapsamı' : 'Ulaşım Desteği'}
+                </div>
                 <div className="mt-0.5 font-bold text-navy-900 dark:text-white">
-                  {travelText || 'Çağrıda belirtilir'}
+                  {isDomestic ? 'Yurt İçi (Türkiye)' : travelText || 'Çağrıda belirtilir'}
                 </div>
               </div>
               <div>
-                <div className="text-slate-500 dark:text-slate-400">Cep Harçlığı</div>
+                <div className="text-slate-500 dark:text-slate-400">
+                  {isDomestic ? 'Vize / Evrak' : 'Cep Harçlığı'}
+                </div>
                 <div className="mt-0.5 font-bold text-navy-900 dark:text-white">
-                  {pocketText
+                  {isDomestic
+                    ? 'Vize gerekmez'
+                    : pocketText
                     ? `${pocketText} (${opportunity.pocket_money_period})`
+                    : isPaid
+                    ? 'Program paketine göre değişir'
                     : 'Yemek ve konaklama dahil'}
                 </div>
               </div>

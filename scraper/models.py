@@ -23,11 +23,33 @@ EDUCATION_LEVELS = (
 FUNDING_STATUSES = (
     "Tam Fonlu / Ücretsiz",
     "Kısmi Destekli",
+    "Ücretsiz Resmi Staj",
+    "Ücretli Program",
+)
+
+CATEGORIES = (
+    "Genel",
+    "Sağlık",
+)
+
+LOCATION_SCOPES = (
+    "Yurt Dışı",
+    "Yurt İçi",
+)
+
+HEALTH_BRANCHES = (
+    "Tıp",
+    "Hemşirelik / Ebelik",
+    "Eczacılık",
+    "Biyomedikal / Ar-Ge",
+    "Halk Sağlığı",
+    "Diş / FTR",
 )
 
 VISA_CATEGORIES = (
     "Vize Desteği Var",
     "Yeşil Pasaport Avantajlı",
+    "Yurt İçi (Vize Gerekmez)",
     "Belirtilmemiş",
 )
 
@@ -67,6 +89,10 @@ class RawOpportunity:
     image_url: str = ""
     tags: list[str] = field(default_factory=list)
     verified: bool = True
+    category: str = ""
+    location_scope: str = ""
+    health_branches: list[str] = field(default_factory=list)
+    fee_note: str = ""
 
 
 @dataclass
@@ -120,6 +146,10 @@ class Opportunity:
     tags: list[str]
     verified: bool
     scraped_at: str
+    category: str = "Genel"
+    location_scope: str = "Yurt Dışı"
+    health_branches: list[str] = field(default_factory=list)
+    fee_note: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

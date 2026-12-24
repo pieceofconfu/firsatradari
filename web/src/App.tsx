@@ -4,6 +4,7 @@ import { EmptyState } from './components/EmptyState';
 import { FilterBar, type ViewLayout } from './components/FilterBar';
 import { GuideSection } from './components/GuideSection';
 import { Header, type ActiveTab } from './components/Header';
+import { HealthContextPanel } from './components/HealthContextPanel';
 import { OpportunityCard } from './components/OpportunityCard';
 import { OpportunityModal } from './components/OpportunityModal';
 import { SponsorSlot } from './components/SponsorSlot';
@@ -17,7 +18,10 @@ import { getDaysRemaining } from './utils/dateUtils';
 import {
   DEFAULT_FILTERS,
   extractUniqueCountries,
+  filterActiveOpportunities,
   filterOpportunities,
+  getLocationScope,
+  getOpportunityCategory,
 } from './utils/filterOpportunities';
 
 const PAGE_SIZE = 18;
@@ -38,7 +42,17 @@ export default function App() {
     setVisibleCount(PAGE_SIZE);
   }, [filters]);
 
-  const allOpportunities = data?.opportunities ?? [];
+  const allOpportunities = useMemo(
+    () => filterActiveOpportunities(data?.opportunities ?? []),
+    [data]
+  );
+
+  const turkeyEligibleCount = useMemo(
+    () => allOpportunities.filter((o) => o.turkey_eligible).length,
+    [allOpportunities]
+  );
+
+  const euOnlyCount = allOpportunities.length - turkeyEligibleCount;
 
   const countries = useMemo(
     () => extractUniqueCountries(allOpportunities),
@@ -54,6 +68,9 @@ export default function App() {
   );
 
   const storyCounts = useMemo(() => {
+    let health = 0;
+    let healthDomestic = 0;
+    let healthAbroad = 0;
     let urgent7 = 0;
     let esc = 0;
     let exchange = 0;
@@ -63,6 +80,14 @@ export default function App() {
     let greenPassport = 0;
 
     for (const opp of turkeyEligibleBase) {
+      if (getOpportunityCategory(opp) === 'Sağlık') {
+        health += 1;
+        if (getLocationScope(opp) === 'Yurt İçi') {
+          healthDomestic += 1;
+        } else {
+          healthAbroad += 1;
+        }
+      }
       const days = getDaysRemaining(opp.deadline);
       if (days !== null && days >= 0 && days <= 7) urgent7 += 1;
       if (opp.program_type === 'ESC Gönüllülük') esc += 1;
@@ -75,6 +100,9 @@ export default function App() {
 
     return {
       all: turkeyEligibleBase.length,
+      health,
+      healthDomestic,
+      healthAbroad,
       urgent7,
       esc,
       exchange,
@@ -162,7 +190,7 @@ export default function App() {
                   <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1.5 text-sm">
                     <div>
                       <span className="font-extrabold text-navy-900 dark:text-white">
-                        {data.meta.turkey_eligible_count}
+                        {turkeyEligibleCount}
                       </span>{' '}
                       <span className="text-slate-600 dark:text-slate-400">Türkiye’ye açık ilan</span>
                     </div>
@@ -230,12 +258,24 @@ export default function App() {
             {/* Instagram Hikayeler / Öne Çıkanlar şeridi */}
             <StoryRail filters={filters} onChange={setFilters} counts={storyCounts} />
 
+            {filters.category === 'Sağlık' && (
+              <HealthContextPanel
+                filters={filters}
+                onChange={setFilters}
+                counts={{
+                  total: storyCounts.health,
+                  domestic: storyCounts.healthDomestic,
+                  abroad: storyCounts.healthAbroad,
+                }}
+              />
+            )}
+
             <FilterBar
               filters={filters}
               onChange={setFilters}
               countries={countries}
               resultCount={filteredOpportunities.length}
-              euOnlyCount={data?.meta.eu_only_count ?? 0}
+              euOnlyCount={euOnlyCount}
               viewLayout={viewLayout}
               onViewLayoutChange={setViewLayout}
             />

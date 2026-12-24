@@ -29,6 +29,15 @@ export function getDaysRemaining(
   return Math.round((target - today) / MS_PER_DAY);
 }
 
+/** İlanın son başvuru tarihi geçmişse true döner (bugün son gün ise aktif sayılır). */
+export function isOpportunityExpired(
+  deadlineIso: string,
+  referenceDate: Date = new Date()
+): boolean {
+  const days = getDaysRemaining(deadlineIso, referenceDate);
+  return days !== null && days < 0;
+}
+
 export interface CountdownBadgeInfo {
   label: string;
   urgency: 'expired' | 'urgent' | 'soon' | 'normal';

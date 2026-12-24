@@ -10,8 +10,10 @@ from scraper.fx import eur_to_try_approx
 from scraper.localizer import (
     build_details_tr,
     build_summary_tr,
+    detect_category,
     detect_education_levels,
     detect_funding_status,
+    detect_health_branches,
     detect_program_type,
     localize_city,
     localize_duration,
@@ -153,7 +155,14 @@ def normalize_opportunity(
     start_date_iso = start_date_obj.isoformat() if start_date_obj else ""
 
     program_type = detect_program_type(raw)
+    category = detect_category(raw)
+    health_branches = detect_health_branches(raw, category)
     country_code, country_tr, country_flag, is_schengen = resolve_country(raw.country)
+    location_scope = (
+        raw.location_scope
+        if raw.location_scope in ("Yurt İçi", "Yurt Dışı")
+        else ("Yurt İçi" if country_code == "TR" else "Yurt Dışı")
+    )
     city_tr = localize_city(raw.city)
     duration_tr = localize_duration(raw.duration, program_type)
 
@@ -166,7 +175,7 @@ def normalize_opportunity(
     funding_status = detect_funding_status(raw, funding_badges)
     turkey_eligible, eligibility_scope = evaluate_turkey_eligibility(raw, program_type)
     visa_category, green_passport_friendly, visa_cost_covered = resolve_visa_category(
-        raw, is_schengen, program_type
+        raw, is_schengen, program_type, location_scope=location_scope
     )
     language_req = localize_language_requirement(raw, program_type)
     sending_org_required, sending_org_note = _resolve_sending_org(raw, program_type)
@@ -195,6 +204,8 @@ def normalize_opportunity(
 
     tags = list(dict.fromkeys([
         *raw.tags,
+        *(["Sağlık"] if category == "Sağlık" else []),
+        location_scope,
         program_type,
         funding_status.split(" / ")[0],
         eligibility_scope,
@@ -240,4 +251,8 @@ def normalize_opportunity(
         tags=tags,
         verified=raw.verified,
         scraped_at=now_iso,
+        category=category,
+        location_scope=location_scope,
+        health_branches=health_branches,
+        fee_note=(raw.fee_note or "").strip(),
     )

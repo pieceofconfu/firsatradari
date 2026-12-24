@@ -11,6 +11,7 @@ import {
 import type { Opportunity } from '../types/opportunity';
 import { getFallbackCoverImage, resolveCoverImage } from '../utils/coverImages';
 import { formatDateTR, formatDeadlineCountdownTR, formatEuroWithTry } from '../utils/dateUtils';
+import { getLocationScope, getOpportunityCategory } from '../utils/filterOpportunities';
 import { buildShareTextTR, copyToClipboard } from '../utils/shareUtils';
 
 interface OpportunityCardProps {
@@ -54,6 +55,9 @@ export function OpportunityCard({
     opportunity.city !== 'Çeşitli Şehirler'
       ? `${opportunity.city}, ${opportunity.country_tr}`
       : opportunity.country_tr;
+  const isHealth = getOpportunityCategory(opportunity) === 'Sağlık';
+  const isDomestic = getLocationScope(opportunity) === 'Yurt İçi';
+  const isPaid = opportunity.funding_status === 'Ücretli Program';
 
   const handleDoubleTapPhoto = () => {
     if (!isFavorite) {
@@ -167,10 +171,21 @@ export function OpportunityCard({
           </button>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="rounded-full bg-cobalt-50 px-2.5 py-0.5 text-[11px] font-bold text-cobalt-700 dark:bg-blue-950/70 dark:text-blue-300">
-            {opportunity.program_type}
-          </span>
+        <div className="flex items-center gap-1.5">
+          {isHealth && (
+            <span className="rounded-full bg-medteal-50 px-2.5 py-0.5 text-[11px] font-bold text-medteal-700 dark:bg-emerald-950/70 dark:text-emerald-300">
+              {isDomestic ? 'Sağlık · Yurt İçi' : 'Sağlık'}
+            </span>
+          )}
+          {isPaid ? (
+            <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
+              Ücretli Program
+            </span>
+          ) : (
+            <span className="rounded-full bg-cobalt-50 px-2.5 py-0.5 text-[11px] font-bold text-cobalt-700 dark:bg-blue-950/70 dark:text-blue-300">
+              {opportunity.program_type}
+            </span>
+          )}
           <button
             type="button"
             onClick={() => onToggleFavorite(opportunity.id)}
@@ -225,7 +240,7 @@ export function OpportunityCard({
           )}
 
           <div className="mb-3 flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400">
-            <span>{opportunity.visa_category}</span>
+            <span>{isDomestic ? 'Yurt İçi · Vize Gerekmez' : opportunity.visa_category}</span>
             <span>Son: {formatDateTR(opportunity.deadline)}</span>
           </div>
 

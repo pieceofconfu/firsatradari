@@ -55,6 +55,18 @@ class TestPipelineAndParsers(unittest.TestCase):
             preserved = json.loads(opp_file.read_text(encoding="utf-8"))
             self.assertEqual(len(preserved["opportunities"]), len(saved["opportunities"]))
 
+            # Tarih ilerlediğinde süresi dolan mevcut kayıtlar JSON'dan temizlenmeli
+            future_date = date(2028, 1, 1)
+            run_pipeline(
+                data_dir=data_dir,
+                offline=True,
+                include_seed=False,
+                today_override=future_date,
+            )
+            pruned = json.loads(opp_file.read_text(encoding="utf-8"))
+            self.assertEqual(pruned["opportunities"], [])
+            self.assertEqual(pruned["meta"]["total_active"], 0)
+
     def test_rss_and_html_parsers_extract_opportunities(self) -> None:
         sample_rss = """<?xml version="1.0" encoding="UTF-8"?>
         <rss version="2.0"><channel>

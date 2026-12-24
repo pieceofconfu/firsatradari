@@ -382,6 +382,9 @@ def detect_education_levels(raw: RawOpportunity, age_min: int, age_max: int, pro
 
 def localize_funding_badges(raw: RawOpportunity, program_type: str) -> list[str]:
     """Karşılanan kalemleri standart Türkçe rozetlere çevirir."""
+    if raw.already_localized and raw.funding_items:
+        return list(dict.fromkeys(raw.funding_items))
+
     combined = " ".join(raw.funding_items).lower() + " " + raw.description.lower()
     badges: list[str] = []
 
@@ -397,6 +400,10 @@ def localize_funding_badges(raw: RawOpportunity, program_type: str) -> list[str]
 
     if badges:
         return badges
+    if raw.funding_status == "Ücretsiz Resmi Staj":
+        return ["Ücretsiz Başvuru", "Resmi Staj"]
+    if raw.funding_status == "Ücretli Program":
+        return ["Ücretli / Katılım Bedelli"]
     if program_type == "ESC Gönüllülük":
         return ["Konaklama", "Ulaşım", "Yemek", "Cep Harçlığı"]
     if program_type == "Gençlik Değişimi":
@@ -404,12 +411,111 @@ def localize_funding_badges(raw: RawOpportunity, program_type: str) -> list[str]
     return ["Konaklama", "Ulaşım"]
 
 
+HEALTH_POSITIVE_PATTERNS: tuple[str, ...] = (
+    r"\bmedical\b",
+    r"\bmedicine\b",
+    r"\bclinical\b",
+    r"\bnursing\b",
+    r"\bnurse\b",
+    r"\bpharmacy\b",
+    r"\bpharmaceutical\b",
+    r"\bpharma\b",
+    r"\bdental\b",
+    r"\bdentistry\b",
+    r"\bhospital\b",
+    r"\bbiomedical\b",
+    r"\bpublic\s+health\b",
+    r"\bglobal\s+health\b",
+    r"\bmental\s+health\b",
+    r"\bhealthcare\b",
+    r"\bhealth\s+sciences?\b",
+    r"\bepidemiolog\w*\b",
+    r"\bimmunolog\w*\b",
+    r"\bdermatolog\w*\b",
+    r"\bphysiotherap\w*\b",
+    r"\bmidwifery\b",
+    r"\bobservership\b",
+    r"\bclerkship\b",
+    r"\bastrazeneca\b",
+    r"\bsanofi\b",
+    r"\broche\b",
+    r"\bnovartis\b",
+    r"\bpfizer\b",
+    r"\blonza\b",
+    r"\bturk[\s-]?msic\b",
+    r"\bifmsa\b",
+    r"\btüseb\b",
+    r"\btuseb\b",
+    r"\bsağlık\b",
+    r"\btıp\b",
+    r"\bhemşire\w*\b",
+    r"\bhastane\w*\b",
+    r"\bklinik\b",
+    r"\beczac\w*\b",
+    r"\bdiş\s+hekim\w*\b",
+    r"\bfizyoterapi\w*\b",
+    r"\bbiyomedikal\b",
+    r"\bdiyetetik\b",
+    r"\bebelik\b",
+)
+
+HEALTH_FALSE_POSITIVE_PATTERNS: tuple[str, ...] = (
+    r"equipment\s+health",
+    r"machine\s+health",
+    r"system\s+health",
+    r"battery\s+health",
+    r"soil\s+health",
+    r"financial\s+health",
+    r"dry\s+etch",
+)
+
+HEALTH_BRANCH_RULES: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("Tıp", ("medical", "medicine", "clinical", "observership", "clerkship", "tıp", "klinik", "hastane", "turkmsic", "ifmsa", "usmle", "dermatolog", "immunolog")),
+    ("Hemşirelik / Ebelik", ("nursing", "nurse", "midwifery", "hemşire", "ebelik", "öhder")),
+    ("Eczacılık", ("pharmacy", "pharmaceutical", "pharma", "eczac", "astrazeneca", "sanofi", "roche", "novartis", "pfizer", "lonza", "gmp")),
+    ("Biyomedikal / Ar-Ge", ("biomedical", "biotech", "diagnostics", "medical imaging", "molecular", "biyomedikal", "biyoteknoloji", "ar-ge", "amgen", "embl", "tüseb", "tuseb", "star")),
+    ("Halk Sağlığı", ("public health", "global health", "mental health", "epidemiolog", "who", "halk sağlığı", "sağlık yönetimi", "humanitarian health")),
+    ("Diş / FTR", ("dental", "dentistry", "physiotherap", "rehabilitation", "diş hekim", "fizyoterapi", "ftr", "beslenme", "diyetetik")),
+)
+
+
+def detect_category(raw: RawOpportunity) -> str:
+    """Fırsatın 'Sağlık' veya 'Genel' kategorisine ait olup olmadığını belirler."""
+    if raw.category in ("Sağlık", "Genel"):
+        return raw.category
+
+    combined = f"{raw.title} {raw.description} {' '.join(raw.tags)} {raw.source_name}".lower()
+    if any(re.search(pat, combined) for pat in HEALTH_FALSE_POSITIVE_PATTERNS):
+        return "Genel"
+    if any(re.search(pat, combined) for pat in HEALTH_POSITIVE_PATTERNS):
+        return "Sağlık"
+    return "Genel"
+
+
+def detect_health_branches(raw: RawOpportunity, category: str) -> list[str]:
+    """Sağlık kategorisindeki ilan için ilgili sağlık branşlarını çıkarır."""
+    if category != "Sağlık":
+        return []
+    if raw.health_branches:
+        return list(dict.fromkeys(raw.health_branches))
+
+    combined = f"{raw.title} {raw.description} {' '.join(raw.tags)}".lower()
+    matched = [
+        branch
+        for branch, keywords in HEALTH_BRANCH_RULES
+        if any(kw in combined for kw in keywords)
+    ]
+    return matched or ["Tıp", "Halk Sağlığı"]
+
+
 def detect_funding_status(raw: RawOpportunity, badges: list[str]) -> str:
-    """Fon durumunu 'Tam Fonlu / Ücretsiz' veya 'Kısmi Destekli' olarak belirler."""
-    if raw.funding_status in ("Tam Fonlu / Ücretsiz", "Kısmi Destekli"):
+    """Fon durumunu standart 4 kategoriden birine belirler."""
+    if raw.funding_status in ("Tam Fonlu / Ücretsiz", "Kısmi Destekli", "Ücretsiz Resmi Staj", "Ücretli Program"):
         return raw.funding_status
 
     combined = f"{raw.funding_status} {raw.title} {raw.description}".lower()
+    if any(k in combined for k in ("ücretli program", "katılım bedelli", "tuition fee", "program fee", "observership fee")):
+        return "Ücretli Program"
     if any(k in combined for k in ("partial", "kısmi", "co-funded", "participation fee", "katılım ücreti", "self-funded")):
         return "Kısmi Destekli"
     if len(badges) >= 3 or any(k in combined for k in ("fully funded", "fully-funded", "tam fonlu", "100%", "ücretsiz", "esc", "erasmus+", "stipend", "paid")):
@@ -505,9 +611,13 @@ def resolve_visa_category(
     raw: RawOpportunity,
     is_schengen: bool,
     program_type: str,
+    location_scope: str = "Yurt Dışı",
 ) -> tuple[str, bool, bool]:
     """Vize kategorisi, Yeşil Pasaport uyumu ve vize masrafı desteğini belirler."""
-    if raw.visa_support in ("Vize Desteği Var", "Yeşil Pasaport Avantajlı", "Belirtilmemiş"):
+    if location_scope == "Yurt İçi":
+        return "Yurt İçi (Vize Gerekmez)", False, False
+
+    if raw.visa_support in ("Vize Desteği Var", "Yeşil Pasaport Avantajlı", "Yurt İçi (Vize Gerekmez)", "Belirtilmemiş"):
         gp = raw.green_passport_friendly if raw.green_passport_friendly is not None else is_schengen
         vc = raw.visa_cost_covered if raw.visa_cost_covered is not None else (raw.visa_support == "Vize Desteği Var")
         return raw.visa_support, gp, vc

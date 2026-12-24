@@ -7,11 +7,28 @@ export type ProgramType =
 
 export type EducationLevel = 'Lise' | 'Üniversite' | 'Yeni Mezun';
 
-export type FundingStatus = 'Tam Fonlu / Ücretsiz' | 'Kısmi Destekli';
+export type FundingStatus =
+  | 'Tam Fonlu / Ücretsiz'
+  | 'Kısmi Destekli'
+  | 'Ücretsiz Resmi Staj'
+  | 'Ücretli Program';
+
+export type OpportunityCategory = 'Genel' | 'Sağlık';
+
+export type LocationScope = 'Yurt Dışı' | 'Yurt İçi';
+
+export type HealthBranch =
+  | 'Tıp'
+  | 'Hemşirelik / Ebelik'
+  | 'Eczacılık'
+  | 'Biyomedikal / Ar-Ge'
+  | 'Halk Sağlığı'
+  | 'Diş / FTR';
 
 export type VisaCategory =
   | 'Vize Desteği Var'
   | 'Yeşil Pasaport Avantajlı'
+  | 'Yurt İçi (Vize Gerekmez)'
   | 'Belirtilmemiş';
 
 export type DeadlineFilter = 'Tümü' | 'Son 7 Gün' | 'Bu Ay';
@@ -61,6 +78,10 @@ export interface Opportunity {
   tags: string[];
   verified: boolean;
   scraped_at: string;
+  category?: OpportunityCategory;
+  location_scope?: LocationScope;
+  health_branches?: HealthBranch[];
+  fee_note?: string;
 }
 
 export interface FxRates {
@@ -93,6 +114,9 @@ export interface OpportunitiesPayload {
 
 export interface FilterState {
   search: string;
+  category: OpportunityCategory | 'Tümü';
+  locationScope: LocationScope | 'Tümü';
+  healthBranch: HealthBranch | 'Tümü';
   educationLevel: EducationLevel | 'Tümü';
   programType: ProgramType | 'Tümü';
   fundingStatus: FundingStatus | 'Tümü';
