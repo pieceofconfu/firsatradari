@@ -421,4 +421,62 @@ describe('filterOpportunities — filtre kombinasyonları ve Türkçe arama', ()
     );
     expect(invalidAge).toHaveLength(0);
   });
+
+  it('Mühendislik kategorisi, mühendislik branşı ve Türkçe branş aramasını doğru uygular', () => {
+    const cernIntern: Opportunity = {
+      ...sampleList[0],
+      id: 'eng-cern',
+      title_tr: 'CERN Technical Student Programme',
+      program_type: 'Staj',
+      country_code: 'CH',
+      country_tr: 'İsviçre',
+      country_flag: '🇨🇭',
+      city: 'Cenevre',
+      category: 'Mühendislik',
+      location_scope: 'Yurt Dışı',
+      engineering_branches: ['Bilgisayar / Yazılım', 'Elektrik-Elektronik'],
+    };
+    const airbusIntern: Opportunity = {
+      ...sampleList[0],
+      id: 'eng-airbus',
+      title_tr: 'Airbus Endüstri ve Havacılık Stajı',
+      program_type: 'Staj',
+      country_code: 'FR',
+      country_tr: 'Fransa',
+      country_flag: '🇫🇷',
+      city: 'Toulouse',
+      category: 'Mühendislik',
+      location_scope: 'Yurt Dışı',
+      engineering_branches: ['Endüstri / Üretim', 'Havacılık / Enerji'],
+    };
+    const combined = [...sampleList, cernIntern, airbusIntern];
+
+    const onlyEng = filterOpportunities(
+      combined,
+      { ...DEFAULT_FILTERS, category: 'Mühendislik' },
+      refDate
+    );
+    expect(onlyEng.map((o) => o.id)).toEqual(['eng-cern', 'eng-airbus']);
+
+    const onlyEE = filterOpportunities(
+      combined,
+      { ...DEFAULT_FILTERS, category: 'Mühendislik', engineeringBranch: 'Elektrik-Elektronik' },
+      refDate
+    );
+    expect(onlyEE.map((o) => o.id)).toEqual(['eng-cern']);
+
+    const onlyIE = filterOpportunities(
+      combined,
+      { ...DEFAULT_FILTERS, category: 'Mühendislik', engineeringBranch: 'Endüstri / Üretim' },
+      refDate
+    );
+    expect(onlyIE.map((o) => o.id)).toEqual(['eng-airbus']);
+
+    const byBranchSearch = filterOpportunities(
+      combined,
+      { ...DEFAULT_FILTERS, search: 'havacılık' },
+      refDate
+    );
+    expect(byBranchSearch.map((o) => o.id)).toEqual(['eng-airbus']);
+  });
 });

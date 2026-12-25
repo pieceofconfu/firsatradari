@@ -175,6 +175,19 @@ export function OpportunityModal({
               {opportunity.title_tr}
             </h2>
 
+            {opportunity.engineering_branches && opportunity.engineering_branches.length > 0 && (
+              <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                {opportunity.engineering_branches.map((branch) => (
+                  <span
+                    key={branch}
+                    className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300"
+                  >
+                    {branch}
+                  </span>
+                ))}
+              </div>
+            )}
+
             {opportunity.fee_note && (
               <div className="mt-3 flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-900 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />

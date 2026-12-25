@@ -33,7 +33,8 @@ class TestHealthInternships(unittest.TestCase):
             title="Manufacturing Dry Etch Intern Micron Equipment Health Monitoring",
             description="Semiconductor machine health monitoring analytics.",
         )
-        self.assertEqual(detect_category(false_pos), "Genel")
+        self.assertNotEqual(detect_category(false_pos), "Sağlık")
+        self.assertEqual(detect_category(false_pos), "Mühendislik")
         self.assertEqual(detect_health_branches(false_pos, "Genel"), [])
 
     def test_domestic_and_paid_health_normalization(self) -> None:

@@ -133,6 +133,8 @@ COUNTRY_MAP: dict[str, tuple[str, str, str, bool]] = {
     "gürcistan": ("GE", "Gürcistan", "🇬🇪", False),
     "qatar": ("QA", "Katar", "🇶🇦", False),
     "katar": ("QA", "Katar", "🇶🇦", False),
+    "saudi arabia": ("SA", "Suudi Arabistan", "🇸🇦", False),
+    "suudi arabistan": ("SA", "Suudi Arabistan", "🇸🇦", False),
     "uae": ("AE", "BAE", "🇦🇪", False),
     "dubai": ("AE", "BAE", "🇦🇪", False),
     "thailand": ("TH", "Tayland", "🇹🇭", False),
@@ -162,6 +164,7 @@ CITY_TR_MAP: dict[str, str] = {
     "cologne": "Köln",
     "geneva": "Cenevre",
     "zurich": "Zürih",
+    "lausanne": "Lozan",
     "seoul": "Seul",
     "tokyo": "Tokyo",
     "london": "Londra",
@@ -478,17 +481,121 @@ HEALTH_BRANCH_RULES: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("Diş / FTR", ("dental", "dentistry", "physiotherap", "rehabilitation", "diş hekim", "fizyoterapi", "ftr", "beslenme", "diyetetik")),
 )
 
+ENGINEERING_POSITIVE_PATTERNS: tuple[str, ...] = (
+    r"\bengineering\b",
+    r"\bengineer\b",
+    r"\bsoftware\b",
+    r"\bcomputer\s+science\b",
+    r"\belectrical\b",
+    r"\belectronics?\b",
+    r"\bembedded\b",
+    r"\bfirmware\b",
+    r"\bsemiconductor\b",
+    r"\bhardware\b",
+    r"\bmechanical\b",
+    r"\bmechatronics?\b",
+    r"\brobotics?\b",
+    r"\bindustrial\s+engineering\b",
+    r"\bsupply\s+chain\b",
+    r"\bmanufacturing\b",
+    r"\baerospace\b",
+    r"\bavionics\b",
+    r"\bdata\s+science\b",
+    r"\bmachine\s+learning\b",
+    r"\bartificial\s+intelligence\b",
+    r"\bcyber\s?security\b",
+    r"\bdevops\b",
+    r"\bcloud\s+computing\b",
+    r"\bcern\b",
+    r"\biaeste\b",
+    r"\basml\b",
+    r"\bbosch\b",
+    r"\bsiemens\b",
+    r"\bairbus\b",
+    r"\bmicron\b",
+    r"\bintel\b",
+    r"\bnvidia\b",
+    r"\bmühendislik\b",
+    r"\byazılım\b",
+    r"\belektronik\b",
+    r"\bendüstri\b",
+    r"\bmekatronik\b",
+    r"\bgömülü\b",
+    r"\byarı\s+iletken\b",
+    r"\bhavacılık\b",
+)
+
+ENGINEERING_FALSE_POSITIVE_PATTERNS: tuple[str, ...] = (
+    r"social\s+engineering",
+    r"prompt\s+engineering\s+for\s+youth\s+work",
+)
+
+ENGINEERING_BRANCH_RULES: tuple[tuple[str, tuple[str, ...]], ...] = (
+    (
+        "Bilgisayar / Yazılım",
+        (
+            "software", "computer science", "developer", "backend", "frontend", "full stack",
+            "full-stack", "devops", "cloud", "cybersecurity", "cyber security", "programming",
+            "bilgisayar", "yazılım", "kodlama", "google step", "cern", "iaeste", "epfl", "eth",
+        ),
+    ),
+    (
+        "Elektrik-Elektronik",
+        (
+            "electrical", "electronic", "electronics", "embedded", "firmware", "fpga", "vlsi",
+            "pcb", "circuit", "semiconductor", "hardware", "rf ", "power systems", "signal processing",
+            "elektrik", "elektronik", "gömülü", "yarı iletken", "asml", "bosch", "siemens", "micron",
+        ),
+    ),
+    (
+        "Endüstri / Üretim",
+        (
+            "industrial", "supply chain", "operations", "manufacturing", "production", "logistics",
+            "quality", "process", "lean", "optimization", "endüstri", "üretim", "tedarik zinciri",
+            "lojistik", "kalite", "süreç", "airbus", "bosch", "siemens",
+        ),
+    ),
+    (
+        "Makine / Mekatronik",
+        (
+            "mechanical", "mechatronics", "robotics", "automotive", "cad", "thermal", "fluid",
+            "materials", "automation", "makine", "mekatronik", "robotik", "otomotiv", "otomasyon",
+            "dry etch", "cern",
+        ),
+    ),
+    (
+        "Veri / Yapay Zeka",
+        (
+            "data science", "data engineer", "machine learning", "deep learning", "artificial intelligence",
+            "ai ", " ai", "nlp", "computer vision", "analytics", "veri", "yapay zeka", "makine öğrenmesi",
+            "max planck", "oist",
+        ),
+    ),
+    (
+        "Havacılık / Enerji",
+        (
+            "aerospace", "aviation", "avionics", "space", "satellite", "propulsion", "renewable",
+            "energy", "photovoltaic", "nuclear", "havacılık", "uzay", "enerji", "yenilenebilir",
+            "airbus", "kaust",
+        ),
+    ),
+)
+
 
 def detect_category(raw: RawOpportunity) -> str:
-    """Fırsatın 'Sağlık' veya 'Genel' kategorisine ait olup olmadığını belirler."""
-    if raw.category in ("Sağlık", "Genel"):
+    """Fırsatın 'Sağlık', 'Mühendislik' veya 'Genel' kategorisine ait olup olmadığını belirler."""
+    if raw.category in ("Sağlık", "Mühendislik", "Genel"):
         return raw.category
 
     combined = f"{raw.title} {raw.description} {' '.join(raw.tags)} {raw.source_name}".lower()
-    if any(re.search(pat, combined) for pat in HEALTH_FALSE_POSITIVE_PATTERNS):
-        return "Genel"
-    if any(re.search(pat, combined) for pat in HEALTH_POSITIVE_PATTERNS):
+    is_health_false_positive = any(re.search(pat, combined) for pat in HEALTH_FALSE_POSITIVE_PATTERNS)
+    if not is_health_false_positive and any(re.search(pat, combined) for pat in HEALTH_POSITIVE_PATTERNS):
         return "Sağlık"
+
+    is_eng_false_positive = any(re.search(pat, combined) for pat in ENGINEERING_FALSE_POSITIVE_PATTERNS)
+    if not is_eng_false_positive and any(re.search(pat, combined) for pat in ENGINEERING_POSITIVE_PATTERNS):
+        return "Mühendislik"
+
     return "Genel"
 
 
@@ -506,6 +613,22 @@ def detect_health_branches(raw: RawOpportunity, category: str) -> list[str]:
         if any(kw in combined for kw in keywords)
     ]
     return matched or ["Tıp", "Halk Sağlığı"]
+
+
+def detect_engineering_branches(raw: RawOpportunity, category: str) -> list[str]:
+    """Mühendislik kategorisindeki ilan için ilgili mühendislik branşlarını çıkarır."""
+    if category != "Mühendislik":
+        return []
+    if raw.engineering_branches:
+        return list(dict.fromkeys(raw.engineering_branches))
+
+    combined = f"{raw.title} {raw.description} {' '.join(raw.tags)}".lower()
+    matched = [
+        branch
+        for branch, keywords in ENGINEERING_BRANCH_RULES
+        if any(kw in combined for kw in keywords)
+    ]
+    return matched or ["Bilgisayar / Yazılım", "Elektrik-Elektronik"]
 
 
 def detect_funding_status(raw: RawOpportunity, badges: list[str]) -> str:

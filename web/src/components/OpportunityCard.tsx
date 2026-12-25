@@ -55,7 +55,9 @@ export function OpportunityCard({
     opportunity.city !== 'Çeşitli Şehirler'
       ? `${opportunity.city}, ${opportunity.country_tr}`
       : opportunity.country_tr;
-  const isHealth = getOpportunityCategory(opportunity) === 'Sağlık';
+  const category = getOpportunityCategory(opportunity);
+  const isHealth = category === 'Sağlık';
+  const isEngineering = category === 'Mühendislik';
   const isDomestic = getLocationScope(opportunity) === 'Yurt İçi';
   const isPaid = opportunity.funding_status === 'Ücretli Program';
 
@@ -175,6 +177,11 @@ export function OpportunityCard({
           {isHealth && (
             <span className="rounded-full bg-medteal-50 px-2.5 py-0.5 text-[11px] font-bold text-medteal-700 dark:bg-emerald-950/70 dark:text-emerald-300">
               {isDomestic ? 'Sağlık · Yurt İçi' : 'Sağlık'}
+            </span>
+          )}
+          {isEngineering && (
+            <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
+              Mühendislik
             </span>
           )}
           {isPaid ? (

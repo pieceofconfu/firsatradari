@@ -30,6 +30,7 @@ FUNDING_STATUSES = (
 CATEGORIES = (
     "Genel",
     "Sağlık",
+    "Mühendislik",
 )
 
 LOCATION_SCOPES = (
@@ -44,6 +45,15 @@ HEALTH_BRANCHES = (
     "Biyomedikal / Ar-Ge",
     "Halk Sağlığı",
     "Diş / FTR",
+)
+
+ENGINEERING_BRANCHES = (
+    "Bilgisayar / Yazılım",
+    "Elektrik-Elektronik",
+    "Endüstri / Üretim",
+    "Makine / Mekatronik",
+    "Veri / Yapay Zeka",
+    "Havacılık / Enerji",
 )
 
 VISA_CATEGORIES = (
@@ -92,6 +102,7 @@ class RawOpportunity:
     category: str = ""
     location_scope: str = ""
     health_branches: list[str] = field(default_factory=list)
+    engineering_branches: list[str] = field(default_factory=list)
     fee_note: str = ""
 
 
@@ -149,6 +160,7 @@ class Opportunity:
     category: str = "Genel"
     location_scope: str = "Yurt Dışı"
     health_branches: list[str] = field(default_factory=list)
+    engineering_branches: list[str] = field(default_factory=list)
     fee_note: str = ""
     duration_min_days: int | None = None
     duration_max_days: int | None = None

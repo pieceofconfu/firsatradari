@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BadgeCheck, BookOpen, ChevronDown, Flame, RefreshCw } from 'lucide-react';
 import { EmptyState } from './components/EmptyState';
+import { EngineeringContextPanel } from './components/EngineeringContextPanel';
 import { FilterBar, type ViewLayout } from './components/FilterBar';
 import { GuideSection } from './components/GuideSection';
 import { Header, type ActiveTab } from './components/Header';
@@ -13,7 +14,7 @@ import { useFavorites } from './hooks/useFavorites';
 import { useLiveVisitors } from './hooks/useLiveVisitors';
 import { useOpportunities } from './hooks/useOpportunities';
 import { useTheme } from './hooks/useTheme';
-import type { FilterState, Opportunity } from './types/opportunity';
+import type { EngineeringBranch, FilterState, Opportunity } from './types/opportunity';
 import { getDaysRemaining } from './utils/dateUtils';
 import {
   DEFAULT_FILTERS,
@@ -68,6 +69,15 @@ export default function App() {
   );
 
   const storyCounts = useMemo(() => {
+    let engineering = 0;
+    const engineeringBranches: Record<EngineeringBranch, number> = {
+      'Bilgisayar / Yazılım': 0,
+      'Elektrik-Elektronik': 0,
+      'Endüstri / Üretim': 0,
+      'Makine / Mekatronik': 0,
+      'Veri / Yapay Zeka': 0,
+      'Havacılık / Enerji': 0,
+    };
     let health = 0;
     let healthDomestic = 0;
     let healthAbroad = 0;
@@ -80,7 +90,16 @@ export default function App() {
     let greenPassport = 0;
 
     for (const opp of turkeyEligibleBase) {
-      if (getOpportunityCategory(opp) === 'Sağlık') {
+      const cat = getOpportunityCategory(opp);
+      if (cat === 'Mühendislik') {
+        engineering += 1;
+        for (const branch of opp.engineering_branches ?? []) {
+          if (branch in engineeringBranches) {
+            engineeringBranches[branch] += 1;
+          }
+        }
+      }
+      if (cat === 'Sağlık') {
         health += 1;
         if (getLocationScope(opp) === 'Yurt İçi') {
           healthDomestic += 1;
@@ -100,6 +119,8 @@ export default function App() {
 
     return {
       all: turkeyEligibleBase.length,
+      engineering,
+      engineeringBranches,
       health,
       healthDomestic,
       healthAbroad,
@@ -205,7 +226,8 @@ export default function App() {
 
                 <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   Lise, üniversite ve yeni mezun Türk gençler için ücretsiz Erasmus+, ESC
-                  gönüllülük, gençlik değişimi, fonlu staj, yaz okulu ve burs çağrıları.
+                  gönüllülük, gençlik değişimi, yurt dışı teknik/mühendislik stajları, sağlık
+                  stajları, yaz okulu ve burs çağrıları.
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center gap-2.5">
@@ -257,6 +279,15 @@ export default function App() {
           <div className="space-y-5">
             {/* Instagram Hikayeler / Öne Çıkanlar şeridi */}
             <StoryRail filters={filters} onChange={setFilters} counts={storyCounts} />
+
+            {filters.category === 'Mühendislik' && (
+              <EngineeringContextPanel
+                filters={filters}
+                onChange={setFilters}
+                totalCount={storyCounts.engineering}
+                branchCounts={storyCounts.engineeringBranches}
+              />
+            )}
 
             {filters.category === 'Sağlık' && (
               <HealthContextPanel

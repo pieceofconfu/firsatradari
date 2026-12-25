@@ -25,7 +25,7 @@ interface FilterBarProps {
   onViewLayoutChange: (layout: ViewLayout) => void;
 }
 
-const CATEGORY_OPTIONS: (OpportunityCategory | 'Tümü')[] = ['Tümü', 'Sağlık', 'Genel'];
+const CATEGORY_OPTIONS: (OpportunityCategory | 'Tümü')[] = ['Tümü', 'Mühendislik', 'Sağlık', 'Genel'];
 const LOCATION_SCOPE_OPTIONS: (LocationScope | 'Tümü')[] = ['Tümü', 'Yurt Dışı', 'Yurt İçi'];
 const EDUCATION_OPTIONS: (EducationLevel | 'Tümü')[] = ['Tümü', 'Lise', 'Üniversite', 'Yeni Mezun'];
 const PROGRAM_OPTIONS: (ProgramType | 'Tümü')[] = [
@@ -77,6 +77,7 @@ export function FilterBar({
     filters.category !== 'Tümü',
     filters.locationScope !== 'Tümü',
     filters.healthBranch !== 'Tümü',
+    filters.engineeringBranch !== 'Tümü',
     filters.educationLevel !== 'Tümü',
     filters.programType !== 'Tümü',
     filters.fundingStatus !== 'Tümü',
@@ -203,6 +204,8 @@ export function FilterBar({
                   ...filters,
                   category: nextCategory,
                   healthBranch: nextCategory === 'Sağlık' ? filters.healthBranch : 'Tümü',
+                  engineeringBranch:
+                    nextCategory === 'Mühendislik' ? filters.engineeringBranch : 'Tümü',
                 });
               }}
               className={selectClass}

@@ -13,7 +13,7 @@ export type FundingStatus =
   | 'Ücretsiz Resmi Staj'
   | 'Ücretli Program';
 
-export type OpportunityCategory = 'Genel' | 'Sağlık';
+export type OpportunityCategory = 'Genel' | 'Sağlık' | 'Mühendislik';
 
 export type LocationScope = 'Yurt Dışı' | 'Yurt İçi';
 
@@ -24,6 +24,14 @@ export type HealthBranch =
   | 'Biyomedikal / Ar-Ge'
   | 'Halk Sağlığı'
   | 'Diş / FTR';
+
+export type EngineeringBranch =
+  | 'Bilgisayar / Yazılım'
+  | 'Elektrik-Elektronik'
+  | 'Endüstri / Üretim'
+  | 'Makine / Mekatronik'
+  | 'Veri / Yapay Zeka'
+  | 'Havacılık / Enerji';
 
 export type VisaCategory =
   | 'Vize Desteği Var'
@@ -88,6 +96,7 @@ export interface Opportunity {
   category?: OpportunityCategory;
   location_scope?: LocationScope;
   health_branches?: HealthBranch[];
+  engineering_branches?: EngineeringBranch[];
   fee_note?: string;
   duration_min_days?: number | null;
   duration_max_days?: number | null;
@@ -127,6 +136,7 @@ export interface FilterState {
   category: OpportunityCategory | 'Tümü';
   locationScope: LocationScope | 'Tümü';
   healthBranch: HealthBranch | 'Tümü';
+  engineeringBranch: EngineeringBranch | 'Tümü';
   educationLevel: EducationLevel | 'Tümü';
   programType: ProgramType | 'Tümü';
   fundingStatus: FundingStatus | 'Tümü';

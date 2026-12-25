@@ -37,6 +37,9 @@ const COUNTRY_PHOTOS: Record<string, string> = {
 const HEALTH_FALLBACK_PHOTO =
   'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=75';
 
+const ENGINEERING_FALLBACK_PHOTO =
+  'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=75';
+
 const PROGRAM_PHOTOS: Record<ProgramType, string> = {
   'ESC Gönüllülük':
     'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=800&q=75',
@@ -58,6 +61,9 @@ export function getFallbackCoverImage(
 ): string {
   if (opportunity.category === 'Sağlık') {
     return HEALTH_FALLBACK_PHOTO;
+  }
+  if (opportunity.category === 'Mühendislik') {
+    return ENGINEERING_FALLBACK_PHOTO;
   }
   return COUNTRY_PHOTOS[opportunity.country_code] ?? PROGRAM_PHOTOS[opportunity.program_type];
 }

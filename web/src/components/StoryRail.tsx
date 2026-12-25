@@ -6,7 +6,7 @@ export interface StoryHighlight {
   label: string;
   image: string;
   count: number;
-  ringVariant: 'brand' | 'urgent' | 'cobalt' | 'health';
+  ringVariant: 'brand' | 'urgent' | 'cobalt' | 'health' | 'engineering';
   isActive: (filters: FilterState) => boolean;
   apply: (prev: FilterState) => FilterState;
 }
@@ -16,6 +16,7 @@ interface StoryRailProps {
   onChange: (next: FilterState) => void;
   counts: {
     all: number;
+    engineering: number;
     health: number;
     urgent7: number;
     esc: number;
@@ -41,6 +42,20 @@ export function StoryRail({ filters, onChange, counts }: StoryRailProps) {
         f.deadlineRange === 'Tümü' &&
         f.visaCategory === 'Tümü',
       apply: () => ({ ...DEFAULT_FILTERS }),
+    },
+    {
+      id: 'engineering',
+      label: 'Teknik Staj',
+      image:
+        'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=240&q=75',
+      count: counts.engineering,
+      ringVariant: 'engineering',
+      isActive: (f) => f.category === 'Mühendislik',
+      apply: (prev) => ({
+        ...DEFAULT_FILTERS,
+        turkeyOnly: prev.turkeyOnly,
+        category: 'Mühendislik',
+      }),
     },
     {
       id: 'health',
@@ -166,6 +181,8 @@ export function StoryRail({ filters, onChange, counts }: StoryRailProps) {
           const active = story.isActive(filters);
           const ringBg = active
             ? 'bg-gradient-to-tr from-[#E11D2E] via-[#F59E0B] to-[#1B64F2]'
+            : story.ringVariant === 'engineering'
+            ? 'bg-gradient-to-tr from-[#4F46E5] to-[#06B6D4]'
             : story.ringVariant === 'health'
             ? 'bg-gradient-to-tr from-[#0D7C66] to-[#1B64F2]'
             : story.ringVariant === 'urgent'

@@ -16,12 +16,17 @@ from typing import Callable
 
 from scraper.deduplicator import deduplicate_opportunities
 from scraper.fx import fetch_fx_rates
-from scraper.localizer import detect_category, detect_health_branches
+from scraper.localizer import (
+    detect_category,
+    detect_engineering_branches,
+    detect_health_branches,
+)
 from scraper.models import Opportunity, OpportunityDetailsTR, RawOpportunity, SourceStatus
 from scraper.normalizer import is_expired, normalize_opportunity
 from scraper.social_formatter import build_social_feed
 from scraper.sources import (
     fetch_ab_ilan,
+    fetch_engineering_internships,
     fetch_european_youth_portal,
     fetch_health_internships,
     fetch_salto_youth,
@@ -29,6 +34,7 @@ from scraper.sources import (
     fetch_wp_opportunity_feeds,
     fetch_youth_work_hub,
     get_seed_opportunities,
+    get_verified_engineering_programs,
     get_verified_health_programs,
 )
 from scraper.telegram_notifier import push_telegram_digest
@@ -64,17 +70,20 @@ def load_existing_opportunities(path: Path, today: date) -> list[Opportunity]:
             continue
         details = item.get("details_tr", {})
         fields = {k: v for k, v in item.items() if k != "details_tr"}
-        if "category" not in fields:
+        if "category" not in fields or "engineering_branches" not in fields:
             probe = RawOpportunity(
                 source_name=fields.get("source_name", ""),
                 source_url=fields.get("source_url", ""),
                 title=fields.get("title_tr", ""),
                 description=fields.get("summary_tr", ""),
                 tags=fields.get("tags", []),
+                category=fields.get("category", "") if fields.get("category") in ("Sağlık", "Mühendislik") else "",
             )
             inferred_cat = detect_category(probe)
             fields["category"] = inferred_cat
-            fields["health_branches"] = detect_health_branches(probe, inferred_cat)
+            if "health_branches" not in fields:
+                fields["health_branches"] = detect_health_branches(probe, inferred_cat)
+            fields["engineering_branches"] = detect_engineering_branches(probe, inferred_cat)
         if "location_scope" not in fields:
             fields["location_scope"] = "Yurt İçi" if fields.get("country_code") == "TR" else "Yurt Dışı"
         try:
@@ -132,10 +141,14 @@ def run_pipeline(
         health_catalog = get_verified_health_programs()
         raw_items.extend(health_catalog)
         sources_status.append(SourceStatus(source="verified_health_catalog", status="ok", fetched_count=len(health_catalog)))
+        eng_catalog = get_verified_engineering_programs()
+        raw_items.extend(eng_catalog)
+        sources_status.append(SourceStatus(source="verified_engineering_catalog", status="ok", fetched_count=len(eng_catalog)))
 
     live_sources: list[tuple[str, Callable[[], list[RawOpportunity]]]] = [
         ("youthworkshub", fetch_youth_work_hub),
         ("health_internships", fetch_health_internships),
+        ("engineering_internships", fetch_engineering_internships),
         ("ab_ilan_tr", fetch_ab_ilan),
         ("salto_youth", fetch_salto_youth),
         ("global_wp_portals", fetch_wp_opportunity_feeds),

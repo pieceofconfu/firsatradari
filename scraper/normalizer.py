@@ -12,6 +12,7 @@ from scraper.localizer import (
     build_summary_tr,
     detect_category,
     detect_education_levels,
+    detect_engineering_branches,
     detect_funding_status,
     detect_health_branches,
     detect_program_type,
@@ -171,6 +172,7 @@ def normalize_opportunity(
     program_type = detect_program_type(raw)
     category = detect_category(raw)
     health_branches = detect_health_branches(raw, category)
+    engineering_branches = detect_engineering_branches(raw, category)
     country_code, country_tr, country_flag, is_schengen = resolve_country(raw.country)
     location_scope = (
         raw.location_scope
@@ -229,6 +231,7 @@ def normalize_opportunity(
     tags = list(dict.fromkeys([
         *raw.tags,
         *(["Sağlık"] if category == "Sağlık" else []),
+        *(["Mühendislik"] if category == "Mühendislik" else []),
         location_scope,
         program_type,
         funding_status.split(" / ")[0],
@@ -278,6 +281,7 @@ def normalize_opportunity(
         category=category,
         location_scope=location_scope,
         health_branches=health_branches,
+        engineering_branches=engineering_branches,
         fee_note=(raw.fee_note or "").strip(),
         duration_min_days=duration_min_days,
         duration_max_days=duration_max_days,
