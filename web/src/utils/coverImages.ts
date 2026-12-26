@@ -40,6 +40,9 @@ const HEALTH_FALLBACK_PHOTO =
 const ENGINEERING_FALLBACK_PHOTO =
   'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=75';
 
+const TEACHER_FALLBACK_PHOTO =
+  'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=75';
+
 const PROGRAM_PHOTOS: Record<ProgramType, string> = {
   'ESC Gönüllülük':
     'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=800&q=75',
@@ -51,6 +54,7 @@ const PROGRAM_PHOTOS: Record<ProgramType, string> = {
     'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=75',
   'Yaz Okulu':
     'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=75',
+  'Okul Projesi': TEACHER_FALLBACK_PHOTO,
 };
 
 export const HERO_BANNER_IMAGE =
@@ -64,6 +68,9 @@ export function getFallbackCoverImage(
   }
   if (opportunity.category === 'Mühendislik') {
     return ENGINEERING_FALLBACK_PHOTO;
+  }
+  if (opportunity.category === 'Öğretmen & Okul') {
+    return TEACHER_FALLBACK_PHOTO;
   }
   return COUNTRY_PHOTOS[opportunity.country_code] ?? PROGRAM_PHOTOS[opportunity.program_type];
 }

@@ -10,11 +10,17 @@ import { OpportunityCard } from './components/OpportunityCard';
 import { OpportunityModal } from './components/OpportunityModal';
 import { SponsorSlot } from './components/SponsorSlot';
 import { StoryRail } from './components/StoryRail';
+import { TeacherContextPanel } from './components/TeacherContextPanel';
 import { useFavorites } from './hooks/useFavorites';
 import { useLiveVisitors } from './hooks/useLiveVisitors';
 import { useOpportunities } from './hooks/useOpportunities';
 import { useTheme } from './hooks/useTheme';
-import type { EngineeringBranch, FilterState, Opportunity } from './types/opportunity';
+import type {
+  EngineeringBranch,
+  FilterState,
+  Opportunity,
+  TeacherTrack,
+} from './types/opportunity';
 import { getDaysRemaining } from './utils/dateUtils';
 import {
   DEFAULT_FILTERS,
@@ -81,6 +87,15 @@ export default function App() {
     let health = 0;
     let healthDomestic = 0;
     let healthAbroad = 0;
+    let teacher = 0;
+    let teacherDomestic = 0;
+    let teacherAbroad = 0;
+    const teacherTracks: Record<TeacherTrack, number> = {
+      'Erasmus+ KA1/KA2': 0,
+      'eTwinning & Ortaklık': 0,
+      'Yurt Dışı Kurs / Burs': 0,
+      'TÜBİTAK & Yurt İçi': 0,
+    };
     let urgent7 = 0;
     let esc = 0;
     let exchange = 0;
@@ -107,6 +122,19 @@ export default function App() {
           healthAbroad += 1;
         }
       }
+      if (cat === 'Öğretmen & Okul') {
+        teacher += 1;
+        if (getLocationScope(opp) === 'Yurt İçi') {
+          teacherDomestic += 1;
+        } else {
+          teacherAbroad += 1;
+        }
+        for (const track of opp.teacher_tracks ?? []) {
+          if (track in teacherTracks) {
+            teacherTracks[track] += 1;
+          }
+        }
+      }
       const days = getDaysRemaining(opp.deadline);
       if (days !== null && days >= 0 && days <= 7) urgent7 += 1;
       if (opp.program_type === 'ESC Gönüllülük') esc += 1;
@@ -124,6 +152,10 @@ export default function App() {
       health,
       healthDomestic,
       healthAbroad,
+      teacher,
+      teacherDomestic,
+      teacherAbroad,
+      teacherTracks,
       urgent7,
       esc,
       exchange,
@@ -225,9 +257,9 @@ export default function App() {
                 )}
 
                 <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  Lise, üniversite ve yeni mezun Türk gençler için ücretsiz Erasmus+, ESC
-                  gönüllülük, gençlik değişimi, yurt dışı teknik/mühendislik stajları, sağlık
-                  stajları, yaz okulu ve burs çağrıları.
+                  Lise, üniversite, yeni mezun ve öğretmenler için ücretsiz Erasmus+, ESC
+                  gönüllülük, gençlik değişimi, mühendislik &amp; sağlık stajları, okul projeleri,
+                  yaz okulu ve burs çağrıları.
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center gap-2.5">
@@ -298,6 +330,19 @@ export default function App() {
                   domestic: storyCounts.healthDomestic,
                   abroad: storyCounts.healthAbroad,
                 }}
+              />
+            )}
+
+            {filters.category === 'Öğretmen & Okul' && (
+              <TeacherContextPanel
+                filters={filters}
+                onChange={setFilters}
+                counts={{
+                  total: storyCounts.teacher,
+                  abroad: storyCounts.teacherAbroad,
+                  domestic: storyCounts.teacherDomestic,
+                }}
+                trackCounts={storyCounts.teacherTracks}
               />
             )}
 

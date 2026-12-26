@@ -6,7 +6,7 @@ export interface StoryHighlight {
   label: string;
   image: string;
   count: number;
-  ringVariant: 'brand' | 'urgent' | 'cobalt' | 'health' | 'engineering';
+  ringVariant: 'brand' | 'urgent' | 'cobalt' | 'health' | 'engineering' | 'teacher';
   isActive: (filters: FilterState) => boolean;
   apply: (prev: FilterState) => FilterState;
 }
@@ -18,6 +18,7 @@ interface StoryRailProps {
     all: number;
     engineering: number;
     health: number;
+    teacher: number;
     urgent7: number;
     esc: number;
     exchange: number;
@@ -69,6 +70,20 @@ export function StoryRail({ filters, onChange, counts }: StoryRailProps) {
         ...DEFAULT_FILTERS,
         turkeyOnly: prev.turkeyOnly,
         category: 'Sağlık',
+      }),
+    },
+    {
+      id: 'teacher',
+      label: 'Okul Projeleri',
+      image:
+        'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=240&q=75',
+      count: counts.teacher,
+      ringVariant: 'teacher',
+      isActive: (f) => f.category === 'Öğretmen & Okul',
+      apply: (prev) => ({
+        ...DEFAULT_FILTERS,
+        turkeyOnly: prev.turkeyOnly,
+        category: 'Öğretmen & Okul',
       }),
     },
     {
@@ -185,6 +200,8 @@ export function StoryRail({ filters, onChange, counts }: StoryRailProps) {
             ? 'bg-gradient-to-tr from-[#4F46E5] to-[#06B6D4]'
             : story.ringVariant === 'health'
             ? 'bg-gradient-to-tr from-[#0D7C66] to-[#1B64F2]'
+            : story.ringVariant === 'teacher'
+            ? 'bg-gradient-to-tr from-[#D97706] to-[#0D9488]'
             : story.ringVariant === 'urgent'
             ? 'bg-gradient-to-tr from-[#E11D2E] to-[#F59E0B]'
             : 'bg-slate-200 dark:bg-slate-700';

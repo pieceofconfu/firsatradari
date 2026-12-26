@@ -12,12 +12,14 @@ PROGRAM_TYPES = (
     "Burs",
     "Staj",
     "Yaz Okulu",
+    "Okul Projesi",
 )
 
 EDUCATION_LEVELS = (
     "Lise",
     "Üniversite",
     "Yeni Mezun",
+    "Öğretmen / Eğitimci",
 )
 
 FUNDING_STATUSES = (
@@ -31,6 +33,7 @@ CATEGORIES = (
     "Genel",
     "Sağlık",
     "Mühendislik",
+    "Öğretmen & Okul",
 )
 
 LOCATION_SCOPES = (
@@ -54,6 +57,13 @@ ENGINEERING_BRANCHES = (
     "Makine / Mekatronik",
     "Veri / Yapay Zeka",
     "Havacılık / Enerji",
+)
+
+TEACHER_TRACKS = (
+    "Erasmus+ KA1/KA2",
+    "eTwinning & Ortaklık",
+    "Yurt Dışı Kurs / Burs",
+    "TÜBİTAK & Yurt İçi",
 )
 
 VISA_CATEGORIES = (
@@ -103,6 +113,7 @@ class RawOpportunity:
     location_scope: str = ""
     health_branches: list[str] = field(default_factory=list)
     engineering_branches: list[str] = field(default_factory=list)
+    teacher_tracks: list[str] = field(default_factory=list)
     fee_note: str = ""
 
 
@@ -161,6 +172,7 @@ class Opportunity:
     location_scope: str = "Yurt Dışı"
     health_branches: list[str] = field(default_factory=list)
     engineering_branches: list[str] = field(default_factory=list)
+    teacher_tracks: list[str] = field(default_factory=list)
     fee_note: str = ""
     duration_min_days: int | None = None
     duration_max_days: int | None = None

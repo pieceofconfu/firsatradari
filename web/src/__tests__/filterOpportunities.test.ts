@@ -479,4 +479,70 @@ describe('filterOpportunities — filtre kombinasyonları ve Türkçe arama', ()
     );
     expect(byBranchSearch.map((o) => o.id)).toEqual(['eng-airbus']);
   });
+
+  it('Öğretmen & Okul kategorisi, Yurt İçi/Yurt Dışı, proje kulvarı ve 45 yaş filtresini doğru uygular', () => {
+    const erasmusSchool: Opportunity = {
+      ...sampleList[0],
+      id: 'teacher-ka122',
+      title_tr: 'Erasmus+ KA122-SCH Öğretmen İşbaşı Gözlem Projesi',
+      program_type: 'Okul Projesi',
+      education_levels: ['Öğretmen / Eğitimci'],
+      country_code: 'EU',
+      country_tr: 'Avrupa (Çoklu Ülke)',
+      country_flag: '🇪🇺',
+      city: 'AB & Program Ülkeleri',
+      age_min: 22,
+      age_max: 65,
+      age_label: '22-65 yaş',
+      category: 'Öğretmen & Okul',
+      location_scope: 'Yurt Dışı',
+      teacher_tracks: ['Erasmus+ KA1/KA2'],
+    };
+    const tubitak4006: Opportunity = {
+      ...sampleList[0],
+      id: 'teacher-4006',
+      title_tr: 'TÜBİTAK 4006 Bilim Fuarları Okul Projesi',
+      program_type: 'Okul Projesi',
+      education_levels: ['Öğretmen / Eğitimci'],
+      country_code: 'TR',
+      country_tr: 'Türkiye',
+      country_flag: '🇹🇷',
+      city: '81 İl',
+      age_min: 22,
+      age_max: 65,
+      age_label: '22-65 yaş',
+      category: 'Öğretmen & Okul',
+      location_scope: 'Yurt İçi',
+      teacher_tracks: ['TÜBİTAK & Yurt İçi'],
+    };
+    const combined = [...sampleList, erasmusSchool, tubitak4006];
+
+    const onlyTeacher = filterOpportunities(
+      combined,
+      { ...DEFAULT_FILTERS, category: 'Öğretmen & Okul' },
+      refDate
+    );
+    expect(onlyTeacher.map((o) => o.id)).toEqual(['teacher-ka122', 'teacher-4006']);
+
+    const onlyDomesticTeacher = filterOpportunities(
+      combined,
+      { ...DEFAULT_FILTERS, category: 'Öğretmen & Okul', locationScope: 'Yurt İçi' },
+      refDate
+    );
+    expect(onlyDomesticTeacher.map((o) => o.id)).toEqual(['teacher-4006']);
+
+    const onlyErasmusTrack = filterOpportunities(
+      combined,
+      { ...DEFAULT_FILTERS, category: 'Öğretmen & Okul', teacherTrack: 'Erasmus+ KA1/KA2' },
+      refDate
+    );
+    expect(onlyErasmusTrack.map((o) => o.id)).toEqual(['teacher-ka122']);
+
+    const age45Teacher = filterOpportunities(
+      combined,
+      { ...DEFAULT_FILTERS, educationLevel: 'Öğretmen / Eğitimci', age: '45' },
+      refDate
+    );
+    expect(age45Teacher.map((o) => o.id)).toEqual(['teacher-ka122', 'teacher-4006']);
+  });
 });

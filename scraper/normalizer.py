@@ -16,6 +16,7 @@ from scraper.localizer import (
     detect_funding_status,
     detect_health_branches,
     detect_program_type,
+    detect_teacher_tracks,
     localize_city,
     localize_duration,
     localize_funding_badges,
@@ -173,6 +174,7 @@ def normalize_opportunity(
     category = detect_category(raw)
     health_branches = detect_health_branches(raw, category)
     engineering_branches = detect_engineering_branches(raw, category)
+    teacher_tracks = detect_teacher_tracks(raw, category)
     country_code, country_tr, country_flag, is_schengen = resolve_country(raw.country)
     location_scope = (
         raw.location_scope
@@ -192,8 +194,10 @@ def normalize_opportunity(
         if raw.age_min is None and raw.age_max is None
         else (None, None)
     )
-    age_min = raw.age_min if raw.age_min is not None else (inferred_age_min or 18)
-    age_max = raw.age_max if raw.age_max is not None else (inferred_age_max or 30)
+    default_age_min = 22 if category == "Öğretmen & Okul" else 18
+    default_age_max = 65 if category == "Öğretmen & Okul" else 30
+    age_min = raw.age_min if raw.age_min is not None else (inferred_age_min or default_age_min)
+    age_max = raw.age_max if raw.age_max is not None else (inferred_age_max or default_age_max)
     age_label = f"{age_min}-{age_max} yaş"
 
     education_levels = detect_education_levels(raw, age_min, age_max, program_type)
@@ -232,6 +236,7 @@ def normalize_opportunity(
         *raw.tags,
         *(["Sağlık"] if category == "Sağlık" else []),
         *(["Mühendislik"] if category == "Mühendislik" else []),
+        *(["Öğretmen & Okul"] if category == "Öğretmen & Okul" else []),
         location_scope,
         program_type,
         funding_status.split(" / ")[0],
@@ -282,6 +287,7 @@ def normalize_opportunity(
         location_scope=location_scope,
         health_branches=health_branches,
         engineering_branches=engineering_branches,
+        teacher_tracks=teacher_tracks,
         fee_note=(raw.fee_note or "").strip(),
         duration_min_days=duration_min_days,
         duration_max_days=duration_max_days,

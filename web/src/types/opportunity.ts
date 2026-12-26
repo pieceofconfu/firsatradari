@@ -3,9 +3,10 @@ export type ProgramType =
   | 'Gençlik Değişimi'
   | 'Burs'
   | 'Staj'
-  | 'Yaz Okulu';
+  | 'Yaz Okulu'
+  | 'Okul Projesi';
 
-export type EducationLevel = 'Lise' | 'Üniversite' | 'Yeni Mezun';
+export type EducationLevel = 'Lise' | 'Üniversite' | 'Yeni Mezun' | 'Öğretmen / Eğitimci';
 
 export type FundingStatus =
   | 'Tam Fonlu / Ücretsiz'
@@ -13,7 +14,7 @@ export type FundingStatus =
   | 'Ücretsiz Resmi Staj'
   | 'Ücretli Program';
 
-export type OpportunityCategory = 'Genel' | 'Sağlık' | 'Mühendislik';
+export type OpportunityCategory = 'Genel' | 'Sağlık' | 'Mühendislik' | 'Öğretmen & Okul';
 
 export type LocationScope = 'Yurt Dışı' | 'Yurt İçi';
 
@@ -32,6 +33,12 @@ export type EngineeringBranch =
   | 'Makine / Mekatronik'
   | 'Veri / Yapay Zeka'
   | 'Havacılık / Enerji';
+
+export type TeacherTrack =
+  | 'Erasmus+ KA1/KA2'
+  | 'eTwinning & Ortaklık'
+  | 'Yurt Dışı Kurs / Burs'
+  | 'TÜBİTAK & Yurt İçi';
 
 export type VisaCategory =
   | 'Vize Desteği Var'
@@ -97,6 +104,7 @@ export interface Opportunity {
   location_scope?: LocationScope;
   health_branches?: HealthBranch[];
   engineering_branches?: EngineeringBranch[];
+  teacher_tracks?: TeacherTrack[];
   fee_note?: string;
   duration_min_days?: number | null;
   duration_max_days?: number | null;
@@ -137,6 +145,7 @@ export interface FilterState {
   locationScope: LocationScope | 'Tümü';
   healthBranch: HealthBranch | 'Tümü';
   engineeringBranch: EngineeringBranch | 'Tümü';
+  teacherTrack: TeacherTrack | 'Tümü';
   educationLevel: EducationLevel | 'Tümü';
   programType: ProgramType | 'Tümü';
   fundingStatus: FundingStatus | 'Tümü';

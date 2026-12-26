@@ -13,6 +13,7 @@ export const DEFAULT_FILTERS: FilterState = {
   locationScope: 'Tümü',
   healthBranch: 'Tümü',
   engineeringBranch: 'Tümü',
+  teacherTrack: 'Tümü',
   educationLevel: 'Tümü',
   programType: 'Tümü',
   fundingStatus: 'Tümü',
@@ -29,6 +30,7 @@ export const DEFAULT_FILTERS: FilterState = {
 export function getOpportunityCategory(opp: Opportunity): OpportunityCategory {
   if (opp.category === 'Sağlık') return 'Sağlık';
   if (opp.category === 'Mühendislik') return 'Mühendislik';
+  if (opp.category === 'Öğretmen & Okul') return 'Öğretmen & Okul';
   return 'Genel';
 }
 
@@ -57,6 +59,7 @@ function matchesSearch(opp: Opportunity, query: string): boolean {
       opp.language_requirement,
       ...(opp.health_branches ?? []),
       ...(opp.engineering_branches ?? []),
+      ...(opp.teacher_tracks ?? []),
       ...opp.tags,
       ...opp.funding_badges,
     ].join(' ')
@@ -208,6 +211,12 @@ export function filterOpportunities(
       if (
         filters.engineeringBranch !== 'Tümü' &&
         !(opp.engineering_branches ?? []).includes(filters.engineeringBranch)
+      ) {
+        return false;
+      }
+      if (
+        filters.teacherTrack !== 'Tümü' &&
+        !(opp.teacher_tracks ?? []).includes(filters.teacherTrack)
       ) {
         return false;
       }

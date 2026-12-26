@@ -12,7 +12,7 @@ import {
 import type { Opportunity } from '../types/opportunity';
 import { getFallbackCoverImage, resolveCoverImage } from '../utils/coverImages';
 import { formatDateTR, formatDeadlineCountdownTR, formatEuroWithTry } from '../utils/dateUtils';
-import { getLocationScope } from '../utils/filterOpportunities';
+import { getLocationScope, getOpportunityCategory } from '../utils/filterOpportunities';
 import { buildShareTextTR, copyToClipboard } from '../utils/shareUtils';
 
 interface OpportunityModalProps {
@@ -72,6 +72,7 @@ export function OpportunityModal({
 
   const isDomestic = getLocationScope(opportunity) === 'Yurt İçi';
   const isPaid = opportunity.funding_status === 'Ücretli Program';
+  const isTeacher = getOpportunityCategory(opportunity) === 'Öğretmen & Okul';
 
   const sections = [
     { title: 'Kimler Başvurabilir?', body: opportunity.details_tr.who_can_apply },
@@ -80,7 +81,11 @@ export function OpportunityModal({
       body: opportunity.details_tr.whats_free,
     },
     {
-      title: isDomestic ? 'Yurt İçi Staj ve Sigorta Şartları' : 'Vize / Pasaport ve Türkiye Şartları',
+      title: isDomestic
+        ? isTeacher
+          ? 'Yurt İçi Katılım ve Proje Şartları'
+          : 'Yurt İçi Staj ve Sigorta Şartları'
+        : 'Vize / Pasaport ve Türkiye Şartları',
       body: opportunity.details_tr.visa_and_turkey_terms,
     },
     { title: 'Nasıl Başvurulur?', body: opportunity.details_tr.how_to_apply },
@@ -183,6 +188,19 @@ export function OpportunityModal({
                     className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300"
                   >
                     {branch}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {opportunity.teacher_tracks && opportunity.teacher_tracks.length > 0 && (
+              <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                {opportunity.teacher_tracks.map((track) => (
+                  <span
+                    key={track}
+                    className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-950/70 dark:text-amber-300"
+                  >
+                    {track}
                   </span>
                 ))}
               </div>

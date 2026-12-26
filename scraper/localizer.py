@@ -346,8 +346,29 @@ def localize_city(city_raw: str) -> str:
 
 
 def detect_program_type(raw: RawOpportunity) -> str:
-    """Program türünü 5 standart Türkçe kategoriden birine eşler."""
+    """Program türünü 6 standart Türkçe kategoriden birine eşler."""
+    if raw.program_type_hint == "Okul Projesi":
+        return "Okul Projesi"
     combined = f"{raw.program_type_hint} {raw.title} {raw.description}".lower()
+    if any(
+        k in combined
+        for k in (
+            "okul projesi",
+            "ka122-sch",
+            "ka121-sch",
+            "ka210-sch",
+            "ka220-sch",
+            "ka122-vet",
+            "etwinning",
+            "bilim fuarı",
+            "tübitak 4006",
+            "tübitak 4004",
+            "tübitak 4005",
+            "tübitak 2204",
+            "job shadowing",
+        )
+    ):
+        return "Okul Projesi"
     if re.search(r"\besc\b", combined) or any(
         k in combined for k in ("solidarity corps", "avrupa dayanışma", "gönüllülük", "volunteering", "volunteer")
     ):
@@ -364,12 +385,18 @@ def detect_program_type(raw: RawOpportunity) -> str:
 
 
 def detect_education_levels(raw: RawOpportunity, age_min: int, age_max: int, program_type: str) -> list[str]:
-    """Uygun eğitim seviyelerini (Lise, Üniversite, Yeni Mezun) çıkarır."""
+    """Uygun eğitim seviyelerini (Lise, Üniversite, Yeni Mezun, Öğretmen / Eğitimci) çıkarır."""
     if raw.education_levels:
         return raw.education_levels
 
-    combined = f"{raw.title} {raw.description}".lower()
+    combined = f"{raw.title} {raw.description} {' '.join(raw.tags)}".lower()
     levels: list[str] = []
+
+    if program_type == "Okul Projesi" or raw.category == "Öğretmen & Okul" or any(
+        k in combined for k in ("öğretmen", "teacher", "educator", "okul yöneticisi", "etwinning", "ka122-sch", "ka210-sch")
+    ):
+        levels.append("Öğretmen / Eğitimci")
+        return levels
 
     if age_min <= 17 or any(k in combined for k in ("high school", "lise", "16-", "15-", "14-", "secondary school")):
         levels.append("Lise")
@@ -582,12 +609,82 @@ ENGINEERING_BRANCH_RULES: tuple[tuple[str, tuple[str, ...]], ...] = (
 )
 
 
+TEACHER_POSITIVE_PATTERNS: tuple[str, ...] = (
+    r"\bteachers?\b",
+    r"\beducators?\b",
+    r"\bschool\s+education\b",
+    r"\bschool\s+staff\b",
+    r"\bschool\s+projects?\b",
+    r"\bjob\s+shadowing\b",
+    r"\betwinning\b",
+    r"\besep\b",
+    r"\bka121-?sch\b",
+    r"\bka122-?sch\b",
+    r"\bka210-?sch\b",
+    r"\bka220-?sch\b",
+    r"\bka122-?vet\b",
+    r"\bfulbright\s+tea\b",
+    r"\bscientix\b",
+    r"\böğretmen\w*\b",
+    r"\bokul\s+eğitimi\b",
+    r"\bokul\s+proj\w*\b",
+    r"\bokul\s+ortak\w*\b",
+    r"\bişbaşı\s+gözlem\b",
+    r"\bbilim\s+fuar\w*\b",
+    r"\btübitak\s+4006\b",
+    r"\btübitak\s+4004\b",
+    r"\btübitak\s+4005\b",
+    r"\btübitak\s+2204\b",
+)
+
+TEACHER_FALSE_POSITIVE_PATTERNS: tuple[str, ...] = (
+    r"teacher\s+assistant\s+intern",
+    r"teaching\s+english\s+volunteer",
+)
+
+TEACHER_TRACK_RULES: tuple[tuple[str, tuple[str, ...]], ...] = (
+    (
+        "Erasmus+ KA1/KA2",
+        (
+            "ka121", "ka122", "ka210", "ka220", "erasmus+", "erasmus",
+            "işbaşı gözlem", "job shadowing", "okul eğitimi", "meslek lise",
+            "tca", "temas semineri",
+        ),
+    ),
+    (
+        "eTwinning & Ortaklık",
+        (
+            "etwinning", "esep", "school education platform", "schoolnet",
+            "ortaklık", "partner finding", "kalite etiketi", "çevrimiçi okul",
+        ),
+    ),
+    (
+        "Yurt Dışı Kurs / Burs",
+        (
+            "fulbright", "cern", "scientix", "course", "kurs", "seminar",
+            "seminer", "fellowship", "burs", "mesleki gelişim", "teacher programme",
+        ),
+    ),
+    (
+        "TÜBİTAK & Yurt İçi",
+        (
+            "tübitak", "tubitak", "4006", "4004", "4005", "2204",
+            "teknofest", "bilim fuar", "meb", "yurt içi", "danışman öğretmen",
+        ),
+    ),
+)
+
+
 def detect_category(raw: RawOpportunity) -> str:
-    """Fırsatın 'Sağlık', 'Mühendislik' veya 'Genel' kategorisine ait olup olmadığını belirler."""
-    if raw.category in ("Sağlık", "Mühendislik", "Genel"):
+    """Fırsatın 'Sağlık', 'Mühendislik', 'Öğretmen & Okul' veya 'Genel' kategorisini belirler."""
+    if raw.category in ("Sağlık", "Mühendislik", "Öğretmen & Okul", "Genel"):
         return raw.category
 
     combined = f"{raw.title} {raw.description} {' '.join(raw.tags)} {raw.source_name}".lower()
+    is_teacher_false_positive = any(re.search(pat, combined) for pat in TEACHER_FALSE_POSITIVE_PATTERNS)
+    if not is_teacher_false_positive and any(re.search(pat, combined) for pat in TEACHER_POSITIVE_PATTERNS):
+        return "Öğretmen & Okul"
+
     is_health_false_positive = any(re.search(pat, combined) for pat in HEALTH_FALSE_POSITIVE_PATTERNS)
     if not is_health_false_positive and any(re.search(pat, combined) for pat in HEALTH_POSITIVE_PATTERNS):
         return "Sağlık"
@@ -597,6 +694,22 @@ def detect_category(raw: RawOpportunity) -> str:
         return "Mühendislik"
 
     return "Genel"
+
+
+def detect_teacher_tracks(raw: RawOpportunity, category: str) -> list[str]:
+    """Öğretmen & Okul kategorisindeki ilan için ilgili proje/program kulvarlarını çıkarır."""
+    if category != "Öğretmen & Okul":
+        return []
+    if raw.teacher_tracks:
+        return list(dict.fromkeys(raw.teacher_tracks))
+
+    combined = f"{raw.title} {raw.description} {' '.join(raw.tags)}".lower()
+    matched = [
+        track
+        for track, keywords in TEACHER_TRACK_RULES
+        if any(kw in combined for kw in keywords)
+    ]
+    return matched or ["Erasmus+ KA1/KA2"]
 
 
 def detect_health_branches(raw: RawOpportunity, category: str) -> list[str]:
@@ -656,6 +769,7 @@ def localize_duration(duration_raw: str, program_type: str) -> str:
             "Yaz Okulu": "2–4 Hafta",
             "Staj": "3–6 Ay",
             "Burs": "1–2 Yıl",
+            "Okul Projesi": "1–2 Hafta",
         }
         return defaults.get(program_type, "Belirtilmemiş")
 

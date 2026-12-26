@@ -58,6 +58,7 @@ export function OpportunityCard({
   const category = getOpportunityCategory(opportunity);
   const isHealth = category === 'Sağlık';
   const isEngineering = category === 'Mühendislik';
+  const isTeacher = category === 'Öğretmen & Okul';
   const isDomestic = getLocationScope(opportunity) === 'Yurt İçi';
   const isPaid = opportunity.funding_status === 'Ücretli Program';
 
@@ -182,6 +183,11 @@ export function OpportunityCard({
           {isEngineering && (
             <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
               Mühendislik
+            </span>
+          )}
+          {isTeacher && (
+            <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
+              {isDomestic ? 'Okul · Yurt İçi' : 'Öğretmen & Okul'}
             </span>
           )}
           {isPaid ? (
